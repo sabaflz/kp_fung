@@ -20,6 +20,7 @@ import Market from './pages/Market.jsx'
 import Packages from './pages/Packages.jsx'
 import Deck from './pages/Deck.jsx'
 import Presentations from './pages/Presentations.jsx'
+import Prototype from './pages/Prototype.jsx'
 
 /* Section icons + nav controls (no icon library). */
 const ICON = {
@@ -28,6 +29,7 @@ const ICON = {
   interviews: <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z" />,
   findings: <><path d="M3 3v18h18" /><path d="M7 16v2M12 11v7M17 7v11" /></>,
   market: <path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-6h4v6" />,
+  proto: <><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></>,
   decks: <><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M12 16v4M8 20h8" /></>,
   meetings: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></>,
   chevronLeft: <path d="M15 18l-6-6 6-6" />,
@@ -44,6 +46,7 @@ const SECTIONS = [
   ['/', 'Goal', 'goal'],
   ['/bets', 'Bets', 'bets'],
   ['/presentations', 'Presentations', 'decks'],
+  ['/prototype', 'Prototype', 'proto'],
   ['/interviews', 'Interviews', 'interviews'],
   ['/findings', 'Findings', 'findings'],
   ['/market', 'Market', 'market'],
@@ -89,7 +92,7 @@ function SectionNav({ tabs }) {
 const isMobile = () => typeof window !== 'undefined' && window.innerWidth <= 860
 
 const PUBLIC_TITLE = 'Extra health benefits: a 2 minute student survey'
-const APP_PATHS = ['/bets', '/presentations', '/present/', '/interviews', '/findings', '/market', '/meetings', '/survey-test',
+const APP_PATHS = ['/bets', '/presentations', '/prototype', '/present/', '/interviews', '/findings', '/market', '/meetings', '/survey-test',
   '/flyer', '/run', '/sets', '/dashboard', '/survey', '/bet2', '/outreach', '/login']
 const isAppPath = (p) => p === '/' || APP_PATHS.some((a) => p.startsWith(a))
 
@@ -287,6 +290,7 @@ export default function App() {
             </Route>
 
             <Route path="/presentations" element={<Presentations />} />
+            <Route path="/prototype" element={<Prototype />} />
             <Route path="/market" element={<Market />} />
             {owner && <Route path="/meetings" element={<Meetings />} />}
 
