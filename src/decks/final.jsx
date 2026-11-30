@@ -57,6 +57,28 @@ const ICONS = {
   gap: <><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5h.01" /></>,
 }
 
+/* ---- 0 · The opening. Nothing on screen but two words: the jar in the
+   speaker's hands is the picture. ---- */
+const S0 = (
+  <div style={{ ...base(NAVY, '#EEF3FA'), alignItems: 'center', justifyContent: 'center' }}>
+    <p style={{ fontFamily: SERIF, fontSize: 76, fontWeight: 600, color: '#FFFFFF', margin: 0 }}><T p="o.h">This month.</T></p>
+  </div>
+)
+
+/* The two-endings film. Put the file at public/final/jordan.mp4 and this slide
+   plays it, silent, for whoever is narrating. Until the file exists the drawn
+   comparison shows instead, so the deck never has a hole in it. */
+function Film({ children }) {
+  const [ok, setOk] = useState(false)
+  return (
+    <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+      {!ok && children}
+      <video src="/final/jordan.mp4" muted autoPlay playsInline controls onCanPlay={() => setOk(true)} onError={() => setOk(false)}
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', background: '#0E1E3A', display: ok ? 'block' : 'none' }} />
+    </div>
+  )
+}
+
 /* ---- 1 · The moment. No title, no names: the room meets a person first.
    The picture is the appointment that never happened. ---- */
 const Missed = (
@@ -411,43 +433,40 @@ const final = {
   id: 'final',
   title: 'Final Showcase · Dec 8',
   slides: [
-    /* Who speaks: Derek opens and covers go to market (about 2:05), Allie
-       takes today, the comparison and what we built (about 2:15), Saba takes
-       the proof and the call (about 3:10).
+    /* Notes are the spoken script, word for word, and nothing else. `who` is
+       the speaker, shown as a label above the notes and never read out. `nk`
+       is the saved-notes key: it changed when the script was rewritten, so an
+       older saved version cannot come back over this one. No introductions
+       and no announced handoffs: the next person simply starts. */
+    { id: 'open', nk: 'open3', who: 'Derek', node: S0, notes:
+      "So this is my money for the month.\n\nRent.\n\nFood.\n\nPhone.\n\nBus pass.\n\nAnd that's the jar. That's all of it.\n\nSo what happens when something's wrong with the skin around your eyes?" },
 
-       No spoken introductions and no announced handoffs: the next person
-       simply starts on their slide.
+    { id: 'moment', nk: 'moment3', who: 'Derek', node: S1, notes:
+      "That's not a made up question.\n\nIn October I sat down with Jordan. Jordan's 21, works, goes to school, and has had health insurance their whole life.\n\nThis summer Jordan noticed something wrong with the skin around their eyes. It was worrying.\n\nJordan never got it checked." },
 
-       SPOKEN SCRIPT. About 7:30 at a calm pace. The name in brackets is who
-       speaks; everything after it is said out loud. Slides 6 and 7 read live
-       numbers, so say what is on the screen. */
+    { id: 'why', nk: 'why3', who: 'Derek', node: S2, notes:
+      "Here's why. Jordan's dad had hurt his shoulder earlier that month. Jordan figured the family's health money was used up, and was scared of a bill they couldn't pay. So Jordan decided it could wait, and told me it felt like neglecting their own health.\n\nAnd Jordan isn't unusual. Four in ten adults under thirty skipped or put off care they needed last year because of cost. Two thirds of people our age say they feel consumed by worries about money.\n\nAnd remember, this is someone with insurance. That's the problem we spent this semester on." },
 
-    { id: 'moment', node: S1, notes:
-      "[DEREK, 0:00. No greeting. Wait two seconds, then start.]\n\nIn October I sat down with Jordan. Jordan is 21, works, goes to school, and has had health insurance their whole life.\n\nThis summer Jordan noticed something wrong with the skin around their eyes. It was worrying.\n\nJordan never got it checked." },
+    { id: 'today', nk: 'today3', who: 'Allie', node: S3, notes:
+      "So what do people our age actually do instead? We asked, in eleven interviews.\n\nThey ask an AI what it might be, which is exactly what Jordan did. They look for the free version. They call a parent. Or they just wait and hope it goes away.\n\nOne person, on his first plan from his job, put it like this: most of it kind of includes families, or some pre-notion of an already established life. We already grew up being pretty much very independent.\n\nSo our competitor isn't another health plan. It's going without." },
 
-    { id: 'why', node: S2, notes:
-      "[DEREK, 0:25]\n\nHere's why. Jordan's dad had hurt his shoulder earlier that month. Jordan believed the family's health money was used up, and was scared of a bill they couldn't pay. So Jordan decided it could wait, and told me it felt like neglecting their own health.\n\nAnd Jordan isn't unusual. Forty percent of adults under thirty skipped or put off care they needed last year because of cost. Two thirds of people our age say they feel consumed by worries about money.\n\nThis is someone with insurance. That is the problem we spent this semester on." },
+    { id: 'compare', nk: 'compare3', who: 'Allie', node: <Film>{S4}</Film>, notes:
+      "Now picture the same day twice. It's the 24th. Rent went out last week.\n\nToday, every health cost comes out of the same money as rent and food. So every single one is a brand new decision, and it has to win. It loses. The appointment waits.\n\nNow imagine three hundred dollars a year that's already set aside, and can only be spent on your wellbeing. There's nothing to weigh it against. The decision's already made.\n\nIt doesn't make care cheap. It takes away the monthly argument. That's the idea we set out to test." },
 
-    { id: 'today', node: S3, notes:
-      "[ALLIE, 1:10]\n\nSo what do people our age actually do instead? We asked, in eleven interviews.\n\nThey ask an AI what it might be, which is what Jordan did. They look for the free version. They call a parent. Or they wait and hope it goes away.\n\nOne person, on his first plan from his job, told us this: most of it kind of includes families, or some pre-notion of an already established life. We already grew up being pretty much very independent.\n\nSo our competitor isn't another health plan. It's going without." },
+    { id: 'built', nk: 'built3', who: 'Allie', node: S5, notes:
+      "So this is what we built, and it's running live on the right.\n\nWhen someone enrolls in their plan, they see one extra, and they add it with one tap. Three hundred dollars a year, set aside for wellbeing.\n\nIt starts with three things: everyday health, mental wellbeing and physical wellbeing. Up to two more can earn a place, and our survey decides which.\n\nWatch what happens when Jordan books the class. Twenty two dollars from the allowance. Zero from Jordan's own pocket.\n\nAnd you don't have to take our word for it. Pull out your phone, scan the code, and tap around while we keep going.\n\nOne thing to be clear on. This is a student concept. There's no plan's name on it and no price, on purpose." },
 
-    { id: 'compare', node: S4, notes:
-      "[ALLIE, 1:50]\n\nPicture the same day twice. It's the 24th. Rent went out last week.\n\nToday, every health cost comes out of the same money as rent and food. So each one is a brand new decision, and it has to win. It loses. The appointment waits.\n\nNow imagine three hundred dollars a year that's already set aside, and can only be spent on your wellbeing. There's nothing to weigh it against. The decision is already made.\n\nIt doesn't make care cheap. It takes away the monthly argument. That's the idea we set out to test." },
+    { id: 'proof', nk: 'proof3', who: 'Saba', node: S6, notes:
+      "So, a nice idea isn't evidence. We ran three bets, and we set the bar before each one.\n\nBet one: do people even want the choice? Five out of five chose money they control over a bundle picked for them.\n\nBet two: what should go in it? Instead of asking people to rate benefits, we made them trade. Two packages, same value, pick one, ten times. That gave us a ranking without ever asking what they'd pay.\n\nBet three: will they act on it? We made a flyer and handed it to five people. Nobody clicked. We missed our own bar.\n\nIt read like a poster, and the button was below the screen. So we rebuilt it that same week. And I'm showing you the miss on purpose, because it's the reason you can trust what comes next. We didn't move the bar. We fixed what failed." },
 
-    { id: 'built', node: S5, notes:
-      "[ALLIE, 2:35. Let the phone play and point at it.]\n\nSo this is what we built, and it's running live on the right.\n\nWhen someone enrolls in their plan, they see one extra, and they add it with one tap. Three hundred dollars a year, set aside for wellbeing.\n\nIt starts with three things: everyday health, mental wellbeing and physical wellbeing. Up to two more can earn a place, and our survey decides which.\n\nWatch what happens when Jordan books the class. Twenty two dollars from the allowance. Zero from Jordan's own pocket.\n\nAnd you don't have to take our word for it. Scan the code and tap around on your own phone while we talk.\n\nThis is a student concept. There's no plan's name on it and no price, on purpose." },
+    { id: 'live', nk: 'live3', who: 'Saba', node: S7, notes:
+      "That brings me to this slide, which is live from our site right now.\n\nOn the left is what people chose in the second round, after our partners told us to drop dental and vision. The dashed line is a coin flip, and the darker bars are the three in front right now. It's a small sample, so we're reading it as a direction, not a result.\n\nOn the right is the number that matters most to us. These are strangers. People we found ourselves, handed a card, and walked away from. Nobody explained anything. That's how many finished it on their own.\n\nAnd this is Jordan, telling us what they'd want: I would want it to be affordable, and if money isn't used here, it can roll over to the next. So, money that's theirs, set aside. That's what we built." },
 
-    { id: 'proof', node: S6, notes:
-      "[SABA, 3:25]\n\nNow, a nice idea is not evidence. So we ran three bets, and we set the bar before each one.\n\nBet one: do people even want the choice? Five out of five chose money they control over a bundle picked for them.\n\nBet two: what should go in it? Instead of asking people to rate benefits, we made them trade. Two packages, same value, pick one, ten times. That gave us a ranking without ever asking what they'd pay.\n\nBet three: will they act on it? We made a flyer and handed it to five people. Zero clicked. We missed our own bar.\n\nIt read like a poster, and the button was below the screen. So we rebuilt it that week. I'm showing you the miss because it's the reason you can trust what comes next. We didn't move the bar. We fixed what failed." },
+    { id: 'market', nk: 'market3', who: 'Derek', node: S8, notes:
+      "So how does this actually reach people? There's one moment when a young adult is already making this decision, and that's the first plan of their own. Turning twenty six, graduating, a first job.\n\nThat's where it goes. Inside enrollment, as one extra. No new app, nothing to remember.\n\nAnd when we looked at national and California plans, we didn't find a supplemental package designed for this age group. That's the opening.\n\nOne more thing. What we're handing over isn't only slides. We built a working research site: the survey, the flyer, a live dashboard and this prototype. Point it at a different age group and it runs again." },
 
-    { id: 'live', node: S7, notes:
-      "[SABA, 4:35. Read the numbers off the screen.]\n\nThis slide is live from our site right now.\n\nOn the left is what people chose in the second round, after our partners told us to drop dental and vision. The dashed line is a coin flip, and the darker bars are the three in front right now.\n\nOn the right is the number that matters most. These are strangers. People we found ourselves, handed a card, and walked away from. Nobody explained anything. That's how many finished it on their own.\n\nAnd this is Jordan, telling us what they'd want: I would want it to be affordable, and if money isn't used here, it can roll over to the next. That's money that's theirs, set aside. It's what we built." },
-
-    { id: 'market', node: S8, notes:
-      "[DEREK, 5:35]\n\nSo how does this reach people? There's one moment when a young adult is already making this decision: the first plan of their own. Turning twenty six, graduating, a first job.\n\nThat's where it goes. Inside enrollment, as one extra. No new app, nothing to remember.\n\nAnd in our review of national and California plans, we found no supplemental package designed for this age group. That's the opening.\n\nOne more thing. What we're handing over isn't only slides. We built a working research site: the survey, the flyer, a live dashboard and this prototype. Point it at a different age group and it runs again." },
-
-    { id: 'call', node: S9, notes:
-      "[SABA, 6:30]\n\nSo here's our call. Pilot a three hundred dollar wellbeing allowance, offered at enrollment, for members eighteen to thirty.\n\nHere's what we'd stand behind. Young adults want money they control. Lead with everyday health. Keep it to five benefits or fewer, and let the data pick them.\n\nAnd here's what we don't know. We don't know what it should cost, because we never asked. Asking leads people. And our numbers are small. They show a direction. A pilot would show the truth.\n\n[Slow down.]\n\nWe took this idea to real people. This is what they did. Now you decide.\n\nSo that the next Jordan doesn't have to ask whether they can afford to find out.\n\nThank you." },
+    { id: 'call', nk: 'call3', who: 'Saba', node: S9, notes:
+      "So here's our call. Pilot a three hundred dollar wellbeing allowance, offered at enrollment, for members eighteen to thirty.\n\nHere's what we'd stand behind. Young adults want money they control. Lead with everyday health. Keep it to five benefits or fewer, and let the data pick them.\n\nAnd here's what we don't know. We don't know what it should cost, because we never asked. Asking leads people. And our numbers are small. They show a direction. A pilot would show the truth.\n\nWe took this idea to real people. This is what they did. Now you decide.\n\nThis is the jar from the start. It's still empty. And this one is the three hundred dollars. Nobody touched it, because nobody had to choose.\n\nThat's what we want for the next Jordan.\n\nThank you." },
   ],
 }
 
