@@ -185,8 +185,8 @@ export default function Deck({ deckId = 'bet1' }) {
           <DeckStage><div className="sld">{slide.node}</div></DeckStage>
           {team && notes && (
             <div className="deck-notes">
-              <span className="deck-notes-k">Presenter notes · slide {i + 1}</span>
-              <p><T p={`${slide.id}.notes`}>{slide.notes}</T></p>
+              <span className="deck-notes-k">Presenter notes · slide {i + 1}{slide.who ? ` · ${slide.who} speaks` : ''}</span>
+              <p><T p={`${slide.nk || slide.id}.notes`}>{slide.notes}</T></p>
             </div>
           )}
         </div>
