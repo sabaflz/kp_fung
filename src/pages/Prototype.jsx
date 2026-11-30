@@ -118,7 +118,10 @@ function Ring({ left }) {
   )
 }
 
-export default function Prototype({ embed = false }) {
+// What the phone's caption says at each step when it plays inside a slide.
+const EMBED_CAPS = ['At enrollment', 'One tap adds it', '$300 set aside', 'The 24th of the month', '$0 from pocket', 'A few months on']
+
+export default function Prototype({ embed = false, name = 'Maya' }) {
   const { n, extra } = useExtras()
   const [mode, setMode] = useState('story')
   const [step, setStep] = useState(0)
@@ -195,7 +198,7 @@ export default function Prototype({ embed = false }) {
     )
     if (s.screen === 'home') return (
       <div className="pt-body">
-        <div className="pt-hi">Hi, Maya</div>
+        <div className="pt-hi">Hi, {name}</div>
         <div className="pt-balance">
           <Ring left={left} />
           <div className="pt-balance-n"><b><Money value={left} /></b><span>left of ${START} this year</span></div>
@@ -263,7 +266,7 @@ export default function Prototype({ embed = false }) {
     <div className="pt-phone pt-embed" aria-label="The prototype, playing through one month">
       <div className="pt-bar"><span className="pt-logo" aria-hidden="true" /> Your health plan<span className="pt-tag">concept</span></div>
       {screen}
-      <div className="pt-embed-cap">{step === 0 ? 'At enrollment' : STORY[step].k}</div>
+      <div className="pt-embed-cap">{EMBED_CAPS[step]}</div>
     </div>
   )
 

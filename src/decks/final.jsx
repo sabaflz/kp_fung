@@ -12,8 +12,9 @@ import Prototype from '../pages/Prototype.jsx'
    technical use, health impact and go to market, so each of those has a
    slide where it is the point.
 
-   The opening is a real interview (Oct 15). It carries no name: use one only
-   with that person's permission. Nothing in this deck is invented. Where a
+   The opening is a real interview (Oct 15). "Jordan" is not the person's
+   real name; the team chose it to protect them. Everything else about the
+   story is as they told it. Nothing in this deck is invented. Where a
    number is not in yet, the slide reads it live or says so.
 
    The prototype on slide 5 is the real component playing itself, so there is
@@ -42,10 +43,10 @@ const Head = ({ ey, eyp, h, hp }) => (
 const S1 = (
   <div style={{ ...base(NAVY, '#EEF3FA'), justifyContent: 'center', gap: 30, padding: '70px 96px' }}>
     <p style={{ fontFamily: SERIF, fontSize: 58, fontWeight: 600, lineHeight: 1.14, color: '#FFFFFF', margin: 0 }}>
-      <T p="m.l1">This summer, a 21 year old noticed something wrong with the skin around their eyes.</T>
+      <T p="m2.l1">This summer, Jordan, who is 21, noticed something wrong with the skin around their eyes.</T>
     </p>
     <p style={{ fontFamily: SERIF, fontSize: 58, fontWeight: 600, lineHeight: 1.14, color: '#8FC3F2', margin: 0 }}>
-      <T p="m.l2">They never got it checked.</T>
+      <T p="m2.l2">Jordan never got it checked.</T>
     </p>
     <p style={{ fontSize: 19, color: '#8FA6C6', margin: '14px 0 0' }}>
       <T p="m.src">From one of our interviews, October 2026. A working student, insured since childhood.</T>
@@ -65,7 +66,7 @@ const S2 = (
   <div style={{ ...base(NAVY, '#C9D6EA'), gap: 26 }}>
     <span style={{ ...tag('#6FB0EC'), fontSize: 15, letterSpacing: '2.5px' }}><T p="w.ey">Insured, and still going without</T></span>
     <h2 style={{ fontFamily: SERIF, fontSize: 46, fontWeight: 600, lineHeight: 1.1, color: '#FFFFFF', margin: 0, maxWidth: 1050 }}>
-      <T p="w.h2">Their dad had hurt his shoulder that month. They thought the family’s health money was used up, and that theirs could wait.</T>
+      <T p="w2.h2">Jordan’s dad had hurt his shoulder that month. The family’s health money seemed used up, so Jordan decided to wait.</T>
     </h2>
     <div style={{ display: 'flex', gap: 46, flex: 1, alignItems: 'center' }}>
       <Big k="1" n="40%" t="of adults under 30 **skipped or put off care they needed** last year because of cost." s="KFF, 2026. All adults: 28%." />
@@ -90,7 +91,7 @@ const S3 = (
     {BAR}
     <Head eyp="t.ey" ey="What they do today" hp="t.h2" h="Our competitor is not another plan. It is going without." />
     <div style={{ display: 'flex', gap: 14 }}>
-      <Way k="1" h="Ask an AI what it might be" p="The student in our story did exactly this, meaning to see a doctor later." />
+      <Way k="1b" h="Ask an AI what it might be" p="Jordan did exactly this, meaning to see a doctor later." />
       <Way k="2" h="Find the free version" p="One person backed out of a calorie tracking app the moment it asked for a subscription." />
       <Way k="3" h="Call a parent" p="A new teacher in her first apartment still lets her parents handle all of it." />
       <Way k="4" h="Wait and hope" p="“It kind of feels like something I’ll deal with when the time comes.”" />
@@ -155,7 +156,7 @@ const S5 = (
       </p>
     </div>
     <div style={{ flex: 'none', transform: 'scale(.9)', transformOrigin: 'center' }}>
-      <Prototype embed />
+      <Prototype embed name="Jordan" />
     </div>
   </div>
 )
@@ -247,7 +248,7 @@ function LiveSlide() {
             <p style={{ fontFamily: SERIF, fontSize: 22, fontWeight: 600, lineHeight: 1.3, color: '#16233E', margin: 0 }}>
               <T p="l.vq">“I would want it to be affordable. If money isn’t used here, it can roll over to the next.”</T>
             </p>
-            <span style={{ fontSize: 14, color: '#7A8291' }}><T p="l.vw">The student from our opening, on what they would want from a benefit</T></span>
+            <span style={{ fontSize: 14, color: '#7A8291' }}><T p="l2.vw">Jordan, on what a benefit like this should be</T></span>
           </div>
         </div>
       </div>
@@ -304,7 +305,7 @@ const S9 = (
         <T p="k.close">We took this idea to real people. This is what they did. Now you decide.</T>
       </p>
       <p style={{ fontSize: 19, lineHeight: 1.4, color: '#D6E4F7', margin: 0 }}>
-        <T p="k.sub">So that the next 21 year old with something wrong does not have to ask whether they can afford to find out.</T>
+        <T p="k2.sub">So that the next Jordan does not have to ask whether they can afford to find out.</T>
       </p>
     </div>
   </div>
@@ -314,36 +315,40 @@ const final = {
   id: 'final',
   title: 'Final Showcase · Dec 8',
   slides: [
-    /* SPOKEN SCRIPT. About 7:30 at a calm pace. The name in brackets is who
+    /* Who speaks: Derek opens and covers go to market (about 2:05), Allie
+       takes today, the comparison and what we built (about 2:15), Saba takes
+       the proof and the call (about 3:10).
+
+       SPOKEN SCRIPT. About 7:30 at a calm pace. The name in brackets is who
        speaks; everything after it is said out loud. Slides 6 and 7 read live
        numbers, so say what is on the screen. */
 
     { id: 'moment', node: S1, notes:
-      "[DEREK, 0:00. No greeting. Wait two seconds, then start.]\n\nIn October I sat down with a 21 year old. They work, they go to school, and they've had health insurance their whole life.\n\nThis summer they noticed something wrong with the skin around their eyes. It worried them.\n\nThey never got it checked." },
+      "[DEREK, 0:00. No greeting. Wait two seconds, then start.]\n\nIn October I sat down with Jordan. Jordan is 21, works, goes to school, and has had health insurance their whole life.\n\nThis summer Jordan noticed something wrong with the skin around their eyes. It was worrying.\n\nJordan never got it checked." },
 
     { id: 'why', node: S2, notes:
-      "[DEREK, 0:25]\n\nHere's why. Their dad had hurt his shoulder earlier that month. They believed the family's health money was used up, and they were scared of a bill they couldn't pay. So they decided theirs could wait. They told me it felt like neglecting their own health.\n\nAnd they're not unusual. Forty percent of adults under thirty skipped or put off care they needed last year because of cost. Two thirds of people our age say they feel consumed by worries about money.\n\nThis is someone with insurance. We're Saba, Derek and Allie, and that is the problem we spent this semester on." },
+      "[DEREK, 0:25]\n\nHere's why. Jordan's dad had hurt his shoulder earlier that month. Jordan believed the family's health money was used up, and was scared of a bill they couldn't pay. So Jordan decided it could wait, and told me it felt like neglecting their own health.\n\nAnd Jordan isn't unusual. Forty percent of adults under thirty skipped or put off care they needed last year because of cost. Two thirds of people our age say they feel consumed by worries about money.\n\nThis is someone with insurance. We're Saba, Derek and Allie, and that is the problem we spent this semester on." },
 
     { id: 'today', node: S3, notes:
-      "[ALLIE, 1:10]\n\nSo what do people our age actually do instead? We asked, in eleven interviews.\n\nThey ask an AI what it might be. They look for the free version. They call a parent. Or they wait and hope it goes away.\n\nOne person, on his first plan from his job, told us this: most of it kind of includes families, or some pre-notion of an already established life. We already grew up being pretty much very independent.\n\nSo our competitor isn't another health plan. It's going without." },
+      "[ALLIE, 1:10]\n\nSo what do people our age actually do instead? We asked, in eleven interviews.\n\nThey ask an AI what it might be, which is what Jordan did. They look for the free version. They call a parent. Or they wait and hope it goes away.\n\nOne person, on his first plan from his job, told us this: most of it kind of includes families, or some pre-notion of an already established life. We already grew up being pretty much very independent.\n\nSo our competitor isn't another health plan. It's going without." },
 
     { id: 'compare', node: S4, notes:
       "[ALLIE, 1:50]\n\nPicture the same day twice. It's the 24th. Rent went out last week.\n\nToday, every health cost comes out of the same money as rent and food. So each one is a brand new decision, and it has to win. It loses. The appointment waits.\n\nNow imagine three hundred dollars a year that's already set aside, and can only be spent on your wellbeing. There's nothing to weigh it against. The decision is already made.\n\nIt doesn't make care cheap. It takes away the monthly argument. That's the idea we set out to test." },
 
     { id: 'built', node: S5, notes:
-      "[SABA, 2:35. Let the phone play. Point at it.]\n\nSo this is what we built, and it's running live on the right.\n\nWhen someone enrolls in their plan, they see one extra, and they add it with one tap. Three hundred dollars a year, set aside for wellbeing.\n\nIt starts with three things: everyday health, mental wellbeing and physical wellbeing. Up to two more can earn a place, and our survey decides which.\n\nWatch what happens when she books the class. Twenty two dollars from the allowance. Zero from her pocket.\n\nThis is a student concept. There's no plan's name on it and no price, on purpose." },
+      "[ALLIE, 2:35. Keep going from the last slide. Let the phone play and point at it.]\n\nSo this is what we built, and it's running live on the right.\n\nWhen someone enrolls in their plan, they see one extra, and they add it with one tap. Three hundred dollars a year, set aside for wellbeing.\n\nIt starts with three things: everyday health, mental wellbeing and physical wellbeing. Up to two more can earn a place, and our survey decides which.\n\nWatch what happens when Jordan books the class. Twenty two dollars from the allowance. Zero from her pocket.\n\nThis is a student concept. There's no plan's name on it and no price, on purpose." },
 
     { id: 'proof', node: S6, notes:
-      "[SABA, 3:25]\n\nNow, a nice idea is not evidence. So we ran three bets, and we set the bar before each one.\n\nBet one: do people even want the choice? Five out of five chose money they control over a bundle picked for them.\n\nBet two: what should go in it? Instead of asking people to rate benefits, we made them trade. Two packages, same value, pick one, ten times. That gave us a ranking without ever asking what they'd pay.\n\nBet three: will they act on it? We made a flyer and handed it to five people. Zero clicked. We missed our own bar.\n\nIt read like a poster, and the button was below the screen. So we rebuilt it that week. I'm showing you the miss because it's the reason you can trust what comes next. We didn't move the bar. We fixed what failed." },
+      "[SABA, 3:25]\n\nThanks, Allie. Now, a nice idea is not evidence. So we ran three bets, and we set the bar before each one.\n\nBet one: do people even want the choice? Five out of five chose money they control over a bundle picked for them.\n\nBet two: what should go in it? Instead of asking people to rate benefits, we made them trade. Two packages, same value, pick one, ten times. That gave us a ranking without ever asking what they'd pay.\n\nBet three: will they act on it? We made a flyer and handed it to five people. Zero clicked. We missed our own bar.\n\nIt read like a poster, and the button was below the screen. So we rebuilt it that week. I'm showing you the miss because it's the reason you can trust what comes next. We didn't move the bar. We fixed what failed." },
 
     { id: 'live', node: S7, notes:
-      "[SABA, 4:35. Read the numbers off the screen.]\n\nThis slide is live from our site right now.\n\nOn the left is what people chose in the second round, after our partners told us to drop dental and vision. The dashed line is a coin flip, and the darker bars are the three in front right now.\n\nOn the right is the number that matters most. These are strangers. People we found ourselves, handed a card, and walked away from. Nobody explained anything. That's how many finished it on their own.\n\nAnd this is the student from our opening, telling us what they'd want: I would want it to be affordable, and if money isn't used here, it can roll over to the next. That's money that's theirs, set aside. It's what we built." },
+      "[SABA, 4:35. Read the numbers off the screen.]\n\nThis slide is live from our site right now.\n\nOn the left is what people chose in the second round, after our partners told us to drop dental and vision. The dashed line is a coin flip, and the darker bars are the three in front right now.\n\nOn the right is the number that matters most. These are strangers. People we found ourselves, handed a card, and walked away from. Nobody explained anything. That's how many finished it on their own.\n\nAnd this is Jordan, telling us what they'd want: I would want it to be affordable, and if money isn't used here, it can roll over to the next. That's money that's theirs, set aside. It's what we built." },
 
     { id: 'market', node: S8, notes:
       "[DEREK, 5:35]\n\nSo how does this reach people? There's one moment when a young adult is already making this decision: the first plan of their own. Turning twenty six, graduating, a first job.\n\nThat's where it goes. Inside enrollment, as one extra. No new app, nothing to remember.\n\nAnd in our review of national and California plans, we found no supplemental package designed for this age group. That's the opening.\n\nOne more thing. What we're handing over isn't only slides. We built a working research site: the survey, the flyer, a live dashboard and this prototype. Point it at a different age group and it runs again." },
 
     { id: 'call', node: S9, notes:
-      "[SABA, 6:30]\n\nSo here's our call. Pilot a three hundred dollar wellbeing allowance, offered at enrollment, for members eighteen to thirty.\n\nHere's what we'd stand behind. Young adults want money they control. Lead with everyday health. Keep it to five benefits or fewer, and let the data pick them.\n\nAnd here's what we don't know. We don't know what it should cost, because we never asked. Asking leads people. And our numbers are small. They show a direction. A pilot would show the truth.\n\n[Slow down.]\n\nWe took this idea to real people. This is what they did. Now you decide.\n\nSo that the next 21 year old with something wrong doesn't have to ask whether they can afford to find out.\n\nThank you." },
+      "[SABA, 6:30]\n\nSo here's our call. Pilot a three hundred dollar wellbeing allowance, offered at enrollment, for members eighteen to thirty.\n\nHere's what we'd stand behind. Young adults want money they control. Lead with everyday health. Keep it to five benefits or fewer, and let the data pick them.\n\nAnd here's what we don't know. We don't know what it should cost, because we never asked. Asking leads people. And our numbers are small. They show a direction. A pilot would show the truth.\n\n[Slow down.]\n\nWe took this idea to real people. This is what they did. Now you decide.\n\nSo that the next Jordan doesn't have to ask whether they can afford to find out.\n\nThank you." },
   ],
 }
 
