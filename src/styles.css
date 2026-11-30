@@ -1325,3 +1325,7 @@ div.pt-tile-open{cursor:default}
 .pt-try span{color:var(--muted); font-size:14px; line-height:1.45}
 @media (max-width:900px){ .pt-try{order:2} .pt-points{order:3} }
 .pt-act li > span:first-child{flex:1}
+
+/* A page shown inside a slide (?embed=1): the page only, no navigation. */
+.layout.embed .sidebar,.layout.embed .topbar2,.layout.embed .nav-scrim{display:none}
+.layout.embed .main-inner{padding-top:18px}

@@ -24,12 +24,17 @@ export const OWNER_EMAILS = [
   'saba.feilizadeh@berkeley.edu',
 ]
 
+// A page opened with ?embed=1 is being shown inside a slide. It gets the clean
+// read-only view whoever is signed in, so no team tool or private tab can end
+// up on a projector.
+export const EMBED = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('embed')
+
 export function isOwner(email) {
-  return !!email && OWNER_EMAILS.includes(email.toLowerCase())
+  return !EMBED && !!email && OWNER_EMAILS.includes(email.toLowerCase())
 }
 
 export function isViewer(email) {
-  return !!email && VIEWER_EMAILS.includes(email.toLowerCase())
+  return EMBED || !!email && VIEWER_EMAILS.includes(email.toLowerCase())
 }
 
 export function canEdit(email) {

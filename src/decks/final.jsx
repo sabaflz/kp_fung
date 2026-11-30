@@ -429,6 +429,27 @@ const S9 = (
   </div>
 )
 
+/* ---- Backup slides: the real site, live, inside a slide. They sit after the
+   close so the talk's length does not change; they are there for questions.
+   ?embed=1 gives the read-only page with no navigation or team tools. ---- */
+const Site = ({ path, k, label }) => (
+  <div style={{ ...base(NAVY, '#C9D6EA'), padding: '26px 40px 30px', gap: 14 }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+      <span style={{ ...tag('#6FB0EC'), fontSize: 15, letterSpacing: '2.5px' }}><T p={`s.ey${k}`}>Live from our research site</T></span>
+      <span style={{ fontFamily: SERIF, fontSize: 26, fontWeight: 600, color: '#FFFFFF' }}><T p={`s.h${k}`}>{label}</T></span>
+    </div>
+    <div style={{ flex: 1, borderRadius: 14, overflow: 'hidden', background: '#FFFFFF', display: 'flex', flexDirection: 'column', boxShadow: '0 18px 50px rgba(0,0,0,.35)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '9px 14px', background: '#E7EAF0' }}>
+        {['#D7DBE3', '#D7DBE3', '#D7DBE3'].map((c, i) => <span key={i} style={{ width: 11, height: 11, borderRadius: '50%', background: c }} />)}
+        <span style={{ marginLeft: 10, fontSize: 13, color: '#5B6678' }}>Benefits Research · view only</span>
+      </div>
+      <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
+        <iframe title={label} src={`${path}?embed=1`} style={{ position: 'absolute', left: 0, top: 0, width: '125%', height: '125%', border: 0, transform: 'scale(.8)', transformOrigin: '0 0' }} />
+      </div>
+    </div>
+  </div>
+)
+
 const final = {
   id: 'final',
   title: 'Final Showcase · Dec 8',
@@ -467,6 +488,11 @@ const final = {
 
     { id: 'call', nk: 'call3', who: 'Saba', node: S9, notes:
       "So here's our call. Pilot a three hundred dollar wellbeing allowance, offered at enrollment, for members eighteen to thirty.\n\nHere's what we'd stand behind. Young adults want money they control. Lead with everyday health. Keep it to five benefits or fewer, and let the data pick them.\n\nAnd here's what we don't know. We don't know what it should cost, because we never asked. Asking leads people. And our numbers are small. They show a direction. A pilot would show the truth.\n\nWe took this idea to real people. This is what they did. Now you decide.\n\nThis is the jar from the start. It's still empty. And this one is the three hundred dollars. Nobody touched it, because nobody had to choose.\n\nThat's what we want for the next Jordan.\n\nThank you." },
+    { id: 'site-choices', nk: 'site-choices1', who: 'Saba', node: <Site path="/bets/2" k="1" label="What people chose, as it comes in" />, notes:
+      "This is the actual page on our site, not a screenshot. Every answer lands here as it comes in, and the two rounds are kept apart so they're never mixed. The sample is small, so we read it as a direction." },
+
+    { id: 'site-flyer', nk: 'site-flyer1', who: 'Saba', node: <Site path="/bets/3" k="2" label="The flyer, and what people did with it" />, notes:
+      "And this is the flyer test on the same site. It shows the flyer people saw, what we learned from the first version, what we changed, and every step people took after it, by where they came from." },
   ],
 }
 
