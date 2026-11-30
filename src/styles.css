@@ -1259,7 +1259,10 @@ footer.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);co
 .pt-tile{background:#fff; border:1px solid #DCE3EE; border-radius:14px; padding:11px 12px; display:flex; flex-direction:column; align-items:flex-start; gap:7px;
   font:inherit; font-weight:700; font-size:13.5px; color:var(--ink); text-align:left; cursor:pointer}
 .pt-tile:first-child{grid-column:1 / -1; flex-direction:row; align-items:center}
-.pt-tile-open{border-style:dashed; background:transparent; cursor:default; font-weight:600; color:#52607A}
+.pt-tile-open{border-style:dashed; background:transparent; font-weight:600; color:#52607A}
+div.pt-tile-open{cursor:default}
+.pt-tile:hover,.pt-list li:hover{border-color:#003087}
+.pt-story p.pt-hint{flex:none; font-size:13.5px; color:var(--faint)}
 .pt-tile-open em{font-style:normal; font-size:11px; font-weight:600; color:#8090AB}
 .pt-tile-ico{width:34px; height:34px; border-radius:50%; background:var(--t2); color:var(--t); display:grid; place-items:center; flex:none; font-weight:700}
 .pt-tile-ico.sm{width:26px; height:26px}

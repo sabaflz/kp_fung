@@ -38,8 +38,14 @@ const SHELF = {
     ['Gym membership, one month', 65],
     ['Sports massage', 60],
   ],
+  // The survey's other four, so whichever two lead can be opened too.
+  pt: [['Physical therapy session', 45], ['Mobility program, one month', 25]],
+  transport: [['Ride to an appointment', 18], ['Ride to the pharmacy', 12]],
+  derm: [['Dermatology visit', 50], ['Acne treatment, one month', 20]],
+  nutrition: [['Session with a dietitian', 45], ['Meal planning program, one month', 20]],
 }
-const LABEL = { everyday: 'Everyday health', mental: 'Mental wellbeing', fitness: 'Physical wellbeing' }
+const NAMES = { everyday: 'Everyday health', mental: 'Mental wellbeing', fitness: 'Physical wellbeing' }
+const LABEL = new Proxy(NAMES, { get: (t, k) => t[k] || R2_BY_ID[k]?.name || k })
 const FIXED = ['everyday', 'mental', 'fitness']
 
 /* The story. Each step names the screen the phone shows and anything that
@@ -123,11 +129,16 @@ export default function Prototype() {
   const spentTotal = s.spent.reduce((t, [c, i]) => t + SHELF[c][i][1], 0)
   const left = START - spentTotal
   const story = mode === 'story'
-  const go = (patch) => { if (!story) setFree((f) => ({ ...f, ...patch })) }
+  /* The phone always works. Tapping it during the story hands over to
+     Explore from exactly where the story stands, so nothing on it is ever
+     a dead button. */
+  const live = () => (story ? { cat: 'fitness', item: 0, ...STORY[step], spent: [...STORY[step].spent] } : free)
+  const go = (patch) => { setFree({ ...live(), ...patch }); if (story) setMode('explore') }
   const buy = (cat, item) => {
-    if (story) return
     if (SHELF[cat][item][1] > left) return
-    setFree((f) => ({ ...f, screen: 'paid', cat, item, spent: [...f.spent, [cat, item]] }))
+    const f = live()
+    setFree({ ...f, screen: 'paid', cat, item, spent: [...f.spent, [cat, item]] })
+    if (story) setMode('explore')
   }
 
   // Arrow keys step the story, so it can be driven from a clicker.
@@ -142,7 +153,7 @@ export default function Prototype() {
   }, [story])
 
   const Tile = ({ id }) => (
-    <button type="button" className="pt-tile" onClick={() => go({ screen: 'shelf', cat: id })} tabIndex={story ? -1 : 0}>
+    <button type="button" className="pt-tile" onClick={() => go({ screen: 'shelf', cat: id })}>
       <span className="pt-tile-ico"><BenefitIcon name={R2_BY_ID[id].icon} size={20} /></span>
       <span>{LABEL[id]}</span>
     </button>
@@ -160,7 +171,7 @@ export default function Prototype() {
               <div className="pt-offer-sub">$300 a year. Spend it your way.</div>
             </div>
             <button type="button" className={'pt-switch' + (s.added ? ' on' : '')} role="switch" aria-checked={s.added}
-              aria-label="Add the wellbeing allowance" onClick={() => go({ added: !s.added })} tabIndex={story ? -1 : 0}><span /></button>
+              aria-label="Add the wellbeing allowance" onClick={() => go({ added: !s.added })}><span /></button>
           </div>
           <div className="pt-chips">{FIXED.map((id) => <span key={id}><BenefitIcon name={R2_BY_ID[id].icon} size={13} />{LABEL[id]}</span>)}</div>
           <p className="pt-small">For the everyday things a plan usually leaves out. You decide how to split it.</p>
@@ -169,7 +180,7 @@ export default function Prototype() {
           <div className="pt-offer-name">Other extras</div>
           <div className="pt-offer-sub">Shown here as they are today.</div>
         </div>
-        <button type="button" className="pt-btn" onClick={() => go({ screen: 'home' })} tabIndex={story ? -1 : 0}>
+        <button type="button" className="pt-btn" onClick={() => go({ screen: 'home' })}>
           {s.added ? 'Continue with the allowance' : 'Continue'}
         </button>
       </div>
@@ -185,22 +196,22 @@ export default function Prototype() {
         <div className="pt-tiles">
           {FIXED.map((id) => <Tile key={id} id={id} />)}
           {[0, 1].map((i) => extra[i]
-            ? <div key={i} className="pt-tile pt-tile-open"><span className="pt-tile-ico"><BenefitIcon name={R2_BY_ID[extra[i].id].icon} size={20} /></span><span>{R2_BY_ID[extra[i].id].name}</span><em>leading our survey</em></div>
+            ? <button type="button" key={i} className="pt-tile pt-tile-open" onClick={() => go({ screen: 'shelf', cat: extra[i].id })}><span className="pt-tile-ico"><BenefitIcon name={R2_BY_ID[extra[i].id].icon} size={20} /></span><span>{R2_BY_ID[extra[i].id].name}</span><em>leading our survey</em></button>
             : <div key={i} className="pt-tile pt-tile-open"><span className="pt-tile-ico">+</span><span>Open slot</span><em>decided by our survey</em></div>)}
         </div>
-        <button type="button" className="pt-link" onClick={() => go({ screen: 'activity' })} tabIndex={story ? -1 : 0}>See your activity</button>
+        <button type="button" className="pt-link" onClick={() => go({ screen: 'activity' })}>See your activity</button>
       </div>
     )
     if (s.screen === 'shelf') return (
       <div className="pt-body">
-        <button type="button" className="pt-back" onClick={() => go({ screen: 'home' })} tabIndex={story ? -1 : 0}>&larr; Back</button>
+        <button type="button" className="pt-back" onClick={() => go({ screen: 'home' })}>&larr; Back</button>
         <h3 className="pt-h"><BenefitIcon name={R2_BY_ID[s.cat].icon} size={20} /> {LABEL[s.cat]}</h3>
         <div className="pt-left"><Money value={left} /> left</div>
         <ul className="pt-list">
           {SHELF[s.cat].map(([name, price], i) => (
             <li key={name} className={story && i === 0 && s.cat === 'fitness' ? 'hot' : ''}>
               <div><b>{name}</b><span>${price} · example price</span></div>
-              <button type="button" className="pt-use" onClick={() => buy(s.cat, i)} disabled={price > left} tabIndex={story ? -1 : 0}>Use allowance</button>
+              <button type="button" className="pt-use" onClick={() => buy(s.cat, i)} disabled={price > left}>Use allowance</button>
             </li>
           ))}
         </ul>
@@ -216,13 +227,13 @@ export default function Prototype() {
           <div className="pt-paid-row"><span>From your allowance</span><b>${price}</b></div>
           <div className="pt-paid-row"><span>From your pocket</span><b>$0</b></div>
           <div className="pt-paid-row pt-paid-left"><span>Left this year</span><b><Money value={left} /></b></div>
-          <button type="button" className="pt-btn" onClick={() => go({ screen: 'home' })} tabIndex={story ? -1 : 0}>Done</button>
+          <button type="button" className="pt-btn" onClick={() => go({ screen: 'home' })}>Done</button>
         </div>
       )
     }
     return (
       <div className="pt-body">
-        <button type="button" className="pt-back" onClick={() => go({ screen: 'home' })} tabIndex={story ? -1 : 0}>&larr; Back</button>
+        <button type="button" className="pt-back" onClick={() => go({ screen: 'home' })}>&larr; Back</button>
         <h3 className="pt-h">Your activity</h3>
         <div className="pt-balance pt-balance-sm">
           <Ring left={left} />
@@ -271,6 +282,7 @@ export default function Prototype() {
               <div className="pt-story-k">{step + 1} of {STORY.length} · {STORY[step].k}</div>
               <h2>{STORY[step].h}</h2>
               <p>{STORY[step].p}</p>
+              <p className="pt-hint">Or tap the phone at any point to take over.</p>
               <div className="pt-nav">
                 <button type="button" className="btn ghost sm" onClick={() => setStep((x) => Math.max(0, x - 1))} disabled={step === 0}>&larr; Back</button>
                 {step < STORY.length - 1
@@ -283,7 +295,7 @@ export default function Prototype() {
             <div className="pt-story">
               <div className="pt-story-k">Explore</div>
               <h2>Tap around the phone.</h2>
-              <p>Open a category and use the allowance on anything. The balance moves, and nothing ever comes out of pocket.</p>
+              <p>Everything on the phone works. Open a category, use the allowance on anything, and watch the balance move. Nothing ever comes out of pocket.</p>
               <div className="pt-nav">
                 <button type="button" className="btn ghost sm" onClick={() => setFree({ screen: 'enroll', cat: 'fitness', item: 0, added: false, spent: [] })}>Start at enrollment</button>
                 <button type="button" className="btn ghost sm" onClick={() => setFree({ screen: 'home', cat: 'fitness', item: 0, added: true, spent: [] })}>Reset the balance</button>
