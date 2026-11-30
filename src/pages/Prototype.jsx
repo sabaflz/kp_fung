@@ -68,7 +68,7 @@ const STORY = [
     p: 'The money was never part of the monthly fight, so the class did not have to win it.' },
   { screen: 'activity', added: true, spent: [['fitness', 0], ['everyday', 0], ['mental', 0], ['fitness', 0]],
     k: 'A few months on', h: 'Two classes, allergy season, and an app that helps her sleep.',
-    p: 'Small things, all of them the kind she used to put off. The balance shows what is left for the rest of the year.' },
+    p: 'Small things, all of them the kind she used to put off. Her summary shows where it went and what is left, and it is different for every member.' },
 ]
 
 function useExtras() {
@@ -121,12 +121,15 @@ function Ring({ left }) {
 // What the phone's caption says at each step when it plays inside a slide.
 const EMBED_CAPS = ['At enrollment', 'One tap adds it', '$300 set aside', 'The 24th of the month', '$0 from pocket', 'A few months on']
 
-export default function Prototype({ embed = false, name = 'Maya' }) {
+export default function Prototype({ embed = false, full = false, name = 'Maya' }) {
   const { n, extra } = useExtras()
-  const [mode, setMode] = useState('story')
+  // On a real phone there is no story panel: it opens at enrollment, ready to tap.
+  const [mode, setMode] = useState(full ? 'explore' : 'story')
   const [step, setStep] = useState(0)
   // Explore mode keeps its own state so the story can always be replayed clean.
-  const [free, setFree] = useState({ screen: 'home', cat: 'fitness', item: 0, added: true, spent: [] })
+  const [free, setFree] = useState(full
+    ? { screen: 'enroll', cat: 'fitness', item: 0, added: false, spent: [] }
+    : { screen: 'home', cat: 'fitness', item: 0, added: true, spent: [] })
 
   const s = mode === 'story' ? STORY[step] : free
   const spentTotal = s.spent.reduce((t, [c, i]) => t + SHELF[c][i][1], 0)
@@ -210,7 +213,7 @@ export default function Prototype({ embed = false, name = 'Maya' }) {
             ? <button type="button" key={i} className="pt-tile pt-tile-open" onClick={() => go({ screen: 'shelf', cat: extra[i].id })}><span className="pt-tile-ico"><BenefitIcon name={R2_BY_ID[extra[i].id].icon} size={20} /></span><span>{R2_BY_ID[extra[i].id].name}</span><em>leading our survey</em></button>
             : <div key={i} className="pt-tile pt-tile-open"><span className="pt-tile-ico">+</span><span>Open slot</span><em>decided by our survey</em></div>)}
         </div>
-        <button type="button" className="pt-link" onClick={() => go({ screen: 'activity' })}>See your activity</button>
+        <button type="button" className="pt-link" onClick={() => go({ screen: 'activity' })}>See your summary</button>
       </div>
     )
     if (s.screen === 'shelf') return (
@@ -242,25 +245,73 @@ export default function Prototype({ embed = false, name = 'Maya' }) {
         </div>
       )
     }
+    /* The summary. Everything on it is worked out from what this person has
+       actually spent, so it reads differently for everyone who uses it. */
+    const byCat = {}
+    for (const [c, i] of s.spent) byCat[c] = (byCat[c] || 0) + SHELF[c][i][1]
+    const cats = Object.entries(byCat).sort((x, y) => y[1] - x[1])
+    const unused = FIXED.filter((id) => !byCat[id])
+    const line = s.spent.length === 0
+      ? 'Nothing spent yet. Your $300 is waiting for whatever you need first.'
+      : cats.length === 1
+        ? `So far it has all gone to ${LABEL[cats[0][0]].toLowerCase()}.`
+        : cats[0][1] === cats[1][1]
+          ? `You have split it evenly between ${LABEL[cats[0][0]].toLowerCase()} and ${LABEL[cats[1][0]].toLowerCase()}.`
+          : `Most of it has gone to ${LABEL[cats[0][0]].toLowerCase()}.`
+    const nudge = s.spent.length === 0 ? '' : left < 40
+      ? 'You have used nearly all of this year\u2019s allowance.'
+      : unused.length
+        ? `You have not touched ${unused.map((id) => LABEL[id].toLowerCase()).join(' or ')} yet.`
+        : `You still have $${left} for the rest of the year.`
     return (
       <div className="pt-body">
         <button type="button" className="pt-back" onClick={() => go({ screen: 'home' })}>&larr; Back</button>
-        <h3 className="pt-h">Your activity</h3>
+        <h3 className="pt-h">Your year so far</h3>
         <div className="pt-balance pt-balance-sm">
           <Ring left={left} />
-          <div className="pt-balance-n"><b><Money value={left} /></b><span>left of ${START}</span></div>
+          <div className="pt-balance-n"><b><Money value={left} /></b><span>left of ${START} · ${spentTotal} used</span></div>
         </div>
-        {s.spent.length === 0 ? <p className="pt-small">Nothing spent yet.</p> : (
-          <ul className="pt-act">
-            {s.spent.map(([c, i], k) => (
-              <li key={k}><span className="pt-tile-ico sm"><BenefitIcon name={R2_BY_ID[c].icon} size={15} /></span><span>{SHELF[c][i][0]}</span><b>${SHELF[c][i][1]}</b></li>
-            ))}
-          </ul>
+        <div className="pt-insight"><b>{line}</b>{nudge && <span>{nudge}</span>}</div>
+        {cats.length > 0 && (
+          <>
+            <div className="pt-lab">Where it went</div>
+            <ul className="pt-split">
+              {cats.map(([c, amt]) => (
+                <li key={c}>
+                  <span className="pt-tile-ico sm"><BenefitIcon name={R2_BY_ID[c].icon} size={15} /></span>
+                  <span className="pt-split-main">
+                    <span className="pt-split-top"><span>{LABEL[c]}</span><b>${amt}</b></span>
+                    <span className="pt-split-bar"><span style={{ width: `${(amt / spentTotal) * 100}%` }} /></span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="pt-lab">{s.spent.length} {s.spent.length === 1 ? 'purchase' : 'purchases'}</div>
+            <ul className="pt-act">
+              {s.spent.map(([c, i], k) => (
+                <li key={k}><span>{SHELF[c][i][0]}</span><b>${SHELF[c][i][1]}</b></li>
+              ))}
+            </ul>
+          </>
         )}
         <div className="pt-paid-row"><span>From your pocket, all year</span><b>$0</b></div>
       </div>
     )
   })()
+
+  // The phone on its own, filling a real phone's screen. No frame, no story.
+  if (full) return (
+    <div className="pt-full">
+      <div className="pt-phone pt-phone-full" role="group" aria-label="Prototype">
+        <div className="pt-bar"><span className="pt-logo" aria-hidden="true" /> Your health plan<span className="pt-tag">concept</span></div>
+        {screen}
+        <div className="pt-full-foot">
+          <span>A student research concept. Not a real plan or offer. Prices are examples.</span>
+          <button type="button" onClick={() => setFree({ screen: 'enroll', cat: 'fitness', item: 0, added: false, spent: [] })}>Start over</button>
+        </div>
+      </div>
+    </div>
+  )
 
   if (embed) return (
     <div className="pt-phone pt-embed" aria-label="The prototype, playing through one month">
@@ -321,6 +372,14 @@ export default function Prototype({ embed = false, name = 'Maya' }) {
               </div>
             </div>
           )}
+
+          <div className="pt-try">
+            <div>
+              <b>Try it on a real phone</b>
+              <span>The same prototype, full screen, with nothing around it. Good for handing someone your phone or recording the screen.</span>
+            </div>
+            <a className="btn ghost sm" href="/try" target="_blank" rel="noreferrer">Open the phone version</a>
+          </div>
 
           <ul className="pt-points">
             <li><b>Three benefits are fixed:</b> everyday health, mental wellbeing and physical wellbeing.</li>
