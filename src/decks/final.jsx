@@ -178,22 +178,12 @@ const S2 = (
         </p>
         <span style={{ fontSize: 13.5, color: '#8FA6C6' }}><T p="w.s1">KFF, 2026. All adults: 28%.</T></span>
       </div>
-      <div style={{ flex: 1, background: '#15264A', borderRadius: 18, padding: '22px 28px', display: 'flex', alignItems: 'center', gap: 22 }}>
-        <div style={{ position: 'relative', flex: 'none' }}>
-          <RingStat pct={0.67} />
-          <span style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', fontFamily: SERIF, fontSize: 40, fontWeight: 600, color: '#FFFFFF' }}><T p="w.n2">67%</T></span>
-        </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <p style={{ fontSize: 21, lineHeight: 1.38, color: '#D6E4F7', margin: 0 }}>
-            <T p="w.t2" b="#FFFFFF">of 18 to 34 year olds feel **“consumed” by worries about money**.</T>
-          </p>
-          <span style={{ fontSize: 13.5, color: '#8FA6C6' }}><T p="w.s2">American Psychological Association, Stress in America 2023.</T></span>
-        </div>
+      <div style={{ flex: 1, background: '#003087', borderRadius: 18, padding: '26px 30px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12 }}>
+        <span style={tag('#8FC3F2')}><T p="w4.ql">The question we spent the semester on</T></span>
+        <p style={{ fontFamily: SERIF, fontSize: 38, fontWeight: 600, lineHeight: 1.16, color: '#FFFFFF', margin: 0 }}>
+          <T p="w4.q">What if the money for wellbeing were already set aside?</T>
+        </p>
       </div>
-    </div>
-    <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #2B4A73', paddingTop: 14, fontSize: 18, color: '#AEC2DD' }}>
-      <span><T p="w.team">Saba Feilizadeh · Derek Hernandez Alonso · Alexandra Arcaro</T></span>
-      <span><T p="w.proj">Supplemental benefits for 18 to 30 year olds</T></span>
     </div>
   </div>
 )
@@ -329,12 +319,12 @@ function useProof() {
   const r2 = useMemo(() => analyzeResponses(rows, { round: 2 }), [rows])
   return { r1, r2, done }
 }
-const Bet = ({ k, ico, lab, n, t, c }) => (
+const Bet = ({ k, ico, lab, n, t, c, t4 }) => (
   <div style={{ ...card, flex: 1, borderTop: `6px solid ${c}`, gap: 10 }}>
     <span style={{ width: 54, height: 54, borderRadius: 14, background: '#F1F3F7', display: 'grid', placeItems: 'center' }}><Ico d={ICONS[ico]} stroke={c} sw={2.4} /></span>
     <span style={tag('#7A8291')}><T p={`p.l${k}`}>{lab}</T></span>
     <span style={{ fontFamily: SERIF, fontSize: 60, fontWeight: 600, lineHeight: 1, color: c }}>{n}</span>
-    <p style={{ fontSize: 18.5, lineHeight: 1.42, color: '#16233E', margin: 0 }}><T p={`p.t${k}`} b="#003087">{t}</T></p>
+    <p style={{ fontSize: 18.5, lineHeight: 1.42, color: '#16233E', margin: 0 }}><T p={t4 ? `p4.t${k}` : `p.t${k}`} b="#003087">{t}</T></p>
   </div>
 )
 function ProofSlide() {
@@ -349,12 +339,12 @@ function ProofSlide() {
           t="chose **money they control** over a bundle someone picked for them. Bar met." />
         <Bet k="2" ico="bars" lab="Bet 2 · What goes in it?" c="#003087" n={people || '–'}
           t="young adults each made **ten trade-offs** between two packages of equal value. That ranked the benefits without asking anyone what they would pay." />
-        <Bet k="3" ico="fix" lab="Bet 3 · Will they act on it?" c="#B45309" n={<T p="p.n3">0 of 5</T>}
-          t="clicked our first flyer. **We missed our own bar.** It read like a poster and hid its button, so we rebuilt it within the week." />
+        <Bet k="3" ico="fix" lab="Bet 3 · Will they act on it?" c="#B45309" n={<T p="p4.n3">5 watched</T>}
+          t4 t="people were handed our first flyer and **none clicked**. The page was the problem, so we rebuilt it within the week. The next two slides show it." />
       </div>
       <div style={{ background: '#003087', borderRadius: 12, padding: '14px 24px' }}>
         <p style={{ fontSize: 19, lineHeight: 1.4, color: '#FFFFFF', margin: 0 }}>
-          <T p="p.bar" b="#FFFFFF">**Why we show the miss:** it is the reason the next slide can be trusted. We did not move the bar. We fixed what failed and tested again.</T>
+          <T p="p4.bar" b="#FFFFFF">**Saying you want something is not the same as doing something.** That is why the third bet mattered most.</T>
         </p>
       </div>
     </div>
