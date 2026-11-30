@@ -1,0 +1,309 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { supabase, isConfigured } from '../lib/supabase.js'
+import { R2_BY_ID, analyzeResponses } from '../data/packages.js'
+import BenefitIcon from '../components/BenefitIcon.jsx'
+
+/* A clickable picture of the package as a member would meet it.
+
+   It is NOT a copy of any real insurer's site or app. The plan in the mock
+   has no name, its colours are its own, and the page says so, because the
+   point is to let a partner imagine the experience in their own product, not
+   to imitate that product.
+
+   Everything with a dollar sign besides the allowance is an example price,
+   labelled as such on screen. The allowance itself has no price to the
+   member anywhere: we have never tested one.
+
+   Two ways to use it: Story walks one person through a month, one step per
+   click, for presenting. Explore leaves the phone free to tap. */
+
+const START = 300
+
+// What each of the fixed three could be spent on. Examples came from the
+// partners; prices are illustrative round numbers, not quotes.
+const SHELF = {
+  everyday: [
+    ['Allergy relief, 30 day supply', 14],
+    ['Sunscreen and first aid restock', 18],
+    ['Vitamins, 3 months', 21],
+  ],
+  mental: [
+    ['Mindfulness app, 3 months', 30],
+    ['Coaching session for a career change', 60],
+    ['Sleep support program', 25],
+  ],
+  fitness: [
+    ['Yoga class, drop in', 22],
+    ['Gym membership, one month', 65],
+    ['Sports massage', 60],
+  ],
+}
+const LABEL = { everyday: 'Everyday health', mental: 'Mental wellbeing', fitness: 'Physical wellbeing' }
+const FIXED = ['everyday', 'mental', 'fitness']
+
+/* The story. Each step names the screen the phone shows and anything that
+   has already been spent by that point, so stepping back and forth is exact. */
+const STORY = [
+  { screen: 'enroll', added: false, spent: [],
+    k: 'Meet Maya', h: 'She is 22, in her first job, choosing her own health plan for the first time.',
+    p: 'Until this year she was on a parent’s plan. Money is tight, and anything that is not rent or food is the first thing she cuts.' },
+  { screen: 'enroll', added: true, spent: [],
+    k: 'One tap', h: 'While she enrolls, she sees one extra and adds it.',
+    p: 'No second form, no separate account. It is offered where she is already making the decision.' },
+  { screen: 'home', added: true, spent: [],
+    k: 'It lives with her care', h: '$300 is set aside for her wellbeing, and only for that.',
+    p: 'It sits in the same place as her appointments and her card, so she does not have to remember it exists.' },
+  { screen: 'shelf', cat: 'fitness', added: true, spent: [],
+    k: 'The 24th', h: 'Rent went out last week. The yoga class she likes is $22.',
+    p: 'Most months this is where she skips it. Not because she does not want to go, but because it has to compete with everything else.' },
+  { screen: 'paid', cat: 'fitness', item: 0, added: true, spent: [['fitness', 0]],
+    k: 'She goes', h: 'Nothing leaves her bank account.',
+    p: 'The money was never part of the monthly fight, so the class did not have to win it.' },
+  { screen: 'activity', added: true, spent: [['fitness', 0], ['everyday', 0], ['mental', 0], ['fitness', 0]],
+    k: 'A few months on', h: 'Two classes, allergy season, and an app that helps her sleep.',
+    p: 'Small things, all of them the kind she used to put off. The balance shows what is left for the rest of the year.' },
+]
+
+function useExtras() {
+  // The two open slots are whatever leads round 2 beyond the fixed three.
+  const [rows, setRows] = useState([])
+  useEffect(() => {
+    if (!isConfigured) return
+    let alive = true
+    supabase.from('bet2_responses').select('age, choices')
+      .then(({ data, error }) => { if (alive && !error) setRows(data || []) })
+    return () => { alive = false }
+  }, [])
+  return useMemo(() => {
+    const a = analyzeResponses(rows, { round: 2 })
+    const extra = a.benefits.filter((b) => !FIXED.includes(b.id)).slice(0, 2)
+    return { n: a.n, extra }
+  }, [rows])
+}
+
+function Money({ value }) {
+  // Counts toward the new balance so a payment is seen, not just reported.
+  const [shown, setShown] = useState(value)
+  const from = useRef(value)
+  useEffect(() => {
+    const a = from.current, b = value
+    if (a === b) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { from.current = b; setShown(b); return }
+    let raf; const t0 = performance.now()
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / 600)
+      setShown(Math.round(a + (b - a) * (1 - Math.pow(1 - k, 3))))
+      if (k < 1) raf = requestAnimationFrame(tick); else from.current = b
+    }
+    raf = requestAnimationFrame(tick)
+    return () => { cancelAnimationFrame(raf); from.current = b }
+  }, [value])
+  return <>${shown}</>
+}
+
+function Ring({ left }) {
+  const r = 52, c = 2 * Math.PI * r
+  return (
+    <svg className="pt-ring" viewBox="0 0 128 128" aria-hidden="true">
+      <circle cx="64" cy="64" r={r} className="pt-ring-bg" />
+      <circle cx="64" cy="64" r={r} className="pt-ring-fg" strokeDasharray={c} strokeDashoffset={c * (1 - left / START)} transform="rotate(-90 64 64)" />
+    </svg>
+  )
+}
+
+export default function Prototype() {
+  const { n, extra } = useExtras()
+  const [mode, setMode] = useState('story')
+  const [step, setStep] = useState(0)
+  // Explore mode keeps its own state so the story can always be replayed clean.
+  const [free, setFree] = useState({ screen: 'home', cat: 'fitness', item: 0, added: true, spent: [] })
+
+  const s = mode === 'story' ? STORY[step] : free
+  const spentTotal = s.spent.reduce((t, [c, i]) => t + SHELF[c][i][1], 0)
+  const left = START - spentTotal
+  const story = mode === 'story'
+  const go = (patch) => { if (!story) setFree((f) => ({ ...f, ...patch })) }
+  const buy = (cat, item) => {
+    if (story) return
+    if (SHELF[cat][item][1] > left) return
+    setFree((f) => ({ ...f, screen: 'paid', cat, item, spent: [...f.spent, [cat, item]] }))
+  }
+
+  // Arrow keys step the story, so it can be driven from a clicker.
+  useEffect(() => {
+    if (!story) return
+    const onKey = (e) => {
+      if (e.key === 'ArrowRight') setStep((x) => Math.min(STORY.length - 1, x + 1))
+      if (e.key === 'ArrowLeft') setStep((x) => Math.max(0, x - 1))
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [story])
+
+  const Tile = ({ id }) => (
+    <button type="button" className="pt-tile" onClick={() => go({ screen: 'shelf', cat: id })} tabIndex={story ? -1 : 0}>
+      <span className="pt-tile-ico"><BenefitIcon name={R2_BY_ID[id].icon} size={20} /></span>
+      <span>{LABEL[id]}</span>
+    </button>
+  )
+
+  const screen = (() => {
+    if (s.screen === 'enroll') return (
+      <div className="pt-body">
+        <div className="pt-steps">Step 3 of 4 · Extras</div>
+        <h3 className="pt-h">Anything to add to your plan?</h3>
+        <div className={'pt-offer' + (s.added ? ' on' : '')}>
+          <div className="pt-offer-top">
+            <div>
+              <div className="pt-offer-name">Wellbeing allowance</div>
+              <div className="pt-offer-sub">$300 a year. Spend it your way.</div>
+            </div>
+            <button type="button" className={'pt-switch' + (s.added ? ' on' : '')} role="switch" aria-checked={s.added}
+              aria-label="Add the wellbeing allowance" onClick={() => go({ added: !s.added })} tabIndex={story ? -1 : 0}><span /></button>
+          </div>
+          <div className="pt-chips">{FIXED.map((id) => <span key={id}><BenefitIcon name={R2_BY_ID[id].icon} size={13} />{LABEL[id]}</span>)}</div>
+          <p className="pt-small">For the everyday things a plan usually leaves out. You decide how to split it.</p>
+        </div>
+        <div className="pt-offer pt-muted">
+          <div className="pt-offer-name">Other extras</div>
+          <div className="pt-offer-sub">Shown here as they are today.</div>
+        </div>
+        <button type="button" className="pt-btn" onClick={() => go({ screen: 'home' })} tabIndex={story ? -1 : 0}>
+          {s.added ? 'Continue with the allowance' : 'Continue'}
+        </button>
+      </div>
+    )
+    if (s.screen === 'home') return (
+      <div className="pt-body">
+        <div className="pt-hi">Hi, Maya</div>
+        <div className="pt-balance">
+          <Ring left={left} />
+          <div className="pt-balance-n"><b><Money value={left} /></b><span>left of ${START} this year</span></div>
+        </div>
+        <div className="pt-lab">Spend it on</div>
+        <div className="pt-tiles">
+          {FIXED.map((id) => <Tile key={id} id={id} />)}
+          {[0, 1].map((i) => extra[i]
+            ? <div key={i} className="pt-tile pt-tile-open"><span className="pt-tile-ico"><BenefitIcon name={R2_BY_ID[extra[i].id].icon} size={20} /></span><span>{R2_BY_ID[extra[i].id].name}</span><em>leading our survey</em></div>
+            : <div key={i} className="pt-tile pt-tile-open"><span className="pt-tile-ico">+</span><span>Open slot</span><em>decided by our survey</em></div>)}
+        </div>
+        <button type="button" className="pt-link" onClick={() => go({ screen: 'activity' })} tabIndex={story ? -1 : 0}>See your activity</button>
+      </div>
+    )
+    if (s.screen === 'shelf') return (
+      <div className="pt-body">
+        <button type="button" className="pt-back" onClick={() => go({ screen: 'home' })} tabIndex={story ? -1 : 0}>&larr; Back</button>
+        <h3 className="pt-h"><BenefitIcon name={R2_BY_ID[s.cat].icon} size={20} /> {LABEL[s.cat]}</h3>
+        <div className="pt-left"><Money value={left} /> left</div>
+        <ul className="pt-list">
+          {SHELF[s.cat].map(([name, price], i) => (
+            <li key={name} className={story && i === 0 && s.cat === 'fitness' ? 'hot' : ''}>
+              <div><b>{name}</b><span>${price} · example price</span></div>
+              <button type="button" className="pt-use" onClick={() => buy(s.cat, i)} disabled={price > left} tabIndex={story ? -1 : 0}>Use allowance</button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+    if (s.screen === 'paid') {
+      const [name, price] = SHELF[s.cat][s.item]
+      return (
+        <div className="pt-body pt-center">
+          <div className="pt-check" aria-hidden="true">&#10003;</div>
+          <h3 className="pt-h">Paid with your allowance</h3>
+          <p className="pt-paid-item">{name}</p>
+          <div className="pt-paid-row"><span>From your allowance</span><b>${price}</b></div>
+          <div className="pt-paid-row"><span>From your pocket</span><b>$0</b></div>
+          <div className="pt-paid-row pt-paid-left"><span>Left this year</span><b><Money value={left} /></b></div>
+          <button type="button" className="pt-btn" onClick={() => go({ screen: 'home' })} tabIndex={story ? -1 : 0}>Done</button>
+        </div>
+      )
+    }
+    return (
+      <div className="pt-body">
+        <button type="button" className="pt-back" onClick={() => go({ screen: 'home' })} tabIndex={story ? -1 : 0}>&larr; Back</button>
+        <h3 className="pt-h">Your activity</h3>
+        <div className="pt-balance pt-balance-sm">
+          <Ring left={left} />
+          <div className="pt-balance-n"><b><Money value={left} /></b><span>left of ${START}</span></div>
+        </div>
+        {s.spent.length === 0 ? <p className="pt-small">Nothing spent yet.</p> : (
+          <ul className="pt-act">
+            {s.spent.map(([c, i], k) => (
+              <li key={k}><span className="pt-tile-ico sm"><BenefitIcon name={R2_BY_ID[c].icon} size={15} /></span><span>{SHELF[c][i][0]}</span><b>${SHELF[c][i][1]}</b></li>
+            ))}
+          </ul>
+        )}
+        <div className="pt-paid-row"><span>From your pocket, all year</span><b>$0</b></div>
+      </div>
+    )
+  })()
+
+  return (
+    <div className="grid" style={{ gap: 18 }}>
+      {/* The phone sits beside the title so the whole of it is on screen while presenting. */}
+      <div className="pt-stage">
+        <div className="pt-side">
+          <div>
+            <div className="eyebrow">Concept prototype</div>
+            <h1 style={{ fontFamily: 'var(--serif)', fontWeight: 600, fontSize: 'clamp(24px,4vw,32px)', margin: '4px 0 6px' }}>
+              The package, as a member would meet it
+            </h1>
+            <p className="lede" style={{ margin: 0 }}>
+              A clickable sketch of the experience inside a health plan&rsquo;s own app: adding the allowance at enrollment,
+              seeing the balance, and spending it. The plan here has no name on purpose. Picture it in yours.
+            </p>
+          </div>
+
+          <div className="pt-note">
+            <b>A student research concept.</b> This is not a Kaiser Permanente product, design or screen, and nothing here has been priced or approved.
+            Item prices are examples.
+          </div>
+
+          <div className="pt-modes" role="group" aria-label="How to use the prototype">
+            <button type="button" className={story ? 'on' : ''} aria-pressed={story} onClick={() => setMode('story')}>Story</button>
+            <button type="button" className={!story ? 'on' : ''} aria-pressed={!story} onClick={() => setMode('explore')}>Explore</button>
+          </div>
+
+          {story ? (
+            <div className="pt-story" aria-live="polite">
+              <div className="pt-story-k">{step + 1} of {STORY.length} · {STORY[step].k}</div>
+              <h2>{STORY[step].h}</h2>
+              <p>{STORY[step].p}</p>
+              <div className="pt-nav">
+                <button type="button" className="btn ghost sm" onClick={() => setStep((x) => Math.max(0, x - 1))} disabled={step === 0}>&larr; Back</button>
+                {step < STORY.length - 1
+                  ? <button type="button" className="btn sm" onClick={() => setStep((x) => x + 1)}>Next &rarr;</button>
+                  : <button type="button" className="btn sm" onClick={() => { setFree({ screen: 'home', cat: 'fitness', item: 0, added: true, spent: [] }); setMode('explore') }}>Try it yourself &rarr;</button>}
+              </div>
+              <div className="pt-dots" aria-hidden="true">{STORY.map((_, i) => <span key={i} className={i === step ? 'on' : i < step ? 'done' : ''} />)}</div>
+            </div>
+          ) : (
+            <div className="pt-story">
+              <div className="pt-story-k">Explore</div>
+              <h2>Tap around the phone.</h2>
+              <p>Open a category and use the allowance on anything. The balance moves, and nothing ever comes out of pocket.</p>
+              <div className="pt-nav">
+                <button type="button" className="btn ghost sm" onClick={() => setFree({ screen: 'enroll', cat: 'fitness', item: 0, added: false, spent: [] })}>Start at enrollment</button>
+                <button type="button" className="btn ghost sm" onClick={() => setFree({ screen: 'home', cat: 'fitness', item: 0, added: true, spent: [] })}>Reset the balance</button>
+              </div>
+            </div>
+          )}
+
+          <ul className="pt-points">
+            <li><b>Three benefits are fixed:</b> everyday health, mental wellbeing and physical wellbeing.</li>
+            <li><b>Up to two more are earned.</b> The open slots on the home screen show whatever is leading round 2 of our survey{n ? `, from ${n} ${n === 1 ? 'person' : 'people'} so far` : ''}.</li>
+            <li><b>No price to the member is shown,</b> because we have not tested one.</li>
+          </ul>
+        </div>
+
+        <div className="pt-phone-wrap">
+          <div className="pt-phone" role="group" aria-label="Prototype phone screen">
+            <div className="pt-bar"><span className="pt-logo" aria-hidden="true" /> Your health plan<span className="pt-tag">concept</span></div>
+            {screen}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
