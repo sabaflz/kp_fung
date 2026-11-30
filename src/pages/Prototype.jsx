@@ -6,9 +6,10 @@ import BenefitIcon from '../components/BenefitIcon.jsx'
 /* A clickable picture of the package as a member would meet it.
 
    It is NOT a copy of any real insurer's site or app. The plan in the mock
-   has no name, its colours are its own, and the page says so, because the
+   has no name, logo or borrowed layout, and the page says so, because the
    point is to let a partner imagine the experience in their own product, not
-   to imitate that product.
+   to imitate that product. The blue is the project's own, used at the
+   partners' request.
 
    Everything with a dollar sign besides the allowance is an example price,
    labelled as such on screen. The allowance itself has no price to the
