@@ -238,7 +238,11 @@ export default function Bet3() {
     // Flyer page events are a different step (flyer to landing page), so
     // they are counted on their own and never as landing-page visits.
     const flyerBy = {}
+    // Finished survey runs, by source. Counted on their own: the survey can
+    // open as a fresh visit, so a run is matched to its link, not a session.
+    const doneBy = {}
     for (const e of events) {
+      if (e.event === 'done') { const k = e.source || 'direct'; doneBy[k] = (doneBy[k] || 0) + 1; continue }
       if (e.event === 'flyer' || e.event === 'flyer_click') {
         const f = (flyerBy[e.session] ||= { source: e.source || 'direct', ms: null })
         if (e.source) f.source = e.source
@@ -258,7 +262,7 @@ export default function Bet3() {
     const clicked = visits.filter((v) => v.cta.length)
     const bySource = {}
     for (const v of visits) {
-      const g = (bySource[v.source] ||= { source: v.source, visits: 0, clicked: 0, survey: 0, email: 0 })
+      const g = (bySource[v.source] ||= { source: v.source, visits: 0, clicked: 0, survey: 0, email: 0, done: 0 })
       g.visits++
       if (v.cta.length) g.clicked++
       if (v.survey) g.survey++
@@ -281,7 +285,10 @@ export default function Bet3() {
       clickRate: visits.length ? clicked.length / visits.length : 0,
       medianMs: median(clicked.map((v) => v.firstMs).filter((x) => x != null)),
       within60: clicked.filter((v) => v.firstMs != null && v.firstMs <= 60000).length,
-      sources: Object.values(bySource).sort((a, b) => b.visits - a.visits),
+      sources: (() => {
+        for (const [k, n] of Object.entries(doneBy)) (bySource[k] ||= { source: k, visits: 0, clicked: 0, survey: 0, email: 0, done: 0 }).done = n
+        return Object.values(bySource).sort((a, b) => b.visits - a.visits)
+      })(),
       labels: Object.entries(labels).sort((a, b) => b[1] - a[1]),
     }
   }, [events])
@@ -539,7 +546,7 @@ export default function Bet3() {
               <h4 className="b2-resp-h4" style={{ marginTop: 22 }}>Where they came from</h4>
               <div className="b2-ci-wrap">
                 <table className="b2-ci">
-                  <thead><tr><th>Source</th><th className="num">Visits</th><th className="num">Next step</th><th className="num">Survey</th><th className="num">Email</th></tr></thead>
+                  <thead><tr><th>Source</th><th className="num">Visits</th><th className="num">Next step</th><th className="num">Survey</th><th className="num">Finished</th><th className="num">Email</th></tr></thead>
                   <tbody>
                     {funnel.sources.map((s) => (
                       <tr key={s.source}>
@@ -547,6 +554,7 @@ export default function Bet3() {
                         <td className="num">{s.visits}</td>
                         <td className="num">{s.clicked} ({s.visits ? Math.round((s.clicked / s.visits) * 100) : 0}%)</td>
                         <td className="num">{s.survey}</td>
+                        <td className="num">{s.done || 0}</td>
                         <td className="num">{srcEmail(s)}</td>
                       </tr>
                     ))}

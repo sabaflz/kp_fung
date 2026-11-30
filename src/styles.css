@@ -1295,3 +1295,8 @@ div.pt-tile-open{cursor:default}
   .pt-phone{height:620px}
 }
 @media (prefers-reduced-motion:reduce){ .pt-ring-fg,.pt-switch,.pt-switch span,.pt-offer{transition:none} }
+
+/* The prototype inside a slide: not clickable there, it plays on its own. */
+.pt-embed{pointer-events:none; position:relative}
+.pt-embed .pt-body{overflow:hidden; padding-bottom:52px}
+.pt-embed-cap{position:absolute; left:0; right:0; bottom:0; background:rgba(20,27,43,.92); color:#fff; font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; text-align:center; padding:9px 8px}

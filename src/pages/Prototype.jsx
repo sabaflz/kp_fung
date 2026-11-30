@@ -118,7 +118,7 @@ function Ring({ left }) {
   )
 }
 
-export default function Prototype() {
+export default function Prototype({ embed = false }) {
   const { n, extra } = useExtras()
   const [mode, setMode] = useState('story')
   const [step, setStep] = useState(0)
@@ -141,9 +141,17 @@ export default function Prototype() {
     if (story) setMode('explore')
   }
 
+  // Embedded in a slide, the story plays itself on a loop: a recording that
+  // cannot fail to load. The last step holds a little longer.
+  useEffect(() => {
+    if (!embed) return
+    const t = setTimeout(() => setStep((x) => (x + 1) % STORY.length), step === STORY.length - 1 ? 5200 : 3400)
+    return () => clearTimeout(t)
+  }, [embed, step])
+
   // Arrow keys step the story, so it can be driven from a clicker.
   useEffect(() => {
-    if (!story) return
+    if (!story || embed) return
     const onKey = (e) => {
       if (e.key === 'ArrowRight') setStep((x) => Math.min(STORY.length - 1, x + 1))
       if (e.key === 'ArrowLeft') setStep((x) => Math.max(0, x - 1))
@@ -250,6 +258,14 @@ export default function Prototype() {
       </div>
     )
   })()
+
+  if (embed) return (
+    <div className="pt-phone pt-embed" aria-label="The prototype, playing through one month">
+      <div className="pt-bar"><span className="pt-logo" aria-hidden="true" /> Your health plan<span className="pt-tag">concept</span></div>
+      {screen}
+      <div className="pt-embed-cap">{step === 0 ? 'At enrollment' : STORY[step].k}</div>
+    </div>
+  )
 
   return (
     <div className="grid" style={{ gap: 18 }}>
