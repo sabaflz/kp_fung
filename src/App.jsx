@@ -124,10 +124,11 @@ export default function App() {
 
   // The tab title. Public pages keep the neutral one from index.html, which
   // never names the team's workspace or anyone behind the study.
-  const isPublic = /^\/(packages|plan|offer)/.test(location.pathname)
+  const isPublic = /^\/(packages|plan|offer|try)/.test(location.pathname)
   useEffect(() => {
-    document.title = isPublic || !session ? PUBLIC_TITLE : 'Benefits Research'
-  }, [isPublic, session])
+    document.title = location.pathname === '/try' ? 'Wellbeing allowance: a student concept'
+      : isPublic || !session ? PUBLIC_TITLE : 'Benefits Research'
+  }, [isPublic, session, location.pathname])
 
   // Public, standalone package-choice survey: no nav, no sign-in.
   if (location.pathname.startsWith('/packages')) {
@@ -140,6 +141,9 @@ export default function App() {
   if (location.pathname.startsWith('/plan')) return <Landing />
   // Public flyer on its own, for Bet #3 sessions and posts. No sign-in.
   if (location.pathname.startsWith('/offer')) return <Offer />
+  // The prototype on its own, for a real phone. Public like the flyer: it
+  // carries no plan's name and says it is a student concept.
+  if (location.pathname === '/try') return <Prototype full />
 
   if (loading) return <div className="center"><span className="spin" /></div>
   // Signed out on an address the app does not have: most likely a mistyped
