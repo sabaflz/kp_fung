@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth, signOut } from './lib/auth.jsx'
-import { isViewer, isOwner } from './lib/team.js'
+import { isViewer, isOwner, EMBED } from './lib/team.js'
 import { ThemeToggle, ExitIcon, useToast, copyText } from './components/ui.jsx'
 import Login from './pages/Login.jsx'
 import Goal from './pages/Goal.jsx'
@@ -198,7 +198,7 @@ export default function App() {
   const currentTitle = sectionFor(location.pathname)[1]
 
   return (
-    <div className={'layout' + (collapsed ? ' nav-collapsed' : '') + (drawerOpen ? ' drawer-open' : '')}>
+    <div className={'layout' + (EMBED ? ' embed' : '') + (collapsed ? ' nav-collapsed' : '') + (drawerOpen ? ' drawer-open' : '')}>
       {drawerOpen && <div className="nav-scrim" onClick={closeDrawer} />}
 
       <aside className="sidebar">
