@@ -39,38 +39,101 @@ const Head = ({ ey, eyp, h, hp }) => (
   </div>
 )
 
-/* ---- 1 · The moment. No title, no names: the room meets a person first. ---- */
+/* ---- Drawings. Every picture in this deck is drawn here, in the deck's own
+   blue, so nothing is borrowed and nothing can fail to load. ---- */
+const Ico = ({ d, size = 30, stroke = '#003087', sw = 2 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
+)
+const ICONS = {
+  chat: <><path d="M4 5h16v11H9l-5 4z" /><path d="M9 10h.01M12 10h.01M15 10h.01" /></>,
+  tag: <><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.2" /></>,
+  phone: <><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></>,
+  wait: <><path d="M7 3h10M7 21h10M8 3c0 5 8 4 8 9s-8 4-8 9M16 3c0 5-8 4-8 9s8 4 8 9" /></>,
+  check: <path d="M4 12.5l5 5L20 6.5" />,
+  bars: <path d="M5 20V10M12 20V4M19 20v-7" />,
+  fix: <><path d="M14.5 6.5a4 4 0 0 0 5 5L11 20l-3.5.5.5-3.5z" /></>,
+  cap: <><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11.5V16c2 2 10 2 12 0v-4.5" /></>,
+  form: <><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M9 8h6M9 12h6M9 16h3" /></>,
+  gap: <><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5h.01" /></>,
+}
+
+/* ---- 1 · The moment. No title, no names: the room meets a person first.
+   The picture is the appointment that never happened. ---- */
+const Missed = (
+  <svg width="330" height="350" viewBox="0 0 330 350" aria-hidden="true">
+    <rect x="20" y="40" width="290" height="290" rx="26" fill="#15264A" stroke="#2B4A73" strokeWidth="3" />
+    <rect x="20" y="40" width="290" height="74" rx="26" fill="#1D3A6E" />
+    <rect x="20" y="88" width="290" height="26" fill="#1D3A6E" />
+    <rect x="86" y="18" width="16" height="48" rx="8" fill="#8FC3F2" />
+    <rect x="228" y="18" width="16" height="48" rx="8" fill="#8FC3F2" />
+    <text x="165" y="92" textAnchor="middle" fill="#8FC3F2" fontFamily="Inter, sans-serif" fontWeight="700" fontSize="24" letterSpacing="5">SUMMER</text>
+    {[0, 1, 2, 3].map((r) => [0, 1, 2, 3, 4].map((c) => (
+      <rect key={`${r}${c}`} x={46 + c * 50} y={136 + r * 46} width="38" height="34" rx="8"
+        fill={r === 2 && c === 3 ? 'none' : '#22355C'} stroke={r === 2 && c === 3 ? '#8FC3F2' : 'none'} strokeWidth="3" strokeDasharray="7 6" />
+    )))}
+    <path d="M203 235l24 20M227 235l-24 20" stroke="#8FC3F2" strokeWidth="4" strokeLinecap="round" />
+  </svg>
+)
 const S1 = (
-  <div style={{ ...base(NAVY, '#EEF3FA'), justifyContent: 'center', gap: 30, padding: '70px 96px' }}>
-    <p style={{ fontFamily: SERIF, fontSize: 58, fontWeight: 600, lineHeight: 1.14, color: '#FFFFFF', margin: 0 }}>
-      <T p="m2.l1">This summer, Jordan, who is 21, noticed something wrong with the skin around their eyes.</T>
-    </p>
-    <p style={{ fontFamily: SERIF, fontSize: 58, fontWeight: 600, lineHeight: 1.14, color: '#8FC3F2', margin: 0 }}>
-      <T p="m2.l2">Jordan never got it checked.</T>
-    </p>
-    <p style={{ fontSize: 19, color: '#8FA6C6', margin: '14px 0 0' }}>
-      <T p="m.src">From one of our interviews, October 2026. A working student, insured since childhood.</T>
-    </p>
+  <div style={{ ...base(NAVY, '#EEF3FA'), flexDirection: 'row', alignItems: 'center', gap: 50, padding: '70px 84px' }}>
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 28 }}>
+      <p style={{ fontFamily: SERIF, fontSize: 54, fontWeight: 600, lineHeight: 1.14, color: '#FFFFFF', margin: 0 }}>
+        <T p="m2.l1">This summer, Jordan, who is 21, noticed something wrong with the skin around their eyes.</T>
+      </p>
+      <p style={{ fontFamily: SERIF, fontSize: 54, fontWeight: 600, lineHeight: 1.14, color: '#8FC3F2', margin: 0 }}>
+        <T p="m2.l2">Jordan never got it checked.</T>
+      </p>
+      <p style={{ fontSize: 19, color: '#8FA6C6', margin: '8px 0 0' }}>
+        <T p="m.src">From one of our interviews, October 2026. A working student, insured since childhood.</T>
+      </p>
+    </div>
+    <div style={{ flex: 'none' }}>{Missed}</div>
   </div>
 )
 
-/* ---- 2 · Why: insured, and still going without. Health impact. ---- */
-const Big = ({ k, n, t, s }) => (
-  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
-    <span style={{ fontFamily: SERIF, fontSize: 104, fontWeight: 600, lineHeight: 0.95, color: '#FFFFFF' }}><T p={`w.n${k}`}>{n}</T></span>
-    <p style={{ fontSize: 21, lineHeight: 1.4, color: '#D6E4F7', margin: 0 }}><T p={`w.t${k}`} b="#FFFFFF">{t}</T></p>
-    <span style={{ fontSize: 13.5, color: '#8FA6C6' }}><T p={`w.s${k}`}>{s}</T></span>
-  </div>
+/* ---- 2 · Why: insured, and still going without. Health impact.
+   Ten people with four filled in is the statistic; the ring is the other. ---- */
+const Person = ({ on }) => (
+  <svg width="50" height="92" viewBox="0 0 50 92" aria-hidden="true">
+    <circle cx="25" cy="16" r="13" fill={on ? '#8FC3F2' : '#2B4A73'} />
+    <path d="M4 88V56a21 21 0 0 1 42 0v32z" fill={on ? '#8FC3F2' : '#2B4A73'} />
+  </svg>
 )
+const RingStat = ({ pct }) => {
+  const r = 62, c = 2 * Math.PI * r
+  return (
+    <svg width="160" height="160" viewBox="0 0 160 160" aria-hidden="true">
+      <circle cx="80" cy="80" r={r} fill="none" stroke="#2B4A73" strokeWidth="18" />
+      <circle cx="80" cy="80" r={r} fill="none" stroke="#8FC3F2" strokeWidth="18" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c * (1 - pct)} transform="rotate(-90 80 80)" />
+    </svg>
+  )
+}
 const S2 = (
-  <div style={{ ...base(NAVY, '#C9D6EA'), gap: 26 }}>
+  <div style={{ ...base(NAVY, '#C9D6EA'), gap: 22 }}>
     <span style={{ ...tag('#6FB0EC'), fontSize: 15, letterSpacing: '2.5px' }}><T p="w.ey">Insured, and still going without</T></span>
-    <h2 style={{ fontFamily: SERIF, fontSize: 46, fontWeight: 600, lineHeight: 1.1, color: '#FFFFFF', margin: 0, maxWidth: 1050 }}>
+    <h2 style={{ fontFamily: SERIF, fontSize: 42, fontWeight: 600, lineHeight: 1.12, color: '#FFFFFF', margin: 0, maxWidth: 1080 }}>
       <T p="w2.h2">Jordan’s dad had hurt his shoulder that month. The family’s health money seemed used up, so Jordan decided to wait.</T>
     </h2>
-    <div style={{ display: 'flex', gap: 46, flex: 1, alignItems: 'center' }}>
-      <Big k="1" n="40%" t="of adults under 30 **skipped or put off care they needed** last year because of cost." s="KFF, 2026. All adults: 28%." />
-      <Big k="2" n="67%" t="of 18 to 34 year olds feel **“consumed” by worries about money**." s="American Psychological Association, Stress in America 2023." />
+    <div style={{ display: 'flex', gap: 30, flex: 1, alignItems: 'stretch' }}>
+      <div style={{ flex: 1.25, background: '#15264A', borderRadius: 18, padding: '22px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14 }}>
+        <div style={{ display: 'flex', gap: 7 }}>{[...Array(10)].map((_, i) => <Person key={i} on={i < 4} />)}</div>
+        <p style={{ fontSize: 22, lineHeight: 1.38, color: '#D6E4F7', margin: 0 }}>
+          <T p="w3.t1" b="#FFFFFF">**4 in 10 adults under 30** skipped or put off care they needed last year because of cost.</T>
+        </p>
+        <span style={{ fontSize: 13.5, color: '#8FA6C6' }}><T p="w.s1">KFF, 2026. All adults: 28%.</T></span>
+      </div>
+      <div style={{ flex: 1, background: '#15264A', borderRadius: 18, padding: '22px 28px', display: 'flex', alignItems: 'center', gap: 22 }}>
+        <div style={{ position: 'relative', flex: 'none' }}>
+          <RingStat pct={0.67} />
+          <span style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center', fontFamily: SERIF, fontSize: 40, fontWeight: 600, color: '#FFFFFF' }}><T p="w.n2">67%</T></span>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <p style={{ fontSize: 21, lineHeight: 1.38, color: '#D6E4F7', margin: 0 }}>
+            <T p="w.t2" b="#FFFFFF">of 18 to 34 year olds feel **“consumed” by worries about money**.</T>
+          </p>
+          <span style={{ fontSize: 13.5, color: '#8FA6C6' }}><T p="w.s2">American Psychological Association, Stress in America 2023.</T></span>
+        </div>
+      </div>
     </div>
     <div style={{ display: 'flex', justifyContent: 'space-between', borderTop: '2px solid #2B4A73', paddingTop: 14, fontSize: 18, color: '#AEC2DD' }}>
       <span><T p="w.team">Saba Feilizadeh · Derek Hernandez Alonso · Alexandra Arcaro</T></span>
@@ -80,8 +143,9 @@ const S2 = (
 )
 
 /* ---- 3 · What they do today. The real competitor. ---- */
-const Way = ({ k, h, p }) => (
-  <div style={{ ...card, flex: 1, gap: 6, padding: '18px 20px' }}>
+const Way = ({ k, ico, h, p }) => (
+  <div style={{ ...card, flex: 1, gap: 8, padding: '18px 20px' }}>
+    <span style={{ width: 58, height: 58, borderRadius: 16, background: '#E7EEF9', display: 'grid', placeItems: 'center' }}><Ico d={ICONS[ico]} /></span>
     <h3 style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 600, lineHeight: 1.15, color: '#16233E', margin: 0 }}><T p={`t.h${k}`}>{h}</T></h3>
     <p style={{ fontSize: 16.5, lineHeight: 1.42, color: '#5B6678', margin: 0 }}><T p={`t.p${k}`}>{p}</T></p>
   </div>
@@ -91,44 +155,60 @@ const S3 = (
     {BAR}
     <Head eyp="t.ey" ey="What they do today" hp="t.h2" h="Our competitor is not another plan. It is going without." />
     <div style={{ display: 'flex', gap: 14 }}>
-      <Way k="1b" h="Ask an AI what it might be" p="Jordan did exactly this, meaning to see a doctor later." />
-      <Way k="2" h="Find the free version" p="One person backed out of a calorie tracking app the moment it asked for a subscription." />
-      <Way k="3" h="Call a parent" p="A new teacher in her first apartment still lets her parents handle all of it." />
-      <Way k="4" h="Wait and hope" p="“It kind of feels like something I’ll deal with when the time comes.”" />
+      <Way k="1b" ico="chat" h="Ask an AI what it might be" p="Jordan did exactly this, meaning to see a doctor later." />
+      <Way k="2" ico="tag" h="Find the free version" p="One person backed out of a calorie tracking app the moment it asked for a subscription." />
+      <Way k="3" ico="phone" h="Call a parent" p="A new teacher in her first apartment still lets her parents handle all of it." />
+      <Way k="4" ico="wait" h="Wait and hope" p="“It kind of feels like something I’ll deal with when the time comes.”" />
     </div>
-    <div style={{ ...card, flex: 1, borderLeft: '7px solid #003087', justifyContent: 'center', gap: 10 }}>
-      <p style={{ fontFamily: SERIF, fontSize: 31, fontWeight: 600, lineHeight: 1.28, color: '#16233E', margin: 0 }}>
-        <T p="t.quote">“Most of it kind of includes families, or some pre-notion of an already established life. We already grew up being pretty much very independent.”</T>
-      </p>
-      <span style={{ fontSize: 16, color: '#7A8291' }}><T p="t.who">A young adult on his first employer plan, in one of our 11 interviews</T></span>
+    <div style={{ flex: 1, background: '#003087', borderRadius: 16, padding: '22px 34px', display: 'flex', alignItems: 'center', gap: 26 }}>
+      <span style={{ fontFamily: SERIF, fontSize: 150, lineHeight: 0.7, color: '#8FC3F2', flex: 'none', alignSelf: 'flex-start', marginTop: 34 }} aria-hidden="true">“</span>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <p style={{ fontFamily: SERIF, fontSize: 30, fontWeight: 600, lineHeight: 1.28, color: '#FFFFFF', margin: 0 }}>
+          <T p="t2.quote">Most of it kind of includes families, or some pre-notion of an already established life. We already grew up being pretty much very independent.</T>
+        </p>
+        <span style={{ fontSize: 16, color: '#AEC2DD' }}><T p="t.who">A young adult on his first employer plan, in one of our 11 interviews</T></span>
+      </div>
     </div>
   </div>
 )
 
-/* ---- 4 · The comparison: the same day of the month, twice. ---- */
-const Col = ({ k, lab, c, bg, fg, rows, end }) => (
-  <div style={{ flex: 1, background: bg, borderRadius: 16, padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 14, border: bg === '#FFFFFF' ? '1px solid #E4E2DB' : 'none' }}>
-    <span style={tag(c)}><T p={`c.l${k}`}>{lab}</T></span>
-    {rows.map((r, i) => (
-      <p key={i} style={{ fontSize: 22, lineHeight: 1.36, color: fg, margin: 0 }}><T p={`c.r${k}${i}`}>{r}</T></p>
+/* ---- 4 · The comparison: the same day of the month, twice.
+   One pot of money where health has to fight for room, against the same pot
+   with a second one beside it that nothing else can touch. The widths are a
+   picture of the idea, not anyone's budget, and the slide says so. ---- */
+const Pot = ({ parts }) => (
+  <div style={{ display: 'flex', height: 130, borderRadius: 16, overflow: 'hidden', width: '100%' }}>
+    {parts.map(([label, w, bg, fg]) => (
+      <span key={label} style={{ width: `${w}%`, background: bg, color: fg, display: 'grid', placeItems: 'center', fontSize: 21, fontWeight: 700, borderRight: '2px solid rgba(255,255,255,.55)' }}>{label}</span>
     ))}
-    <p style={{ fontFamily: SERIF, fontSize: 31, fontWeight: 600, lineHeight: 1.2, color: bg === '#FFFFFF' ? '#16233E' : '#FFFFFF', margin: 'auto 0 0' }}><T p={`c.e${k}`}>{end}</T></p>
   </div>
 )
 const S4 = (
-  <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 18 }}>
+  <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 16 }}>
     {BAR}
     <Head eyp="c.ey" ey="The same day, twice" hp="c.h2" h="The 24th of the month. Rent went out last week." />
     <div style={{ display: 'flex', gap: 18, flex: 1 }}>
-      <Col k="a" lab="Today" c="#9A5B13" bg="#FFFFFF" fg="#4A5568"
-        rows={['Every health cost comes out of the same money as rent and food.', 'So each one is a new decision, and it has to win.']}
-        end="It loses. The appointment waits." />
-      <Col k="b" lab="With a wellbeing allowance" c="#8FC3F2" bg="#003087" fg="#D6E4F7"
-        rows={['$300 a year is already set aside, and it can only be spent on wellbeing.', 'There is nothing to weigh it against.']}
-        end="The decision is already made." />
+      <div style={{ ...card, flex: 1, padding: '24px 28px', gap: 20 }}>
+        <span style={tag('#9A5B13')}><T p="c.la">Today</T></span>
+        <Pot parts={[['Rent', 52, '#C9CED8', '#3B4558'], ['Food', 24, '#DADEE6', '#3B4558'], ['The rest', 24, '#E9ECF1', '#3B4558']]} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <span style={{ border: '3px dashed #B45309', color: '#9A5B13', borderRadius: 12, padding: '16px 22px', fontSize: 22, fontWeight: 700, flex: 'none' }}><T p="c.q">The appointment?</T></span>
+          <span style={{ fontSize: 20, color: '#7A8291' }}><T p="c.qn">has to fit in somewhere, and win.</T></span>
+        </div>
+        <p style={{ fontFamily: SERIF, fontSize: 31, fontWeight: 600, lineHeight: 1.2, color: '#16233E', margin: 'auto 0 0' }}><T p="c.ea">It loses. The appointment waits.</T></p>
+      </div>
+      <div style={{ flex: 1, background: '#003087', borderRadius: 16, padding: '24px 28px', display: 'flex', flexDirection: 'column', gap: 20 }}>
+        <span style={tag('#8FC3F2')}><T p="c.lb">With a wellbeing allowance</T></span>
+        <Pot parts={[['Rent', 52, '#3D5FA8', '#FFFFFF'], ['Food', 24, '#5676B8', '#FFFFFF'], ['The rest', 24, '#7590C7', '#FFFFFF']]} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <span style={{ background: '#FFFFFF', color: '#003087', borderRadius: 12, padding: '18px 24px', fontSize: 24, fontWeight: 700, flex: 'none' }}><T p="c.a">$300 for wellbeing</T></span>
+          <span style={{ fontSize: 20, color: '#D6E4F7' }}><T p="c.an">already set aside. Nothing competes with it.</T></span>
+        </div>
+        <p style={{ fontFamily: SERIF, fontSize: 31, fontWeight: 600, lineHeight: 1.2, color: '#FFFFFF', margin: 'auto 0 0' }}><T p="c.eb">The decision is already made.</T></p>
+      </div>
     </div>
-    <p style={{ fontSize: 17, lineHeight: 1.4, color: '#7A8291', margin: 0 }}>
-      <T p="c.foot">It does not make care cheap. It takes the monthly argument away. That is the idea we set out to test.</T>
+    <p style={{ fontSize: 16.5, lineHeight: 1.4, color: '#7A8291', margin: 0 }}>
+      <T p="c2.foot">The bars are a picture of the idea, not real budgets. It does not make care cheap. It takes the monthly argument away, and that is what we set out to test.</T>
     </p>
   </div>
 )
@@ -181,8 +261,9 @@ function useProof() {
   const r2 = useMemo(() => analyzeResponses(rows, { round: 2 }), [rows])
   return { r1, r2, done }
 }
-const Bet = ({ k, lab, n, t, c }) => (
+const Bet = ({ k, ico, lab, n, t, c }) => (
   <div style={{ ...card, flex: 1, borderTop: `6px solid ${c}`, gap: 10 }}>
+    <span style={{ width: 54, height: 54, borderRadius: 14, background: '#F1F3F7', display: 'grid', placeItems: 'center' }}><Ico d={ICONS[ico]} stroke={c} sw={2.4} /></span>
     <span style={tag('#7A8291')}><T p={`p.l${k}`}>{lab}</T></span>
     <span style={{ fontFamily: SERIF, fontSize: 60, fontWeight: 600, lineHeight: 1, color: c }}>{n}</span>
     <p style={{ fontSize: 18.5, lineHeight: 1.42, color: '#16233E', margin: 0 }}><T p={`p.t${k}`} b="#003087">{t}</T></p>
@@ -196,11 +277,11 @@ function ProofSlide() {
       {BAR}
       <Head eyp="p.ey" ey="Proof" hp="p.h2" h="Three bets. We set the bar before each one." />
       <div style={{ display: 'flex', gap: 16, flex: 1 }}>
-        <Bet k="1" lab="Bet 1 · Do they want the choice?" c="#15803D" n={<T p="p.n1">5 of 5</T>}
+        <Bet k="1" ico="check" lab="Bet 1 · Do they want the choice?" c="#15803D" n={<T p="p.n1">5 of 5</T>}
           t="chose **money they control** over a bundle someone picked for them. Bar met." />
-        <Bet k="2" lab="Bet 2 · What goes in it?" c="#003087" n={people || '–'}
+        <Bet k="2" ico="bars" lab="Bet 2 · What goes in it?" c="#003087" n={people || '–'}
           t="young adults each made **ten trade-offs** between two packages of equal value. That ranked the benefits without asking anyone what they would pay." />
-        <Bet k="3" lab="Bet 3 · Will they act on it?" c="#B45309" n={<T p="p.n3">0 of 5</T>}
+        <Bet k="3" ico="fix" lab="Bet 3 · Will they act on it?" c="#B45309" n={<T p="p.n3">0 of 5</T>}
           t="clicked our first flyer. **We missed our own bar.** It read like a poster and hid its button, so we rebuilt it within the week." />
       </div>
       <div style={{ background: '#003087', borderRadius: 12, padding: '14px 24px' }}>
@@ -257,12 +338,14 @@ function LiveSlide() {
 }
 const S7 = <LiveSlide />
 
-/* ---- 8 · Go to market, and what the partner receives. ---- */
-const Go = ({ k, lab, h, p }) => (
-  <div style={{ flex: 1, background: '#15264A', borderRadius: 14, padding: '20px 22px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+/* ---- 8 · Go to market, and what the partner receives.
+   Three stops on one line, so the route reads left to right. ---- */
+const Go = ({ k, ico, lab, h, p }) => (
+  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 9, position: 'relative' }}>
+    <span style={{ width: 66, height: 66, borderRadius: '50%', background: '#FFFFFF', display: 'grid', placeItems: 'center', boxShadow: '0 0 0 6px #0E1E3A' }}><Ico d={ICONS[ico]} size={32} /></span>
     <span style={tag('#6FB0EC')}><T p={`g.l${k}`}>{lab}</T></span>
     <p style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 600, lineHeight: 1.2, color: '#FFFFFF', margin: 0 }}><T p={`g.h${k}`}>{h}</T></p>
-    <p style={{ fontSize: 16.5, lineHeight: 1.42, color: '#AEC2DD', margin: 0 }}><T p={`g.p${k}`}>{p}</T></p>
+    <p style={{ fontSize: 16.5, lineHeight: 1.42, color: '#AEC2DD', margin: 0, paddingRight: 18 }}><T p={`g.p${k}`}>{p}</T></p>
   </div>
 )
 const S8 = (
@@ -271,10 +354,11 @@ const S8 = (
     <h2 style={{ fontFamily: SERIF, fontSize: 44, fontWeight: 600, lineHeight: 1.06, color: '#FFFFFF', margin: 0 }}>
       <T p="g.h2">Meet them at the one moment they are already choosing</T>
     </h2>
-    <div style={{ display: 'flex', gap: 14 }}>
-      <Go k="1" lab="The trigger" h="The first plan of their own" p="Turning 26, graduating, a first job. A predictable date when a young adult has to decide, often for the first time." />
-      <Go k="2" lab="The channel" h="Inside enrollment" p="One extra, offered where the plan is chosen. No new app, no separate sign-up to remember." />
-      <Go k="3" lab="The opening" h="Nobody builds for this age" p="In our review of national and California plans, we found no supplemental package designed for 18 to 30 year olds." />
+    <div style={{ display: 'flex', gap: 22, position: 'relative', marginTop: 4 }}>
+      <span style={{ position: 'absolute', left: 33, right: '22%', top: 32, borderTop: '3px dashed #2B4A73' }} aria-hidden="true" />
+      <Go k="1" ico="cap" lab="The trigger" h="The first plan of their own" p="Turning 26, graduating, a first job. A predictable date when a young adult has to decide, often for the first time." />
+      <Go k="2" ico="form" lab="The channel" h="Inside enrollment" p="One extra, offered where the plan is chosen. No new app, no separate sign-up to remember." />
+      <Go k="3" ico="gap" lab="The opening" h="Nobody builds for this age" p="In our review of national and California plans, we found no supplemental package designed for 18 to 30 year olds." />
     </div>
     <div style={{ flex: 1, background: '#FFFFFF', borderRadius: 14, padding: '18px 26px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 6 }}>
       <span style={tag('#0067A8')}><T p="g.tl">What we hand over is working software, not only slides</T></span>
