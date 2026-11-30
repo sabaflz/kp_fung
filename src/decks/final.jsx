@@ -57,27 +57,61 @@ const ICONS = {
   gap: <><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5h.01" /></>,
 }
 
-/* ---- 0 · The opening. Nothing on screen but two words: the jar in the
-   speaker's hands is the picture. ---- */
-const S0 = (
-  <div style={{ ...base(NAVY, '#EEF3FA'), alignItems: 'center', justifyContent: 'center' }}>
-    <p style={{ fontFamily: SERIF, fontSize: 76, fontWeight: 600, color: '#FFFFFF', margin: 0 }}><T p="o.h">This month.</T></p>
-  </div>
-)
-
-/* The two-endings film. Put the file at public/final/jordan.mp4 and this slide
-   plays it, silent, for whoever is narrating. Until the file exists the drawn
-   comparison shows instead, so the deck never has a hole in it. */
+/* The stranger clip. Put a short, silent recording at public/final/stranger.mp4
+   and the live slide plays it first, then shows the counts when it ends. Until
+   the file exists the slide simply shows, so the deck never has a hole in it. */
 function Film({ children }) {
   const [ok, setOk] = useState(false)
+  const [over, setOver] = useState(false)
+  const show = ok && !over
   return (
     <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-      {!ok && children}
-      <video src="/final/jordan.mp4" muted autoPlay playsInline controls onCanPlay={() => setOk(true)} onError={() => setOk(false)}
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', background: '#0E1E3A', display: ok ? 'block' : 'none' }} />
+      {!show && children}
+      {!over && <video src="/final/stranger.mp4" muted autoPlay playsInline onCanPlay={() => setOk(true)} onError={() => setOver(true)} onEnded={() => setOver(true)} onClick={() => setOver(true)}
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', background: '#0E1E3A', display: show ? 'block' : 'none' }} />}
     </div>
   )
 }
+
+/* ---- The two flyer slides. Both pictures are the real pages, captured at the
+   same laptop size: the first from the version five people were shown, the
+   second from the page as it is now. ---- */
+const Shot = ({ src, alt, w }) => (
+  <div style={{ width: w, borderRadius: 12, overflow: 'hidden', background: '#FFFFFF', boxShadow: '0 16px 44px rgba(0,0,0,.35)', flex: 'none' }}>
+    <div style={{ display: 'flex', gap: 6, padding: '8px 12px', background: '#E7EAF0' }}>
+      {[0, 1, 2].map((i) => <span key={i} style={{ width: 10, height: 10, borderRadius: '50%', background: '#C9CED8' }} />)}
+    </div>
+    <img src={src} alt={alt} style={{ display: 'block', width: '100%' }} />
+  </div>
+)
+const SF1 = (
+  <div style={{ ...base(NAVY, '#C9D6EA'), padding: '30px 60px', gap: 14, alignItems: 'center' }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', width: '100%' }}>
+      <span style={{ ...tag('#6FB0EC'), fontSize: 15, letterSpacing: '2.5px' }}><T p="f1.ey">Our first flyer, as it opened on a laptop</T></span>
+      <span style={{ fontFamily: SERIF, fontSize: 34, fontWeight: 600, color: '#FFFFFF' }}><T p="f1.h">What would you press?</T></span>
+    </div>
+    <Shot src="/final/flyer-v1.png" alt="The first version of the flyer" w={1010} />
+  </div>
+)
+const SF2 = (
+  <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 14 }}>
+    {BAR}
+    <Head eyp="f2.ey" ey="What we changed" hp="f2.h2" h="The button was below the screen. We rebuilt it that week." />
+    <div style={{ display: 'flex', gap: 26, justifyContent: 'center' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+        <Shot src="/final/flyer-v1.png" alt="The first version of the flyer" w={560} />
+        <div style={{ borderTop: '3px dashed #B45309', paddingTop: 7, fontSize: 17, fontWeight: 700, color: '#9A5B13' }}><T p="f2.a">First version. The only button is down here, out of sight.</T></div>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 9 }}>
+        <Shot src="/final/flyer-v2.png" alt="The rebuilt flyer" w={560} />
+        <div style={{ borderTop: '3px solid #15803D', paddingTop: 7, fontSize: 17, fontWeight: 700, color: '#166534' }}><T p="f2.b">Rebuilt. One clear button, and it fits any screen.</T></div>
+      </div>
+    </div>
+    <p style={{ fontSize: 17.5, lineHeight: 1.4, color: '#5B6678', margin: 0 }}>
+      <T p="f2.foot" b="#003087">Same offer, same bar. **We fixed the page, not the target**, and took it to people who have never met us.</T>
+    </p>
+  </div>
+)
 
 /* ---- 1 · The moment. No title, no names: the room meets a person first.
    The picture is the appointment that never happened. ---- */
@@ -264,7 +298,7 @@ const S5 = (
       <div style={{ display: 'flex', alignItems: 'center', gap: 18, background: '#FFFFFF', border: '1px solid #E2E5EB', borderRadius: 16, padding: '12px 18px 12px 12px' }}>
         {TRY_QR}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-          <span style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 600, color: '#16233E' }}><T p="b.qr">Try it on your phone, right now.</T></span>
+          <span style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 600, color: '#16233E' }}><T p="b2.qr">Scan and try it on your phone.</T></span>
           <span style={{ fontSize: 15, color: '#8A909C', lineHeight: 1.4 }}><T p="b.foot">A student concept. No plan’s name is on it, and no price has been set.</T></span>
         </div>
       </div>
@@ -407,7 +441,7 @@ const S8 = (
 const S9 = (
   <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 18 }}>
     {BAR}
-    <Head eyp="k.ey" ey="Our recommendation" hp="k.h2" h="Pilot a $300 wellbeing allowance, offered at enrollment, for members 18 to 30." />
+    <Head eyp="k.ey" ey="Our recommendation" hp="k3.h2" h="Test a $300 wellbeing allowance at enrollment, with members 18 to 30." />
     <div style={{ display: 'flex', gap: 16 }}>
       <div style={{ ...card, flex: 1 }}>
         <span style={tag('#15803D')}><T p="k.l1">What we would stand behind</T></span>
@@ -415,15 +449,15 @@ const S9 = (
       </div>
       <div style={{ ...card, flex: 1 }}>
         <span style={tag('#B45309')}><T p="k.l2">What we do not know</T></span>
-        <p style={{ fontSize: 18.5, lineHeight: 1.45, color: '#16233E', margin: 0 }}><T p="k.p2">What it should cost. We never asked, because asking leads people. And our numbers are small: they show a direction, and a pilot would show the truth.</T></p>
+        <p style={{ fontSize: 18.5, lineHeight: 1.45, color: '#16233E', margin: 0 }}><T p="k3.p2">What it should cost: we never asked, because asking leads people. What happens to money that is not used. And our numbers are small: they show a direction, and a real enrollment test would show the truth.</T></p>
       </div>
     </div>
     <div style={{ flex: 1, background: '#003087', borderRadius: 16, padding: '26px 36px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 12 }}>
       <p style={{ fontFamily: SERIF, fontSize: 42, fontWeight: 600, lineHeight: 1.16, color: '#FFFFFF', margin: 0 }}>
-        <T p="k.close">We took this idea to real people. This is what they did. Now you decide.</T>
+        <T p="k3.close">Our ask: thirty minutes with one person who runs enrollment. We will bring the prototype.</T>
       </p>
       <p style={{ fontSize: 19, lineHeight: 1.4, color: '#D6E4F7', margin: 0 }}>
-        <T p="k2.sub">So that the next Jordan does not have to ask whether they can afford to find out.</T>
+        <T p="k3.sub">Together we pick one group of members and decide what result would be worth a pilot. So the next Jordan has an answer already set aside.</T>
       </p>
     </div>
   </div>
@@ -456,38 +490,42 @@ const final = {
   slides: [
     /* Notes are the spoken script, word for word, and nothing else. `who` is
        the speaker, shown as a label above the notes and never read out. `nk`
-       is the saved-notes key: it changed when the script was rewritten, so an
+       is the saved-notes key: it changes when the script is rewritten, so an
        older saved version cannot come back over this one. No introductions
        and no announced handoffs: the next person simply starts. */
-    { id: 'open', nk: 'open3', who: 'Derek', node: S0, notes:
-      "So this is my money for the month.\n\nRent.\n\nFood.\n\nPhone.\n\nBus pass.\n\nAnd that's the jar. That's all of it.\n\nSo what happens when something's wrong with the skin around your eyes?" },
+    { id: 'moment', nk: 'moment4', who: 'Derek', node: S1, notes:
+      "In October I sat down with Jordan. Jordan's 21, works, goes to school, and has had health insurance their whole life.\n\nThis summer Jordan noticed something wrong with the skin around their eyes. Jordan's dad had hurt his shoulder that month, and Jordan figured the family's health money was used up.\n\nSo Jordan asked an AI what it might be.\n\nJordan never got it checked." },
 
-    { id: 'moment', nk: 'moment3', who: 'Derek', node: S1, notes:
-      "That's not a made up question.\n\nIn October I sat down with Jordan. Jordan's 21, works, goes to school, and has had health insurance their whole life.\n\nThis summer Jordan noticed something wrong with the skin around their eyes. It was worrying.\n\nJordan never got it checked." },
+    { id: 'why', nk: 'why4', who: 'Derek', node: S2, notes:
+      "The phone gave Jordan something to do right then, without touching the family's money. And that's the thing about a health cost. You can put it off. You can't put off rent.\n\nJordan isn't unusual. Four in ten adults under thirty skipped or put off care they needed last year because of cost. For all adults, it's twenty eight percent.\n\nAnd remember, Jordan has insurance. So here's the question we spent this semester on. What if the money for wellbeing was already set aside?" },
 
-    { id: 'why', nk: 'why3', who: 'Derek', node: S2, notes:
-      "Here's why. Jordan's dad had hurt his shoulder earlier that month. Jordan figured the family's health money was used up, and was scared of a bill they couldn't pay. So Jordan decided it could wait, and told me it felt like neglecting their own health.\n\nAnd Jordan isn't unusual. Four in ten adults under thirty skipped or put off care they needed last year because of cost. Two thirds of people our age say they feel consumed by worries about money.\n\nAnd remember, this is someone with insurance. That's the problem we spent this semester on." },
+    { id: 'today', nk: 'today4', who: 'Allie', node: S3, notes:
+      "So what do people our age actually do instead? We asked, in eleven interviews.\n\nThey ask an AI what it might be. They look for the free version. They call a parent. Or they just wait and hope it goes away.\n\nOne person, on his first plan from his job, put it like this: most of it kind of includes families, or some pre-notion of an already established life. We already grew up being pretty much very independent.\n\nSo our competitor isn't another health plan. It's going without." },
 
-    { id: 'today', nk: 'today3', who: 'Allie', node: S3, notes:
-      "So what do people our age actually do instead? We asked, in eleven interviews.\n\nThey ask an AI what it might be, which is exactly what Jordan did. They look for the free version. They call a parent. Or they just wait and hope it goes away.\n\nOne person, on his first plan from his job, put it like this: most of it kind of includes families, or some pre-notion of an already established life. We already grew up being pretty much very independent.\n\nSo our competitor isn't another health plan. It's going without." },
+    { id: 'compare', nk: 'compare4', who: 'Allie', node: S4, notes:
+      "Now picture the same day twice. It's the 24th. Rent went out last week.\n\nToday, every health cost comes out of the same money as rent and food. So every single one is a brand new decision, and it has to win. It loses. The appointment waits.\n\nNow imagine three hundred dollars a year that's already set aside, and can only be spent on your wellbeing. There's nothing to weigh it against. The decision's already made." },
 
-    { id: 'compare', nk: 'compare3', who: 'Allie', node: <Film>{S4}</Film>, notes:
-      "Now picture the same day twice. It's the 24th. Rent went out last week.\n\nToday, every health cost comes out of the same money as rent and food. So every single one is a brand new decision, and it has to win. It loses. The appointment waits.\n\nNow imagine three hundred dollars a year that's already set aside, and can only be spent on your wellbeing. There's nothing to weigh it against. The decision's already made.\n\nIt doesn't make care cheap. It takes away the monthly argument. That's the idea we set out to test." },
+    { id: 'built', nk: 'built4', who: 'Allie', node: S5, notes:
+      "So this is what we built, and it's playing live on the right.\n\nWhen someone enrolls in their plan, they see one extra, and they add it with one tap. Three hundred dollars a year, set aside for wellbeing.\n\nIt starts with three things: everyday health, mental wellbeing and physical wellbeing. Up to two more can earn a place, and our survey decides which.\n\nWe modeled one purchase so you can see how it works. Jordan books a class. Twenty two dollars from the allowance. Zero from Jordan's own pocket.\n\nWould it have covered the skin appointment? We don't know yet. What qualifies is exactly what we're still testing.\n\nAnd you don't have to take our word for any of this. Scan the code and tap around on your own phone while we keep going." },
 
-    { id: 'built', nk: 'built3', who: 'Allie', node: S5, notes:
-      "So this is what we built, and it's running live on the right.\n\nWhen someone enrolls in their plan, they see one extra, and they add it with one tap. Three hundred dollars a year, set aside for wellbeing.\n\nIt starts with three things: everyday health, mental wellbeing and physical wellbeing. Up to two more can earn a place, and our survey decides which.\n\nWatch what happens when Jordan books the class. Twenty two dollars from the allowance. Zero from Jordan's own pocket.\n\nAnd you don't have to take our word for it. Pull out your phone, scan the code, and tap around while we keep going.\n\nOne thing to be clear on. This is a student concept. There's no plan's name on it and no price, on purpose." },
+    { id: 'proof', nk: 'proof4', who: 'Saba', node: S6, notes:
+      "So, a nice idea isn't evidence. We ran three bets, and we set the bar before each one.\n\nBet one: do people even want the choice? Five out of five chose money they control over a bundle picked for them.\n\nBet two: what should go in it? Instead of asking people to rate benefits, we made them trade. Two packages, same value, pick one, ten times. That gives us a ranking without ever asking what they'd pay. It's a small sample and there's no clear winner yet, so the three you just saw are our starting point.\n\nBet three is where it got interesting. Because people telling us they want something isn't the same as people doing something. So we made a flyer, and we watched." },
 
-    { id: 'proof', nk: 'proof3', who: 'Saba', node: S6, notes:
-      "So, a nice idea isn't evidence. We ran three bets, and we set the bar before each one.\n\nBet one: do people even want the choice? Five out of five chose money they control over a bundle picked for them.\n\nBet two: what should go in it? Instead of asking people to rate benefits, we made them trade. Two packages, same value, pick one, ten times. That gave us a ranking without ever asking what they'd pay.\n\nBet three: will they act on it? We made a flyer and handed it to five people. Nobody clicked. We missed our own bar.\n\nIt read like a poster, and the button was below the screen. So we rebuilt it that same week. And I'm showing you the miss on purpose, because it's the reason you can trust what comes next. We didn't move the bar. We fixed what failed." },
+    { id: 'flyer1', nk: 'flyer14', who: 'Derek', node: SF1, notes:
+      "This is that first flyer, the way it opened on a laptop. Take a second. What would you press?\n\nWe showed this to five people and said, take a look. None of them pressed anything. And looking at it now, you can see why. There's nothing here to press." },
 
-    { id: 'live', nk: 'live3', who: 'Saba', node: S7, notes:
-      "That brings me to this slide, which is live from our site right now.\n\nOn the left is what people chose in the second round, after our partners told us to drop dental and vision. The dashed line is a coin flip, and the darker bars are the three in front right now. It's a small sample, so we're reading it as a direction, not a result.\n\nOn the right is the number that matters most to us. These are strangers. People we found ourselves, handed a card, and walked away from. Nobody explained anything. That's how many finished it on their own.\n\nAnd this is Jordan, telling us what they'd want: I would want it to be affordable, and if money isn't used here, it can roll over to the next. So, money that's theirs, set aside. That's what we built." },
+    { id: 'flyer2', nk: 'flyer24', who: 'Derek', node: SF2, notes:
+      "The button was there. It was just below the bottom of the screen, and the whole page read like a poster.\n\nThat's a layout problem, not an idea problem. So that same week we rebuilt it. Same offer, one clear button, and it fits whatever you open it on.\n\nWe didn't move our bar. We fixed the page, and we took it back out, this time to people who've never met us." },
 
-    { id: 'market', nk: 'market3', who: 'Derek', node: S8, notes:
-      "So how does this actually reach people? There's one moment when a young adult is already making this decision, and that's the first plan of their own. Turning twenty six, graduating, a first job.\n\nThat's where it goes. Inside enrollment, as one extra. No new app, nothing to remember.\n\nAnd when we looked at national and California plans, we didn't find a supplemental package designed for this age group. That's the opening.\n\nOne more thing. What we're handing over isn't only slides. We built a working research site: the survey, the flyer, a live dashboard and this prototype. Point it at a different age group and it runs again." },
+    { id: 'live', nk: 'live4', who: 'Saba', node: <Film>{S7}</Film>, notes:
+      "That brings me to this slide, which is live from our site right now.\n\nOn the left is what people chose in the second round. The dashed line is a coin flip. It's a small sample, so we read it as a direction.\n\nOn the right is the number that matters most to us. These are strangers. We handed them a card and walked away. Nobody explained anything. That's how many finished on their own.\n\nAnd this is Jordan, on what they'd want: I would want it to be affordable, and if money isn't used here, it can roll over to the next. Money that's theirs, set aside." },
 
-    { id: 'call', nk: 'call3', who: 'Saba', node: S9, notes:
-      "So here's our call. Pilot a three hundred dollar wellbeing allowance, offered at enrollment, for members eighteen to thirty.\n\nHere's what we'd stand behind. Young adults want money they control. Lead with everyday health. Keep it to five benefits or fewer, and let the data pick them.\n\nAnd here's what we don't know. We don't know what it should cost, because we never asked. Asking leads people. And our numbers are small. They show a direction. A pilot would show the truth.\n\nWe took this idea to real people. This is what they did. Now you decide.\n\nThis is the jar from the start. It's still empty. And this one is the three hundred dollars. Nobody touched it, because nobody had to choose.\n\nThat's what we want for the next Jordan.\n\nThank you." },
+    { id: 'market', nk: 'market4', who: 'Derek', node: S8, notes:
+      "So how does this reach people? There's one moment when a young adult is already making this decision, and that's the first plan of their own. Turning twenty six, graduating, a first job. That's where it goes. Inside enrollment, as one extra.\n\nThere's one thing we'd want to test with you. Jordan's on a parent's plan. If someone else handles your family's enrollment, do you ever see this offer?\n\nAnd what we're handing over isn't only slides. It's the working site behind everything you just saw." },
+
+    { id: 'call', nk: 'call4', who: 'Saba', node: S9, notes:
+      "So here's our call. Test a three hundred dollar wellbeing allowance at enrollment, with members eighteen to thirty.\n\nHere's what we'd stand behind. Young adults want money they control. Lead with everyday health.\n\nAnd here's what we don't know. We don't know what it should cost, because we never asked. Asking leads people. We don't know what should happen to money that isn't used. And our numbers are small. They show a direction. A real enrollment test would show the truth.\n\nSo here's our ask. Thirty minutes with one person who runs enrollment. We'll bring the prototype. Together we pick one group of members, and decide what result would be worth a pilot.\n\nJordan asked a phone, because the money felt spoken for. We'd like the next Jordan to have an answer that's already set aside.\n\nThank you." },
+
     { id: 'site-choices', nk: 'site-choices1', who: 'Saba', node: <Site path="/bets/2" k="1" label="What people chose, as it comes in" />, notes:
       "This is the actual page on our site, not a screenshot. Every answer lands here as it comes in, and the two rounds are kept apart so they're never mixed. The sample is small, so we read it as a direction." },
 
