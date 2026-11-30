@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { supabase, isConfigured } from '../lib/supabase.js'
-import { readSource } from '../lib/track.js'
+import { readSource, track } from '../lib/track.js'
 import { SURVEY_BENEFITS as BENEFITS, SURVEY_BY_ID as BENEFIT_BY_ID, SURVEY_ROUND, buildSession, newRespondentId, tallyResponses } from '../data/packages.js'
 import BenefitIcon from '../components/BenefitIcon.jsx'
 
@@ -92,6 +92,9 @@ export default function Packages({ preview = false, onRestart, onExit }) {
         ;({ error } = await supabase.from('bet2_responses').insert({ respondent, choices: all }))
       }
       if (error) console.error('[survey] save failed:', error.message)
+      // One event per finished run, tagged with the link that brought them, so
+      // "who completed it" can be counted per source. No answers are in it.
+      else track('done', { label: 'picks complete', source })
     } catch (e) {
       console.error('[survey] save threw:', e?.message || e)
     }
