@@ -7,9 +7,9 @@ import { supabase, isConfigured } from './supabase.js'
 
    What it deliberately does not record: no IP, no user agent, no cookie,
    no fingerprint, nothing that identifies a person or follows them off
-   this page. The session id below is random, made fresh in the browser,
-   and kept only in memory, so closing the tab ends it. It exists only so
-   a click can be tied to the visit it came from. */
+   this site. The session id below is random, made fresh in the browser,
+   and kept only for the life of the tab, so closing the tab ends it. It
+   exists only so the steps of one visit can be tied together. */
 
 const SOURCES = [
   'instagram', 'discord', 'snapchat', 'facebook', 'tiktok', 'reddit',
@@ -28,11 +28,23 @@ export const withTest = (url) => (isTestRun() ? url + (url.includes('?') ? '&' :
 let session = null
 let startedAt = 0
 
+/* One id for the whole visit, flyer to finished survey. Each step is its own
+   page load, so the id is kept in sessionStorage: it belongs to this one tab,
+   is never sent anywhere except as the `session` value on our own rows, and
+   is gone when the tab closes. It is still random and still says nothing
+   about who the person is. If storage is blocked, each page simply gets its
+   own id, as before. The clock (ms) restarts on every page. */
+const KEY = 'br_visit'
 export function startVisit() {
   if (session) return session
+  startedAt = Date.now()
+  try {
+    const kept = window.sessionStorage.getItem(KEY)
+    if (kept && /^v_[a-z0-9]{6,30}$/.test(kept)) { session = kept; return session }
+  } catch { /* storage blocked: fall through to a fresh id */ }
   session =
     'v_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36)
-  startedAt = Date.now()
+  try { window.sessionStorage.setItem(KEY, session) } catch { /* fine without it */ }
   return session
 }
 
