@@ -82,29 +82,29 @@ const mock = {
   slides: [
     /* Notes are the spoken script, word for word. `who` is the speaker label
        and is never read out. */
-    { id: 'moment', nk: 'mock2-moment', who: 'Derek', node: P.S1, notes:
+    { id: 'moment', nk: 'mock3-moment', who: 'Derek', node: P.S1, notes:
       "I want to start with someone we interviewed. Jordan is 21, works, goes to school, and has had health insurance their whole life.\n\nThis summer, Jordan noticed something wrong with the skin around their eyes. But Jordan's dad had hurt his shoulder that same month, and Jordan thought the family had already spent too much on health.\n\nSo instead of seeing a doctor, Jordan asked an AI what it might be. And never got it checked." },
 
-    { id: 'why', nk: 'mock2-why', who: 'Derek', node: P.S2, notes:
-      "Jordan had insurance. What stopped Jordan was money.\n\nAnd that's really common. Four in ten adults under thirty put off care they needed last year because of the cost.\n\nSo the problem we worked on isn't getting young people insured. It's that even with insurance, health has to compete with everything else they pay for.\n\nSo we asked: what if some money was already set aside, just for their wellbeing?" },
+    { id: 'why', nk: 'mock3-why', who: 'Derek', node: P.S2, notes:
+      "Jordan had insurance. What stopped Jordan was money.\n\nAnd that's really common. Four in ten adults under thirty put off care they needed last year because of the cost.\n\nEven with insurance, health has to compete with everything else they pay for.\n\nSo we asked: what if some money was already set aside, just for their wellbeing?" },
 
-    { id: 'compare', nk: 'mock2-compare', who: 'Allie', node: P.S4, notes:
-      "Here's what that looks like. Think about the end of the month, right after rent is paid.\n\nRight now, a doctor's visit or a gym membership comes out of the same money as rent and food. So every time, you have to decide if it's worth it. And most of the time, health loses.\n\nOur idea is a wellbeing allowance. It's three hundred dollars a year, on top of your health plan, that you can only spend on your health and wellbeing. The money is already there, so you're not choosing between that and groceries." },
+    { id: 'compare', nk: 'mock3-compare', who: 'Allie', node: P.S4, notes:
+      "Think about the end of the month, right after rent is paid.\n\nRight now, a doctor's visit or a gym membership comes out of the same money as rent and food. So most of the time, health loses.\n\nOur idea is a wellbeing allowance. It's three hundred dollars a year, on top of your health plan, that you can only spend on your health and wellbeing. The money is already there, so you're not choosing between that and groceries." },
 
-    { id: 'demo', nk: 'mock2-demo', who: 'Saba', node: <Demo />, notes:
+    { id: 'demo', nk: 'mock3-demo', who: 'Saba', node: <Demo />, notes:
       "So we built it, and I'll show you live.\n\nThis is what you'd see when you sign up for your health plan. There's one extra option, the wellbeing allowance. I turn it on, and continue.\n\nNow I have three hundred dollars for the year, and three ways to use it: everyday health, mental wellbeing and physical wellbeing.\n\nLet's say I want a yoga class. I pick it, and I pay with the allowance. Twenty two dollars comes out of my balance, and I pay nothing myself.\n\nIf you want to try it, scan the code on the screen." },
 
-    { id: 'proof', nk: 'mock2-proof', who: 'Derek', node: P.S6, notes:
-      "But building it doesn't mean people want it. So we tested it three times, and each time we decided ahead of time what would count as success.\n\nFirst, we asked five people to choose between a fixed bundle of benefits and money they control. All five chose the money they control.\n\nSecond, we built a survey where people pick between two packages, ten times, so we can see which benefits matter most. That one is still running, and there's no clear winner yet.\n\nThird, we wanted to see if people would actually do something, not just say they like it. So we made a flyer and showed it to five people. None of them clicked." },
+    { id: 'proof', nk: 'mock3-proof', who: 'Derek', node: P.S6, notes:
+      "But building it doesn't mean people want it. So we tested it three times, and each time we decided ahead of time what would count as success.\n\nFirst, we asked five people to choose between a fixed bundle of benefits and money they control. All five chose the money they control.\n\nSecond, we built a survey where people pick between two packages, ten times, to see which benefits matter most. It's still running, with no clear winner yet.\n\nThird, we wanted to see if people would actually do something, not just say they like it. So we made a flyer and showed it to five people. None of them clicked." },
 
-    { id: 'flyer2', nk: 'mock2-flyer2', who: 'Allie', node: P.SF2, notes:
-      "When we looked at why, the problem was the flyer, not the idea.\n\nOn the left is what those five people saw. The only button was below the bottom of the screen, so it looked like a poster with nothing to press.\n\nOn the right is the new one. It's the same offer, but now there's one clear button and everything fits on the screen.\n\nThis week we started sending it to people who fit our target user, to see what they do on their own." },
+    { id: 'flyer2', nk: 'mock3-flyer2', who: 'Allie', node: P.SF2, notes:
+      "When we looked at why, the problem was the flyer, not the idea.\n\nOn the left is what those five people saw. The only button was below the bottom of the screen, so it looked like a poster with nothing to press.\n\nOn the right is the new one. It's the same offer, but now there's one clear button and everything fits on the screen." },
 
-    { id: 'call', nk: 'mock2-call', who: 'Saba', node: P.S9, notes:
+    { id: 'call', nk: 'mock3-call', who: 'Saba', node: P.S9, notes:
       "So here's what we recommend. Test a three hundred dollar wellbeing allowance at enrollment, for members eighteen to thirty.\n\nWe want to be clear about what we don't know. We never tested price, and our numbers are small.\n\nSo what we're asking our partner for is small too. Thirty minutes with someone who runs enrollment, to choose one group of members and agree on what result would justify a real pilot." },
 
-    { id: 'answers', nk: 'mock2-answers', who: 'Allie', node: <Answers />, notes:
-      "Last, the three questions for today.\n\nHow many of our five real users do we have? The number on the screen is live from our site. It counts people who finished the whole survey on their own, from a link we sent them.\n\nWhat's most likely to break? Not getting to five. We sent our first invitations last night, and that was late.\n\nAnd what we need from you: tell us where you got confused, and whether our evidence convinced you.\n\nThank you." },
+    { id: 'answers', nk: 'mock3-answers', who: 'Allie', node: <Answers />, notes:
+      "Last, the three questions for today.\n\nHow many of our five real users do we have? The number on the screen is live. It counts people who finished the survey on their own, from a link we sent.\n\nWhat's most likely to break? Not getting to five. We sent our first invitations last night, and that was late.\n\nWhat we need from you: tell us where you got confused, and whether our evidence convinced you.\n\nThank you." },
   ],
 }
 
