@@ -2,93 +2,101 @@
 
 Every word below is said out loud. This is the same text as the presenter notes at /present/mock. The name in each heading is who speaks and is never read out.
 
-About 3 minutes 38 seconds of speech, plus the live demo taps.
+About 4 minutes 58 seconds of speech, plus the live demo taps.
 
 ---
 
 ## 1. Derek
 
-*Starts at about 0:00. About 28 seconds.*
+*Starts at about 0:00. About 33 seconds.*
 
-In October I sat down with Jordan. Jordan's 21, works, goes to school, and has had health insurance their whole life.
+I want to start with someone we interviewed. Jordan is 21, works, goes to school, and has had health insurance their whole life.
 
-This summer Jordan noticed something wrong with the skin around their eyes. Jordan's dad had hurt his shoulder that month, and Jordan figured the family's health money was used up.
+This summer, Jordan noticed something wrong with the skin around their eyes. But Jordan's dad had hurt his shoulder that same month, and Jordan thought the family had already spent too much on health.
 
-So Jordan asked an AI what it might be.
-
-Jordan never got it checked.
+So instead of seeing a doctor, Jordan asked an AI what it might be. And never got it checked.
 
 ## 2. Derek
 
-*Starts at about 0:28. About 19 seconds.*
+*Starts at about 0:33. About 30 seconds.*
 
-Jordan isn't unusual. Four in ten adults under thirty skipped or put off care they needed last year because of cost.
+Jordan had insurance. What stopped Jordan was money.
 
-And remember, Jordan has insurance. So here's the question we spent this semester on. What if the money for wellbeing was already set aside?
+And that's really common. Four in ten adults under thirty put off care they needed last year because of the cost.
+
+So the problem we worked on isn't getting young people insured. It's that even with insurance, health has to compete with everything else they pay for.
+
+So we asked: what if some money was already set aside, just for their wellbeing?
 
 ## 3. Allie
 
-*Starts at about 0:47. About 24 seconds.*
+*Starts at about 1:03. About 41 seconds.*
 
-Picture the 24th of the month. Rent went out last week.
+Here's what that looks like. Think about the end of the month, right after rent is paid.
 
-Today, every health cost comes out of the same money as rent and food, so it has to win. It loses.
+Right now, a doctor's visit or a gym membership comes out of the same money as rent and food. So every time, you have to decide if it's worth it. And most of the time, health loses.
 
-Now imagine three hundred dollars a year that's already set aside, and can only go to your wellbeing. There's nothing to weigh it against.
+Our idea is a wellbeing allowance. It's three hundred dollars a year, on top of your health plan, that you can only spend on your health and wellbeing. The money is already there, so you're not choosing between that and groceries.
 
-## 4. Allie
+## 4. Saba
 
-*Starts at about 1:11. About 34 seconds.*
+*Starts at about 1:44. About 42 seconds.*
 
-So this is what we built, and I'm going to use it live.
+So we built it, and I'll show you live.
 
-I'm enrolling in my health plan, and here's one extra. One tap, and it's added. Three hundred dollars a year, set aside for wellbeing.
+This is what you'd see when you sign up for your health plan. There's one extra option, the wellbeing allowance. I turn it on, and continue.
 
-Here's my balance. I'll open physical wellbeing, pick a class, and pay with the allowance.
+Now I have three hundred dollars for the year, and three ways to use it: everyday health, mental wellbeing and physical wellbeing.
 
-Twenty two dollars from the allowance. Zero from my own pocket.
+Let's say I want a yoga class. I pick it, and I pay with the allowance. Twenty two dollars comes out of my balance, and I pay nothing myself.
 
-And you can try it right now. Scan the code and tap around on your own phone.
+If you want to try it, scan the code on the screen.
 
-## 5. Saba
+## 5. Derek
 
-*Starts at about 1:45. About 35 seconds.*
+*Starts at about 2:26. About 49 seconds.*
 
-So, a nice idea isn't evidence. We ran three bets, and we set the bar before each one.
+But building it doesn't mean people want it. So we tested it three times, and each time we decided ahead of time what would count as success.
 
-Five out of five chose money they control over a bundle picked for them.
+First, we asked five people to choose between a fixed bundle of benefits and money they control. All five chose the money they control.
 
-Then we had people trade packages against each other, ten times each, which ranks the benefits without ever asking about price. It's a small sample, with no clear winner yet.
+Second, we built a survey where people pick between two packages, ten times, so we can see which benefits matter most. That one is still running, and there's no clear winner yet.
 
-And then we tested whether people act. We handed five people our first flyer, and none of them clicked.
+Third, we wanted to see if people would actually do something, not just say they like it. So we made a flyer and showed it to five people. None of them clicked.
 
-## 6. Derek
+## 6. Allie
 
-*Starts at about 2:20. About 19 seconds.*
+*Starts at about 3:15. About 37 seconds.*
 
-The button was below the bottom of the screen, and the whole page read like a poster. That's a layout problem, not an idea problem.
+When we looked at why, the problem was the flyer, not the idea.
 
-So we rebuilt it that same week. And now we're sending it to people who aren't sitting next to us.
+On the left is what those five people saw. The only button was below the bottom of the screen, so it looked like a poster with nothing to press.
+
+On the right is the new one. It's the same offer, but now there's one clear button and everything fits on the screen.
+
+This week we started sending it to people who fit our target user, to see what they do on their own.
 
 ## 7. Saba
 
-*Starts at about 2:39. About 26 seconds.*
+*Starts at about 3:52. About 30 seconds.*
 
-So here's our call. Test a three hundred dollar wellbeing allowance at enrollment, with members eighteen to thirty.
+So here's what we recommend. Test a three hundred dollar wellbeing allowance at enrollment, for members eighteen to thirty.
 
-We don't know what it should cost, because we never asked. And our numbers are small.
+We want to be clear about what we don't know. We never tested price, and our numbers are small.
 
-So our ask is thirty minutes with one person who runs enrollment, to pick one group of members and decide what result would be worth a pilot.
+So what we're asking our partner for is small too. Thirty minutes with someone who runs enrollment, to choose one group of members and agree on what result would justify a real pilot.
 
-## 8. Saba
+## 8. Allie
 
-*Starts at about 3:05. About 33 seconds.*
+*Starts at about 4:22. About 36 seconds.*
 
-And three quick answers for today.
+Last, the three questions for today.
 
-How many of our five real users do we have? The number on the screen is live. That's how many people finished the whole thing on their own, from a link we sent.
+How many of our five real users do we have? The number on the screen is live from our site. It counts people who finished the whole survey on their own, from a link we sent them.
 
-What's most likely to break before December eighth? Not reaching five. Our invitations only went out last night.
+What's most likely to break? Not getting to five. We sent our first invitations last night, and that was late.
 
-And what do we need from you? Tell us where you got lost, and whether you believed the proof.
+And what we need from you: tell us where you got confused, and whether our evidence convinced you.
+
+Thank you.
 
