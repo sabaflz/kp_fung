@@ -128,7 +128,7 @@ function Answers() {
       <Head eyp="a.ey" ey="Where we are today" hp="a.h2" h="Three answers before Dec 8" />
       <div style={{ display: 'flex', gap: 16, flex: 1 }}>
         <A k="1" q="1 · How many of our 5 real users?">
-          <span style={{ fontFamily: SERIF, fontSize: 76, fontWeight: 600, lineHeight: 1, color: '#003087' }}>{n == null ? '–' : n} <span style={{ fontSize: 34, color: '#7A8291' }}>of 5</span></span>
+          <span style={{ fontFamily: SERIF, fontSize: 76, fontWeight: 600, lineHeight: 1, color: '#003087' }}>{n == null ? '–' : n} <span style={{ fontSize: 34, color: '#7A8291' }}>{n != null && n > 5 ? '· goal was 5' : 'of 5'}</span></span>
           <p style={body}><T p="a2.p1">finished the ten picks on their own, from a link we sent. Live from our site.</T></p>
         </A>
         <A k="2" q="2 · What is most likely to break?">
