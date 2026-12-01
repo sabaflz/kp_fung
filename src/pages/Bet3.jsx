@@ -180,7 +180,7 @@ export default function Bet3() {
     const { data, error } = await supabase.from('bet2_responses').select('age, choices')
     if (!error) setRows(data || [])
     // Forgiving: if the table is not there yet, the flyer still renders.
-    const ev = await supabase.from('landing_events').select('session, source, event, label, ms')
+    const ev = await supabase.from('landing_events').select('created_at, session, source, event, label, ms')
     setEvents(ev.error ? [] : (ev.data || []))
     // Emails live in bet2_followups, not in the event log: somebody who leaves
     // one at the end of the survey never fires a landing-page event, so
@@ -243,6 +243,8 @@ export default function Bet3() {
     const doneBy = {}
     for (const e of events) {
       if (e.event === 'done') { const k = e.source || 'direct'; doneBy[k] = (doneBy[k] || 0) + 1; continue }
+      // Survey progress rows belong to the step-by-step table below, not to this funnel.
+      if (e.event === 'pick' || e.event === 'survey_open' || e.event === 'survey_start') continue
       if (e.event === 'flyer' || e.event === 'flyer_click') {
         const f = (flyerBy[e.session] ||= { source: e.source || 'direct', ms: null })
         if (e.source) f.source = e.source
@@ -297,6 +299,31 @@ export default function Bet3() {
   const emailCount = interest ? interest.count : funnel?.emailEvents ?? 0
   // Per source, the same preference: the interest list first, the event log
   // only when the list is not readable.
+  /* Every visit, step by step. One row per visit id, which since Nov 30 spans
+     the flyer, the page and the survey in one tab. Earlier rows are one page
+     each, because the id used to restart on every page. */
+  const journeys = useMemo(() => {
+    const by = {}
+    for (const e of events) {
+      if (!e.session) continue
+      const j = (by[e.session] ||= { id: e.session, source: e.source || 'direct', at: e.created_at, flyer: false, tapped: false, page: false, opened: 0, toSurvey: false, started: false, picks: 0, done: false, email: false })
+      if (e.created_at && (!j.at || e.created_at < j.at)) j.at = e.created_at
+      if (e.source && e.source !== 'direct') j.source = e.source
+      if (e.event === 'flyer') j.flyer = true
+      else if (e.event === 'flyer_click') j.tapped = true
+      else if (e.event === 'view') j.page = true
+      else if (e.event === 'cta') j.opened += 1
+      else if (e.event === 'survey' || e.event === 'survey_open') j.toSurvey = true
+      else if (e.event === 'survey_start') j.started = true
+      else if (e.event === 'pick') j.picks = Math.max(j.picks, parseInt(String(e.label || '').replace(/\D/g, ''), 10) || 0)
+      else if (e.event === 'done') { j.done = true; j.picks = 10 }
+      else if (e.event === 'email') j.email = true
+    }
+    const list = Object.values(by).sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')))
+    const real = list.filter((j) => j.source !== 'direct' && j.source !== 'test')
+    return { list, finished: real.filter((j) => j.done).length, tagged: real.length }
+  }, [events])
+
   const srcEmail = (s) => (interest ? (interest.bySource[s.source] || 0) : s.email)
 
   const topPackageDiffers = fromData && a.packages.length > 0 &&
@@ -567,6 +594,41 @@ export default function Bet3() {
                 the five-user bet never mixes with social traffic.
               </p>
             </>
+          )}
+
+          {journeys.list.length > 0 && (
+            <details className="b2-more" style={{ marginTop: 22 }}>
+              <summary>
+                <b>Every visit, step by step.</b>{' '}
+                {journeys.finished} of {journeys.tagged} visits from a tagged link finished the core task.
+              </summary>
+              <p className="b2-fine">
+                The core task is finishing the ten picks. A tick means the visit reached that step.
+                From Nov 30 one row follows a person from the flyer to the end of the survey in one tab.
+                Older rows are one page each. No answers and no personal details are in this table.
+              </p>
+              <div className="b2-ci-wrap">
+                <table className="b2-ci">
+                  <thead><tr><th>When</th><th>Source</th><th className="num">Flyer</th><th className="num">Tapped</th><th className="num">Page</th><th className="num">Opened</th><th className="num">Survey</th><th className="num">Picks</th><th className="num">Finished</th><th className="num">Email</th></tr></thead>
+                  <tbody>
+                    {journeys.list.slice(0, 80).map((j) => (
+                      <tr key={j.id} style={j.done ? { background: '#EEF7F0' } : undefined}>
+                        <td>{j.at ? new Date(j.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''}</td>
+                        <td className="b2-ci-name">{j.source}</td>
+                        <td className="num">{j.flyer ? '✓' : ''}</td>
+                        <td className="num">{j.tapped ? '✓' : ''}</td>
+                        <td className="num">{j.page ? '✓' : ''}</td>
+                        <td className="num">{j.opened || ''}</td>
+                        <td className="num">{j.started ? 'started' : j.toSurvey ? 'opened' : ''}</td>
+                        <td className="num">{j.picks ? `${j.picks}/10` : ''}</td>
+                        <td className="num">{j.done ? '✓' : ''}</td>
+                        <td className="num">{j.email ? '✓' : ''}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
           )}
 
           {funnel.labels.length > 0 && (

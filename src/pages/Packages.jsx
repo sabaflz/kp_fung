@@ -71,6 +71,10 @@ export default function Packages({ preview = false, onRestart, onExit }) {
     [],
   )
 
+  // Progress through the survey, so we can see where people stop. These rows
+  // say only how far a visit got, never what was chosen.
+  useEffect(() => { track('survey_open', { label: 'intro', source }) }, [source])
+
   // The respondent's own result, computed from just their 10 choices (client-side,
   // so it always shows even if the database save is unavailable).
   const mine = useMemo(() => (choices.length ? tallyResponses([{ choices }], { round: SURVEY_ROUND }) : null), [choices])
@@ -140,6 +144,7 @@ export default function Packages({ preview = false, onRestart, onExit }) {
     const record = { left: scr.left, right: scr.right, chosen: side, chosenIds }
     const all = [...choices, record]
     setChoices(all)
+    track('pick', { label: `q${i + 1}`, source })
     if (i + 1 < total) {
       setI(i + 1)
     } else {
@@ -182,7 +187,7 @@ export default function Packages({ preview = false, onRestart, onExit }) {
                 </div>
               ))}
             </div>
-            <button type="button" className="pk-start" onClick={() => setStage('age')}>Start</button>
+            <button type="button" className="pk-start" onClick={() => { track('survey_start', { label: 'start', source }); setStage('age') }}>Start</button>
             <p className="pk-fine">
               This is a student research project, and the benefit above does not exist yet. There is no
               sign-in and your picks are stored without your name. At the end you can leave an email
