@@ -7,7 +7,29 @@ import { PARTS as P } from './final.jsx'
 /* Class update, Dec 1: three slides, about ninety seconds. Where we are, the
    proof that people used it, and what could break plus the ask. The numbers
    are read live from the site. */
-const { base, card, tag, SERIF, BAR, Head, Point, TRY_QR } = P
+const { base, card, tag, NAVY, SERIF, BAR, Head, Point, TRY_QR } = P
+
+/* For anyone meeting the project cold: the problem, the question we were
+   given, and what we did about it. */
+const Intro = () => (
+  <div style={{ ...base(NAVY, '#C9D6EA'), gap: 22 }}>
+    <span style={{ ...tag('#6FB0EC'), fontSize: 15, letterSpacing: '2.5px' }}><T p="i.ey">Our project in one slide</T></span>
+    <h2 style={{ fontFamily: SERIF, fontSize: 50, fontWeight: 600, lineHeight: 1.1, color: '#FFFFFF', margin: 0 }}>
+      <T p="i.h2">Young adults have health insurance, and still go without care.</T>
+    </h2>
+    <div style={{ display: 'flex', gap: 18, flex: 1 }}>
+      {[['The problem', '**4 in 10 adults under 30** skipped or put off care they needed last year because of cost. Health has to compete with rent and food.'],
+        ['The question we were given', 'What extra benefits, on top of a health plan, would people **18 to 30** actually want and use?'],
+        ['What we did', 'Interviewed young adults, designed a **wellbeing allowance**, built it, and tested whether people use it.']].map(([h, p], k) => (
+        <div key={h} style={{ flex: 1, background: '#15264A', borderRadius: 18, padding: '24px 26px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <span style={tag('#8FC3F2')}><T p={`i.l${k}`}>{h}</T></span>
+          <p style={{ fontSize: 23, lineHeight: 1.4, color: '#D6E4F7', margin: 0 }}><T p={`i.p${k}`} b="#FFFFFF">{p}</T></p>
+        </div>
+      ))}
+    </div>
+    <span style={{ fontSize: 14, color: '#8FA6C6' }}><T p="i.src">Source: KFF, 2026.</T></span>
+  </div>
+)
 
 const Where = () => (
   <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 20 }}>
@@ -126,6 +148,8 @@ const update = {
   id: 'update',
   title: 'Class update · Dec 1',
   slides: [
+    { id: 'intro', nk: 'intro1', who: 'Derek', node: <Intro />, notes:
+      "Quick background on our project. A lot of people our age have health insurance and still skip care, because every health cost has to compete with rent and food. Our partner asked us what extra benefits people eighteen to thirty would actually want and use." },
     { id: 'where', nk: 'where2', who: 'Derek', node: <Where />, notes:
       "We built a wellbeing allowance: three hundred dollars a year, added at enrollment, that people eighteen to thirty can only spend on their health and wellbeing. There's a working prototype you can tap through, and a live site that tracks what people do with it." },
     { id: 'proof', nk: 'proof2', who: 'Allie', node: <Proof />, notes:
