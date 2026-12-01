@@ -9,6 +9,7 @@ import { BETS_BY_ID } from '../data/bets.js'
 const BET3 = BETS_BY_ID[3]
 import { BENEFIT_BY_ID, SURVEY_BENEFITS, analyzeResponses } from '../data/packages.js'
 import BenefitIcon from '../components/BenefitIcon.jsx'
+import { PUBLIC_HOST } from '../lib/site.js'
 
 /* Bet #3: a concept flyer for the package the survey is pointing at.
 
@@ -335,13 +336,21 @@ export default function Bet3() {
   //
   // VITE_SITE_URL lets a render for print or email carry the real domain
   // instead of whatever host it happened to be built on.
-  const host = import.meta.env.VITE_SITE_URL
-    || (typeof window !== 'undefined' ? window.location.host : '')
+  // The public address has no partner name in it, so it is the one that goes
+  // on anything a participant sees, whatever host this page is open on.
+  const host = PUBLIC_HOST
   const surveyUrl = host + '/plan'
   // Full address for links the team copies and sends.
-  const siteOrigin = import.meta.env.VITE_SITE_URL
-    ? 'https://' + import.meta.env.VITE_SITE_URL
-    : (typeof window !== 'undefined' ? window.location.origin : '')
+  const siteOrigin = 'https://' + PUBLIC_HOST
+
+  // What each invitation link has brought in so far, and the total.
+  const INVITES = [['net-saba', 'Saba'], ['net-derek', 'Derek'], ['net-allie', 'Allie'], ['discord', 'Discord'], ['telegram', 'Telegram']]
+  const linkStats = (tag) => {
+    const js = journeys.list.filter((j) => (tag ? j.source === tag : INVITES.some(([t]) => t === j.source)))
+    const last = js.map((j) => j.at).filter(Boolean).sort().pop()
+    const when = last ? new Date(last).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''
+    return { when, opened: js.filter((j) => j.flyer).length, tapped: js.filter((j) => j.tapped).length, started: js.filter((j) => j.started).length, finished: js.filter((j) => j.done).length }
+  }
 
   return (
     <div className="b3">
@@ -420,6 +429,41 @@ export default function Bet3() {
           <a className="btn ghost sm" href="/plan?test=1" target="_blank" rel="noreferrer">Test the page behind it</a>
           <a className="btn ghost sm" href="/packages?test=1" target="_blank" rel="noreferrer">Test the survey</a>
         </div>
+
+        <h4 className="b2-resp-h4" style={{ marginTop: 20 }}>Links for the invitations, and what each has brought in</h4>
+        <div className="b2-ci-wrap">
+          <table className="b2-ci">
+            <thead><tr><th>Sent by</th><th>Link to send</th><th className="num">Opened</th><th className="num">Tapped</th><th className="num">Started</th><th className="num">Finished</th><th>Last visit</th><th></th></tr></thead>
+            <tbody>
+              {INVITES.map(([tag, who]) => {
+                const link = `${siteOrigin}/offer?src=${tag}`
+                const n = linkStats(tag)
+                return (
+                  <tr key={tag}>
+                    <td className="b2-ci-name">{who}</td>
+                    <td><code style={{ overflowWrap: 'anywhere' }}>{link}</code></td>
+                    <td className="num">{n.opened}</td><td className="num">{n.tapped}</td><td className="num">{n.started}</td><td className="num"><b>{n.finished}</b></td><td style={{ whiteSpace: 'nowrap' }}>{n.when}</td>
+                    <td style={{ whiteSpace: 'nowrap' }}>
+                      <button type="button" className="btn ghost sm" onClick={async () => toast((await copyText(link)) ? 'Link copied' : 'Copy failed')}>Copy</button>{' '}
+                      <a className="btn ghost sm" href={`/offer?src=${tag}&test=1`} target="_blank" rel="noreferrer">Test it</a>
+                    </td>
+                  </tr>
+                )
+              })}
+              {(() => { const n = linkStats(null); return (
+                <tr style={{ background: '#F1F3F7', fontWeight: 700 }}>
+                  <td className="b2-ci-name">Total</td><td>All five links</td>
+                  <td className="num">{n.opened}</td><td className="num">{n.tapped}</td><td className="num">{n.started}</td><td className="num">{n.finished}</td><td style={{ whiteSpace: 'nowrap' }}>{n.when}</td><td></td>
+                </tr>
+              ) })()}
+            </tbody>
+          </table>
+        </div>
+        <p className="b2-fine">
+          Opened is the flyer loading. Tapped is the button on the flyer. Started is pressing Start on the
+          survey. <b>Finished is the core task: all ten picks.</b> Counts are visits, so one person opening a
+          link twice counts twice. The time of every single visit is in &ldquo;Every visit, step by step&rdquo; further down.
+        </p>
 
         <h4 className="b2-resp-h4" style={{ marginTop: 20 }}>Links for the supervised sessions</h4>
         <div className="b2-ci-wrap">
