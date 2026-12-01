@@ -121,13 +121,13 @@ function Ring({ left }) {
 // What the phone's caption says at each step when it plays inside a slide.
 const EMBED_CAPS = ['At enrollment', 'One tap adds it', '$300 set aside', 'The 24th of the month', '$0 from pocket', 'A few months on']
 
-export default function Prototype({ embed = false, full = false, name = 'Maya' }) {
+export default function Prototype({ embed = false, full = false, hands = false, name = 'Maya' }) {
   const { n, extra } = useExtras()
   // On a real phone there is no story panel: it opens at enrollment, ready to tap.
-  const [mode, setMode] = useState(full ? 'explore' : 'story')
+  const [mode, setMode] = useState(full || hands ? 'explore' : 'story')
   const [step, setStep] = useState(0)
   // Explore mode keeps its own state so the story can always be replayed clean.
-  const [free, setFree] = useState(full
+  const [free, setFree] = useState(full || hands
     ? { screen: 'enroll', cat: 'fitness', item: 0, added: false, spent: [] }
     : { screen: 'home', cat: 'fitness', item: 0, added: true, spent: [] })
 
@@ -310,6 +310,16 @@ export default function Prototype({ embed = false, full = false, name = 'Maya' }
           <button type="button" onClick={() => setFree({ screen: 'enroll', cat: 'fitness', item: 0, added: false, spent: [] })}>Start over</button>
         </div>
       </div>
+    </div>
+  )
+
+  // Inside a slide, but driven by hand: the presenter taps it live. Nothing
+  // plays by itself, and Start over puts it back at enrollment.
+  if (hands) return (
+    <div className="pt-phone pt-hands" role="group" aria-label="The prototype, live">
+      <div className="pt-bar"><span className="pt-logo" aria-hidden="true" /> Your health plan<span className="pt-tag">concept</span></div>
+      {screen}
+      <button type="button" className="pt-hands-reset" onClick={() => setFree({ screen: 'enroll', cat: 'fitness', item: 0, added: false, spent: [] })}>Start over</button>
     </div>
   )
 

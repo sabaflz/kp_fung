@@ -1329,3 +1329,7 @@ div.pt-tile-open{cursor:default}
 /* A page shown inside a slide (?embed=1): the page only, no navigation. */
 .layout.embed .sidebar,.layout.embed .topbar2,.layout.embed .nav-scrim{display:none}
 .layout.embed .main-inner{padding-top:18px}
+
+/* The prototype driven by hand inside a slide. */
+.pt-hands{position:relative}
+.pt-hands-reset{position:absolute; right:12px; top:50px; z-index:2; border:0; background:rgba(20,27,43,.08); color:#3B4558; font:inherit; font-size:11.5px; font-weight:700; border-radius:999px; padding:5px 11px; cursor:pointer}
