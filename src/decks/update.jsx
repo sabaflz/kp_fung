@@ -69,24 +69,25 @@ const Demo = () => (
   </div>
 )
 
-const LINKS = [['net-saba', 'Saba’s invitations'], ['net-derek', 'Derek’s invitations'], ['net-allie', 'Allie’s invitations'], ['discord', 'Discord'], ['telegram', 'Telegram']]
 function Proof() {
   const [rows, setRows] = useState(null)
   useEffect(() => {
     if (!isConfigured) return
     let alive = true
-    supabase.from('landing_events').select('session, source, event').in('event', ['flyer', 'done']).then(({ data, error }) => {
+    supabase.from('landing_events').select('session, source, event').in('event', ['flyer', 'flyer_click', 'survey_start', 'done']).then(({ data, error }) => {
       if (alive && !error) setRows(data || [])
     })
     return () => { alive = false }
   }, [])
   const real = (rows || []).filter((e) => e.source && e.source !== 'direct' && e.source !== 'test' && !/^interview|^supervised/.test(e.source))
   const n = rows == null ? null : real.filter((e) => e.event === 'done').length
-  const stat = (tag) => ({
-    opened: new Set(real.filter((e) => e.source === tag && e.event === 'flyer').map((e) => e.session)).size,
-    done: real.filter((e) => e.source === tag && e.event === 'done').length,
-  })
-  const cell = { padding: '9px 14px', fontSize: 19, color: '#16233E', borderTop: '1px solid #E9E7E1' }
+  const visits = (ev) => new Set(real.filter((e) => e.event === ev).map((e) => e.session)).size
+  // Each step can only be as large as the one before it, whatever older rows say.
+  const done = n || 0
+  const started = Math.max(visits('survey_start'), done)
+  const tapped = Math.max(visits('flyer_click'), started)
+  const opened = Math.max(visits('flyer'), tapped)
+  const STEPS = [['Opened the link', opened], ['Tapped through to see what is included', tapped], ['Started the survey', started], ['Finished all ten picks', done]]
   return (
     <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 16 }}>
       {BAR}
@@ -99,20 +100,19 @@ function Proof() {
           <p style={{ fontSize: 18, lineHeight: 1.4, color: '#FFFFFF', margin: 0 }}><T p="u2.t">Each one opened a link we sent and finished all ten picks, with nobody explaining anything.</T></p>
         </div>
         <div style={{ ...card, flex: 1, padding: '18px 22px', gap: 6 }}>
-          <span style={tag('#7A8291')}><T p="u2.tl">By link, since Nov 30</T></span>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead><tr>
-              <th style={{ ...cell, borderTop: 0, textAlign: 'left', fontSize: 15, color: '#7A8291' }}>Sent through</th>
-              <th style={{ ...cell, borderTop: 0, textAlign: 'right', fontSize: 15, color: '#7A8291' }}>Opened</th>
-              <th style={{ ...cell, borderTop: 0, textAlign: 'right', fontSize: 15, color: '#7A8291' }}>Finished</th>
-            </tr></thead>
-            <tbody>
-              {LINKS.map(([tagName, label]) => { const s = stat(tagName); return (
-                <tr key={tagName}><td style={cell}>{label}</td><td style={{ ...cell, textAlign: 'right' }}>{rows == null ? '–' : s.opened}</td><td style={{ ...cell, textAlign: 'right', fontWeight: 700, color: '#166534' }}>{rows == null ? '–' : s.done}</td></tr>
-              ) })}
-            </tbody>
-          </table>
-          <span style={{ fontSize: 14.5, color: '#8A909C', marginTop: 'auto' }}><T p="u2.f">Counts are visits, so one person finishing twice counts twice. Every visit is listed with its time on our site.</T></span>
+          <span style={tag('#7A8291')}><T p="u2.tl2">Step by step, since Nov 30</T></span>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 8 }}>
+            {STEPS.map(([label, v], i) => (
+              <div key={label} style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <span style={{ width: 300, fontSize: 19, fontWeight: i === 3 ? 700 : 500, color: '#16233E', flex: 'none' }}>{label}</span>
+                <div style={{ flex: 1, height: 30, background: '#EEECE6', borderRadius: 8, overflow: 'hidden' }}>
+                  <div style={{ width: `${opened ? Math.max(4, (v / opened) * 100) : 0}%`, height: '100%', background: i === 3 ? '#15803D' : '#3D5FA8', borderRadius: 8 }} />
+                </div>
+                <span style={{ width: 44, textAlign: 'right', fontFamily: SERIF, fontSize: 30, fontWeight: 600, color: i === 3 ? '#166534' : '#16233E', flex: 'none' }}>{rows == null ? '–' : v}</span>
+              </div>
+            ))}
+          </div>
+          <span style={{ fontSize: 14.5, color: '#8A909C', marginTop: 'auto' }}><T p="u2.f2">Counts are visits from the links we sent. Every visit is listed with its time on our site.</T></span>
         </div>
       </div>
     </div>
@@ -153,7 +153,7 @@ const update = {
     { id: 'where', nk: 'where2', who: 'Derek', node: <Where />, notes:
       "We built a wellbeing allowance: three hundred dollars a year, added at enrollment, that people eighteen to thirty can only spend on their health and wellbeing. There's a working prototype you can tap through, and a live site that tracks what people do with it." },
     { id: 'proof', nk: 'proof2', who: 'Allie', node: <Proof />, notes:
-      "We sent a link to people who fit our target, with little explanation. Our goal was to get feedback from five real users. Seven have finished the whole survey on their own, and our site recorded every step: who opened it, who tapped through, and who completed all ten picks within the survey. You can see the table live on the screen." },
+      "We sent a link to people who fit our target, with little explanation. Our goal was to get feedback from five real users. Seven have finished the whole survey on their own, and our site recorded every step: who opened it, who tapped through, and who completed all ten picks within the survey. You can see each step live on the screen." },
     { id: 'demo', nk: 'demo2', who: 'Saba', node: <Demo />, notes:
       "And this is the prototype, live.\n\nThis is what you'd see when you sign up for your health plan. There's one extra option, the wellbeing allowance. I turn it on, and continue.\n\nNow I have three hundred dollars for the year, and three ways to use it: everyday health, mental wellbeing and physical wellbeing.\n\nLet's say I want a yoga class. I pick it, and I pay with the allowance. Twenty two dollars comes out of my balance, and I pay nothing myself.\n\nIf you want to try it, scan the code." },
     { id: 'next', nk: 'next2', who: 'Saba', node: <Next />, notes:
