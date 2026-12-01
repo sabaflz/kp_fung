@@ -2,7 +2,7 @@
 
 Every word below is said out loud. This is the same text as the presenter notes at /present/mock. The name in each heading is who speaks and is never read out.
 
-About 4 minutes 31 seconds of speech, plus the live demo taps.
+About 4 minutes 40 seconds of speech, plus the live demo taps.
 
 ---
 
@@ -12,7 +12,7 @@ About 4 minutes 31 seconds of speech, plus the live demo taps.
 
 I want to start with someone we interviewed. Jordan is 21, works, goes to school, and has had health insurance their whole life.
 
-This summer, Jordan noticed something wrong with the skin around their eyes. But Jordan's dad had hurt his shoulder that same month, and Jordan thought the family had already spent too much on health.
+This summer, Jordan noticed something wrong with the skin around their eyes. But Jordan's dad had hurt his shoulder that same month, and Jordan felt like the family had already spent too much on health.
 
 So instead of seeing a doctor, Jordan asked an AI what it might be. And never got it checked.
 
@@ -30,17 +30,19 @@ So we asked: what if some money was already set aside, just for their wellbeing?
 
 ## 3. Allie
 
-*Starts at about 0:57. About 34 seconds.*
+*Starts at about 0:57. About 42 seconds.*
 
 Think about the end of the month, right after rent is paid.
 
 Right now, a doctor's visit or a gym membership comes out of the same money as rent and food. So most of the time, health loses.
 
-Our idea is a wellbeing allowance. It's three hundred dollars a year, on top of your health plan, that you can only spend on your health and wellbeing. The money is already there, so you're not choosing between that and groceries.
+Our idea is a wellbeing allowance. It's three hundred dollars a year, on top of your health plan, that you can only spend on your health and wellbeing. Things like cold medicine, a coaching session or a meditation app, a gym membership or a yoga class.
+
+The money is already there, so you're not choosing between that and groceries.
 
 ## 4. Saba
 
-*Starts at about 1:31. About 42 seconds.*
+*Starts at about 1:39. About 37 seconds.*
 
 So we built it, and I'll show you live.
 
@@ -50,46 +52,49 @@ Now I have three hundred dollars for the year, and three ways to use it: everyda
 
 Let's say I want a yoga class. I pick it, and I pay with the allowance. Twenty two dollars comes out of my balance, and I pay nothing myself.
 
-If you want to try it, scan the code on the screen.
-
 ## 5. Derek
 
-*Starts at about 2:13. About 47 seconds.*
+*Starts at about 2:16. About 42 seconds.*
 
 But building it doesn't mean people want it. So we tested it three times, and each time we decided ahead of time what would count as success.
 
-First, we asked five people to choose between a fixed bundle of benefits and money they control. All five chose the money they control.
+First, we asked five people to choose between a fixed bundle of benefits and money they control. All five chose the money they control. That's why it's an allowance and not a bundle.
 
-Second, we built a survey where people pick between two packages, ten times, to see which benefits matter most. It's still running, with no clear winner yet.
+Second, we built a survey where people pick between two packages, ten times. That shows which benefits matter most. It's a small sample, so it's still running.
 
-Third, we wanted to see if people would actually do something, not just say they like it. So we made a flyer and showed it to five people. None of them clicked.
+And third, we tested whether people would actually do something with it.
 
 ## 6. Allie
 
-*Starts at about 3:00. About 28 seconds.*
+*Starts at about 2:58. About 37 seconds.*
 
-When we looked at why, the problem was the flyer, not the idea.
+For that third test, we made a flyer and showed it to five people.
 
-On the left is what those five people saw. The only button was below the bottom of the screen, so it looked like a poster with nothing to press.
+The first version is on the left. Nobody clicked, and when we looked again we saw why. The only button was below the bottom of the screen.
 
-On the right is the new one. It's the same offer, but now there's one clear button and everything fits on the screen.
+So we rebuilt it. On the right, there's one clear button and everything fits.
+
+Then we sent the new one out, with nobody there to explain it. The number in green is how many people have gone all the way through on their own since then.
 
 ## 7. Saba
 
-*Starts at about 3:28. About 30 seconds.*
+*Starts at about 3:35. About 33 seconds.*
 
-So here's what we recommend. Test a three hundred dollar wellbeing allowance at enrollment, for members eighteen to thirty.
+So here's our recommendation. Pilot the wellbeing allowance with members eighteen to thirty, offered right at enrollment.
 
-We want to be clear about what we don't know. We never tested price, and our numbers are small.
+Start with the three categories you saw, and let members' own choices decide what gets added.
 
-So what we're asking our partner for is small too. Thirty minutes with someone who runs enrollment, to choose one group of members and agree on what result would justify a real pilot.
+The one thing we'd leave to the pilot is price, because we never tested it.
+
+And think back to Jordan. Jordan waited because the family's health money felt used up. With this, there would be money that was Jordan's own, already set aside.
 
 ## 8. Derek, then Allie, then Saba (one answer each)
 
-*Starts at about 3:58. About 30 seconds.*
+*Starts at about 4:08. About 32 seconds.*
 
-How many of our five real users do we have? The number on the screen is live. It counts people who finished the survey on their own, from a link we sent.
+How many of our five real users do we have? The number on the screen, and it's live. Those are people who finished the survey on their own.
 
-What's most likely to break before December eighth? Not getting to five. We sent our first invitations last night, and that was late.
+What's most likely to break before December eighth? Keeping that number honest. Most of these people know one of us, so this week we're reaching further out.
 
 And what we need from you: tell us where you got confused, and whether our evidence convinced you. Thank you.
+
