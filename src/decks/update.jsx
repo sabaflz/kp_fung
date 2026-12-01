@@ -10,16 +10,35 @@ import { PARTS as P } from './final.jsx'
 const { base, card, tag, SERIF, BAR, Head, Point, TRY_QR } = P
 
 const Where = () => (
+  <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 20 }}>
+    {BAR}
+    <Head eyp="u1.ey" ey="Where we are" hp="u1.h2" h="A $300 wellbeing allowance, built and in people’s hands." />
+    <div style={{ display: 'flex', gap: 18, flex: 1 }}>
+      {[['1', 'The idea', '$300 a year, added at enrollment, for people 18 to 30 to spend only on their health and wellbeing.'],
+        ['2', 'A working prototype', 'You can tap through it like the real thing. We will use it live in a moment.'],
+        ['3', 'A live site behind it', 'It records each step people take, so we report what they did and not what they said.']].map(([k, h, p]) => (
+        <div key={k} style={{ ...card, flex: 1, padding: '24px 26px', gap: 12 }}>
+          <span style={{ fontFamily: SERIF, fontSize: 54, fontWeight: 600, lineHeight: 1, color: '#0067A8' }}>{k}</span>
+          <span style={{ fontFamily: SERIF, fontSize: 29, fontWeight: 600, lineHeight: 1.15, color: '#16233E' }}><T p={`w.h${k}`}>{h}</T></span>
+          <p style={{ fontSize: 20, lineHeight: 1.42, color: '#5B6678', margin: 0 }}><T p={`w.p${k}`}>{p}</T></p>
+        </div>
+      ))}
+    </div>
+  </div>
+)
+
+/* The demo. The phone is the working prototype and nothing plays by itself. */
+const Demo = () => (
   <div style={{ ...base('#F5F4F0', '#4A5568'), flexDirection: 'row', alignItems: 'center', gap: 44, padding: '44px 64px' }}>
     {BAR}
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 16 }}>
-      <Head eyp="u1.ey" ey="Where we are" hp="u1.h2" h="A $300 wellbeing allowance, built and in people’s hands." />
-      <Point k="1" h="The idea" p="$300 a year, added at enrollment, for people 18 to 30 to spend only on health and wellbeing." />
-      <Point k="2" h="A working prototype" p="The phone on the right is live. Tap it, or scan the code and use your own." />
-      <Point k="3" h="A live site behind it" p="It records each step people take, so we report what they did and not what they said." />
+      <Head eyp="d.ey" ey="Demo · live" hp="d.h2" h="Here is what a member would see." />
+      <Point k="1" h="Add it at enrollment" p="One extra option, turned on with one tap." />
+      <Point k="2" h="See the balance" p="$300 for the year, and three ways to use it." />
+      <Point k="3" h="Pay with the allowance" p="Pick a class. $22 from the balance, $0 from your pocket." />
       <div style={{ display: 'flex', alignItems: 'center', gap: 18, background: '#FFFFFF', border: '1px solid #E2E5EB', borderRadius: 16, padding: '12px 18px 12px 12px' }}>
         {TRY_QR}
-        <span style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 600, color: '#16233E' }}><T p="u1.qr">Scan and try it on your phone.</T></span>
+        <span style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 600, color: '#16233E' }}><T p="d.qr">Scan and try it on your phone.</T></span>
       </div>
     </div>
     <div style={{ flex: 'none', transform: 'scale(.9)', transformOrigin: 'center' }}>
@@ -107,12 +126,14 @@ const update = {
   id: 'update',
   title: 'Class update · Dec 1',
   slides: [
-    { id: 'where', who: 'Saba', node: <Where />, notes:
-      ["We built a wellbeing allowance. It's three hundred dollars a year, added at enrollment, that people eighteen to thirty can only spend on their health and wellbeing.\n\nThere's a working prototype, which is the phone on the screen, and you can tap through it yourself with the code. And there's a live site behind it that tracks what people do.", "Here's the proof that people used it. Last night we sent a link to people who fit our target, with no explanation. Our goal was five real users.\n\nThe number on the screen is live. That's how many finished the whole thing on their own. And the table shows it by link: who opened it, and who went all the way through.", "Two things could break before December eighth. First, most of the people who finished know one of us, so this week we're reaching people who don't. Second, our survey still has no clear winner for which benefits to add, because the sample is small.\n\nAnd our ask. Tell us where you got lost, and whether the evidence convinced you. And if you're eighteen to thirty and handle your own coverage, scan the code and try it."] },
-    { id: 'proof', who: 'Saba', node: <Proof />, notes:
-      "Here's the proof that people used it. Last night we sent a link to people who fit our target, with no explanation. Our goal was five real users.\n\nThe number on the screen is live. That's how many finished the whole thing on their own. And the table shows it by link: who opened it, and who went all the way through." },
-    { id: 'next', who: 'Saba', node: <Next />, notes:
-      "Two things could break before December eighth. First, most of the people who finished know one of us, so this week we're reaching people who don't. Second, our survey still has no clear winner for which benefits to add, because the sample is small.\n\nAnd our ask. Tell us where you got lost, and whether the evidence convinced you. And if you're eighteen to thirty and handle your own coverage, scan the code and try it." },
+    { id: 'where', nk: 'where2', who: 'Derek', node: <Where />, notes:
+      "We built a wellbeing allowance: three hundred dollars a year, added at enrollment, that people eighteen to thirty can only spend on their health and wellbeing. There's a working prototype you can tap through, and a live site that tracks what people do with it." },
+    { id: 'proof', nk: 'proof2', who: 'Allie', node: <Proof />, notes:
+      "We sent a link to people who fit our target, with little explanation. Our goal was to get feedback from five real users. Seven have finished the whole survey on their own, and our site recorded every step: who opened it, who tapped through, and who completed all ten picks within the survey. You can see the table live on the screen." },
+    { id: 'demo', nk: 'demo2', who: 'Saba', node: <Demo />, notes:
+      "And this is the prototype, live.\n\nThis is what you'd see when you sign up for your health plan. There's one extra option, the wellbeing allowance. I turn it on, and continue.\n\nNow I have three hundred dollars for the year, and three ways to use it: everyday health, mental wellbeing and physical wellbeing.\n\nLet's say I want a yoga class. I pick it, and I pay with the allowance. Twenty two dollars comes out of my balance, and I pay nothing myself.\n\nIf you want to try it, scan the code." },
+    { id: 'next', nk: 'next2', who: 'Saba', node: <Next />, notes:
+      "Two things could break before December eighth. First, most of the people who finished know one of us, so this week we're reaching people who don't. Second, our survey still has no clear winner for which benefits to add, because the sample is small.\n\nAnd our ask. Tell us where you got lost, and whether the evidence convinced you." },
   ],
 }
 
