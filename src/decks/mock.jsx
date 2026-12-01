@@ -171,7 +171,7 @@ const mock = {
     { id: 'rec', nk: 'mock5-rec', who: 'Saba', node: <Rec />, notes:
       "So here's our recommendation. Pilot the wellbeing allowance with members eighteen to thirty, offered right at enrollment.\n\nStart with the three categories you saw, and let members' own choices decide what gets added.\n\nThe one thing we'd leave to the pilot is price, because we never tested it.\n\nAnd think back to Jordan. Jordan waited because the family's health money felt used up. With this, there would be money that was Jordan's own, already set aside." },
 
-    { id: 'answers', nk: 'mock5-answers', who: 'Derek, then Allie, then Saba: one answer each. Each of them', node: <Answers />, notes:
+    { id: 'answers', nk: 'mock5-answers', who: 'Allie', node: <Answers />, notes:
       "How many of our five real users do we have? The number on the screen, and it's live. Those are people who finished the survey on their own.\n\nWhat's most likely to break before December eighth? Keeping that number honest. Most of these people know one of us, so this week we're reaching further out.\n\nAnd what we need from you: tell us where you got confused, and whether our evidence convinced you. Thank you." },
   ],
 }

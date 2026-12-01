@@ -88,7 +88,7 @@ The one thing we'd leave to the pilot is price, because we never tested it.
 
 And think back to Jordan. Jordan waited because the family's health money felt used up. With this, there would be money that was Jordan's own, already set aside.
 
-## 8. Derek, then Allie, then Saba (one answer each)
+## 8. Allie
 
 *Starts at about 4:08. About 32 seconds.*
 
