@@ -103,8 +103,8 @@ const mock = {
     { id: 'call', nk: 'mock3-call', who: 'Saba', node: P.S9, notes:
       "So here's what we recommend. Test a three hundred dollar wellbeing allowance at enrollment, for members eighteen to thirty.\n\nWe want to be clear about what we don't know. We never tested price, and our numbers are small.\n\nSo what we're asking our partner for is small too. Thirty minutes with someone who runs enrollment, to choose one group of members and agree on what result would justify a real pilot." },
 
-    { id: 'answers', nk: 'mock3-answers', who: 'Allie', node: <Answers />, notes:
-      "Last, the three questions for today.\n\nHow many of our five real users do we have? The number on the screen is live. It counts people who finished the survey on their own, from a link we sent.\n\nWhat's most likely to break? Not getting to five. We sent our first invitations last night, and that was late.\n\nWhat we need from you: tell us where you got confused, and whether our evidence convinced you.\n\nThank you." },
+    { id: 'answers', nk: 'mock4-answers', who: 'Derek, then Allie, then Saba: one answer each. Each of them', node: <Answers />, notes:
+      "How many of our five real users do we have? The number on the screen is live. It counts people who finished the survey on their own, from a link we sent.\n\nWhat's most likely to break before December eighth? Not getting to five. We sent our first invitations last night, and that was late.\n\nAnd what we need from you: tell us where you got confused, and whether our evidence convinced you. Thank you." },
   ],
 }
 

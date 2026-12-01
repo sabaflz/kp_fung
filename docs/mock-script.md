@@ -84,17 +84,12 @@ We want to be clear about what we don't know. We never tested price, and our num
 
 So what we're asking our partner for is small too. Thirty minutes with someone who runs enrollment, to choose one group of members and agree on what result would justify a real pilot.
 
-## 8. Allie
+## 8. Derek, then Allie, then Saba (one answer each)
 
-*Starts at about 3:58. About 33 seconds.*
-
-Last, the three questions for today.
+*Starts at about 3:58. About 30 seconds.*
 
 How many of our five real users do we have? The number on the screen is live. It counts people who finished the survey on their own, from a link we sent.
 
-What's most likely to break? Not getting to five. We sent our first invitations last night, and that was late.
+What's most likely to break before December eighth? Not getting to five. We sent our first invitations last night, and that was late.
 
-What we need from you: tell us where you got confused, and whether our evidence convinced you.
-
-Thank you.
-
+And what we need from you: tell us where you got confused, and whether our evidence convinced you. Thank you.
