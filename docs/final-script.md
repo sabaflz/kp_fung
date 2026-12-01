@@ -1,136 +1,130 @@
-# Final Showcase: what to say
+# Final Showcase and partner dry run: what to say
 
-Every word below is said out loud. This is the same text as the deck's presenter notes at /present/final. The name in each heading is who speaks; it is never read out, and nobody announces a handoff.
+Every word below is said out loud. This is the same text as the presenter notes at /present/final. The name in each heading is who speaks; it is never read out, and nobody announces a handoff.
 
-About 7 minutes 21 seconds of speech at a steady pace, before pauses.
+About 6 minutes 34 seconds of speech at a steady pace, before pauses.
 
 ---
 
 ## 1. Derek
 
-*Starts at about 0:00. About 28 seconds.*
+*Starts at about 0:00. About 33 seconds.*
 
-In October I sat down with Jordan. Jordan's 21, works, goes to school, and has had health insurance their whole life.
+I want to start with someone we interviewed. Jordan is 21, works, goes to school, and has had health insurance their whole life.
 
-This summer Jordan noticed something wrong with the skin around their eyes. Jordan's dad had hurt his shoulder that month, and Jordan figured the family's health money was used up.
+This summer, Jordan noticed something wrong with the skin around their eyes. But Jordan's dad had hurt his shoulder that same month, and Jordan felt like the family had already spent too much on health.
 
-So Jordan asked an AI what it might be.
-
-Jordan never got it checked.
+So instead of seeing a doctor, Jordan asked an AI what it might be. And never got it checked.
 
 ## 2. Derek
 
-*Starts at about 0:28. About 36 seconds.*
+*Starts at about 0:33. About 31 seconds.*
 
-The phone gave Jordan something to do right then, without touching the family's money. And that's the thing about a health cost. You can put it off. You can't put off rent.
+Jordan had insurance. What stopped Jordan was money.
 
-Jordan isn't unusual. Four in ten adults under thirty skipped or put off care they needed last year because of cost. For all adults, it's twenty eight percent.
+And that's really common. Four in ten adults under thirty put off care they needed last year because of the cost. For all adults, it's closer to three in ten.
 
-And remember, Jordan has insurance. So here's the question we spent this semester on. What if the money for wellbeing was already set aside?
+So even with insurance, health has to compete with everything else they pay for.
 
-## 3. Allie
+That gave us the question for our whole project. What if some money was already set aside, just for their wellbeing?
 
-*Starts at about 1:04. About 38 seconds.*
+## 3. Saba
 
-So what do people our age actually do instead? We asked, in eleven interviews.
+*Starts at about 1:04. About 41 seconds.*
 
-They ask an AI what it might be. They look for the free version. They call a parent. Or they just wait and hope it goes away.
+So what do people our age do instead? We asked, and across eleven interviews we kept hearing the same four things.
 
-One person, on his first plan from his job, put it like this: most of it kind of includes families, or some pre-notion of an already established life. We already grew up being pretty much very independent.
+They ask an AI, like Jordan did. They look for a free version. They call a parent. Or they just wait, and hope it goes away.
 
-So our competitor isn't another health plan. It's going without.
+One person, on his first health plan from a job, told us: most of it kind of includes families, or some pre-notion of an already established life. We already grew up being pretty much very independent.
+
+So what we're up against isn't another health plan. It's people going without.
 
 ## 4. Allie
 
-*Starts at about 1:42. About 33 seconds.*
+*Starts at about 1:45. About 42 seconds.*
 
-Now picture the same day twice. It's the 24th. Rent went out last week.
+Think about the end of the month, right after rent is paid.
 
-Today, every health cost comes out of the same money as rent and food. So every single one is a brand new decision, and it has to win. It loses. The appointment waits.
+Right now, a doctor's visit or a gym membership comes out of the same money as rent and food. So most of the time, health loses.
 
-Now imagine three hundred dollars a year that's already set aside, and can only be spent on your wellbeing. There's nothing to weigh it against. The decision's already made.
+Our idea is a wellbeing allowance. It's three hundred dollars a year, on top of your health plan, that you can only spend on your health and wellbeing. Things like cold medicine, a coaching session or a meditation app, a gym membership or a yoga class.
 
-## 5. Allie
+The money is already there, so you're not choosing between that and groceries.
 
-*Starts at about 2:15. About 58 seconds.*
+## 5. Saba
 
-So this is what we built, and it's playing live on the right.
+*Starts at about 2:27. About 50 seconds.*
 
-When someone enrolls in their plan, they see one extra, and they add it with one tap. Three hundred dollars a year, set aside for wellbeing.
+So we built it. What's playing on the right is our prototype.
 
-It starts with three things: everyday health, mental wellbeing and physical wellbeing. Up to two more can earn a place, and our survey decides which.
+This is what Jordan would see when signing up for a health plan. There's one extra option, the wellbeing allowance, and it's added with one tap.
 
-We modeled one purchase so you can see how it works. Jordan books a class. Twenty two dollars from the allowance. Zero from Jordan's own pocket.
+That's three hundred dollars for the year, and three ways to use it: everyday health, mental wellbeing and physical wellbeing.
 
-Would it have covered the skin appointment? We don't know yet. What qualifies is exactly what we're still testing.
+Here, Jordan picks a yoga class and pays with the allowance. Twenty two dollars comes out of the balance, and Jordan pays nothing.
 
-And you don't have to take our word for any of this. Scan the code and tap around on your own phone while we keep going.
+Would it have covered the skin appointment? That depends on what qualifies, and our survey is how we're working that out.
 
-## 6. Saba
+And you can try it yourself. Scan the code and tap around on your phone.
 
-*Starts at about 3:13. About 54 seconds.*
+## 6. Derek
 
-So, a nice idea isn't evidence. We ran three bets, and we set the bar before each one.
+*Starts at about 3:17. About 42 seconds.*
 
-Bet one: do people even want the choice? Five out of five chose money they control over a bundle picked for them.
+But building it doesn't mean people want it. So we tested it three times, and each time we decided ahead of time what would count as success.
 
-Bet two: what should go in it? Instead of asking people to rate benefits, we made them trade. Two packages, same value, pick one, ten times. That gives us a ranking without ever asking what they'd pay. It's a small sample and there's no clear winner yet, so the three you just saw are our starting point.
+First, we asked five people to choose between a fixed bundle of benefits and money they control. All five chose the money they control. That's why it's an allowance and not a bundle.
 
-Bet three is where it got interesting. Because people telling us they want something isn't the same as people doing something. So we made a flyer, and we watched.
+Second, we built a survey where people pick between two packages, ten times. That shows which benefits matter most. It's a small sample, so it's still running.
 
-## 7. Derek
+And third, we tested whether people would actually do something with it.
 
-*Starts at about 4:07. About 21 seconds.*
+## 7. Allie
 
-This is that first flyer, the way it opened on a laptop. Take a second. What would you press?
+*Starts at about 3:59. About 37 seconds.*
 
-We showed this to five people and said, take a look. None of them pressed anything. And looking at it now, you can see why. There's nothing here to press.
+For that third test, we made a flyer and showed it to five people.
+
+The first version is on the left. Nobody clicked, and when we looked again we saw why. The only button was below the bottom of the screen.
+
+So we rebuilt it. On the right, there's one clear button and everything fits.
+
+Then we sent the new one out, with nobody there to explain it. The number in green is how many people have gone all the way through on their own since then.
 
 ## 8. Derek
 
-*Starts at about 4:28. About 31 seconds.*
+*Starts at about 4:36. About 42 seconds.*
 
-The button was there. It was just below the bottom of the screen, and the whole page read like a poster.
+And this slide is live from our site right now.
 
-That's a layout problem, not an idea problem. So that same week we rebuilt it. Same offer, one clear button, and it fits whatever you open it on.
+On the left is what people are choosing in that survey. The dashed line is fifty fifty, and the darker bars are the three in front. It's a small sample, so we read it as a direction.
 
-We didn't move our bar. We fixed the page, and we took it back out, this time to people who've never met us.
+On the right is how many people outside our team finished the whole thing from a link, with nobody explaining it.
 
-## 9. Saba
+And below that is what Jordan told us they'd want. I would want it to be affordable, and if money isn't used here, it can roll over to the next.
 
-*Starts at about 4:59. About 46 seconds.*
+## 9. Allie
 
-That brings me to this slide, which is live from our site right now.
+*Starts at about 5:18. About 36 seconds.*
 
-On the left is what people chose in the second round. The dashed line is a coin flip. It's a small sample, so we read it as a direction.
+So how would this reach people? There's one moment when a young adult is already deciding about health coverage, and that's getting the first plan of their own. Turning twenty six, graduating, starting a first job.
 
-On the right is the number that matters most to us. These are strangers. We handed them a card and walked away. Nobody explained anything. That's how many finished on their own.
+That's where this goes. It's one extra option inside enrollment, so there's no new app and nothing to remember.
 
-And this is Jordan, on what they'd want: I would want it to be affordable, and if money isn't used here, it can roll over to the next. Money that's theirs, set aside.
+And there's one question we'd like to work on with you. Jordan is on a parent's plan. If someone else handles the family's enrollment, would Jordan ever see this offer?
 
-## 10. Derek
+## 10. Saba
 
-*Starts at about 5:45. About 37 seconds.*
+*Starts at about 5:54. About 40 seconds.*
 
-So how does this reach people? There's one moment when a young adult is already making this decision, and that's the first plan of their own. Turning twenty six, graduating, a first job. That's where it goes. Inside enrollment, as one extra.
+So here's our recommendation. Pilot the wellbeing allowance with members eighteen to thirty, offered right at enrollment.
 
-There's one thing we'd want to test with you. Jordan's on a parent's plan. If someone else handles your family's enrollment, do you ever see this offer?
+Start with the three categories you saw, and let members' own choices decide what gets added.
 
-And what we're handing over isn't only slides. It's the working site behind everything you just saw.
+We want to be clear about what we don't know. We never tested price, on purpose, and our numbers are small. A pilot is how you'd find out for real.
 
-## 11. Saba
-
-*Starts at about 6:22. About 59 seconds.*
-
-So here's our call. Test a three hundred dollar wellbeing allowance at enrollment, with members eighteen to thirty.
-
-Here's what we'd stand behind. Young adults want money they control. Lead with everyday health.
-
-And here's what we don't know. We don't know what it should cost, because we never asked. Asking leads people. We don't know what should happen to money that isn't used. And our numbers are small. They show a direction. A real enrollment test would show the truth.
-
-So here's our ask. Thirty minutes with one person who runs enrollment. We'll bring the prototype. Together we pick one group of members, and decide what result would be worth a pilot.
-
-Jordan asked a phone, because the money felt spoken for. We'd like the next Jordan to have an answer that's already set aside.
+And think back to Jordan. Jordan waited because the family's health money felt used up. With this, there would be money that was Jordan's own, already set aside.
 
 Thank you.
 
