@@ -311,7 +311,7 @@ function useProof() {
     // not an interview session, not a bare visit with no tag.
     supabase.from('landing_events').select('source').eq('event', 'done').then(({ data, error }) => {
       if (!alive || error) return
-      setDone((data || []).filter((e) => e.source && e.source !== 'direct' && !/^interview|^supervised/.test(e.source)).length)
+      setDone((data || []).filter((e) => e.source && e.source !== 'direct' && !/^interview|^supervised|^net-/.test(e.source)).length)
     })
     return () => { alive = false }
   }, [])
