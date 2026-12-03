@@ -137,7 +137,15 @@ export default function Deck({ deckId = 'bet1' }) {
     return true
   }, [deckId, overrides, email])
 
-  const go = useCallback((x) => setI((c) => Math.min(Math.max(x, 0), n - 1)), [n])
+  // A slide can build in steps: Next walks its steps before leaving it, and
+  // Prev walks them back. Slides without steps behave exactly as before.
+  const [step, setStep] = useState(0)
+  const go = useCallback((x) => { setStep(0); setI(() => Math.min(Math.max(x, 0), n - 1)) }, [n])
+  const fwd = useCallback(() => {
+    const last = (deck.slides[i]?.steps || 1) - 1
+    if (step < last) setStep(step + 1); else go(i + 1)
+  }, [deck, i, step, go])
+  const back = useCallback(() => { if (step > 0) setStep(step - 1); else go(i - 1) }, [i, step, go])
   const exit = useCallback(() => {
     if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {})
     navigate('/presentations')
@@ -146,14 +154,14 @@ export default function Deck({ deckId = 'bet1' }) {
   useEffect(() => {
     const onKey = (e) => {
       if (editing) { if (e.key === 'Escape') document.activeElement?.blur?.(); return }
-      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1) }
-      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1) }
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); fwd() }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); back() }
       else if (e.key === 'Escape') { if (notes) setNotes(false); else exit() }
       else if ((e.key === 'n' || e.key === 'N') && team) setNotes((v) => !v)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [i, go, exit, notes, team, editing])
+  }, [i, go, fwd, back, exit, notes, team, editing])
 
   // The notes alone, as a text file: each slide's number, speaker and script,
   // using the saved version wherever someone has edited it.
@@ -199,7 +207,7 @@ export default function Deck({ deckId = 'bet1' }) {
           <div className="deck-edithint error">Couldn't load saved edits: {loadError}</div>
         )}
         <div className="present-stage">
-          <DeckStage><div className="sld">{slide.node}{deck.showSpeaker && slide.who && !editing && (<span className="sld-who" aria-hidden="true"><i />{slide.who}</span>)}</div></DeckStage>
+          <DeckStage><div className="sld">{slide.build && !editing ? slide.build(step) : slide.node}{deck.showSpeaker && slide.who && !editing && (<span className="sld-who" aria-hidden="true"><i />{slide.who}</span>)}</div></DeckStage>
           {team && notes && (
             <div className="deck-notes">
               <span className="deck-notes-k">Presenter notes · slide {i + 1}{slide.who ? ` · ${slide.who} speaks` : ''}</span>
@@ -211,9 +219,9 @@ export default function Deck({ deckId = 'bet1' }) {
         <div className="present-bar">
           <button className="btn ghost sm" type="button" onClick={exit}>× Exit</button>
           <div className="present-mid">
-            <button className="btn ghost sm" type="button" onClick={() => go(i - 1)} disabled={i === 0 || editing}>← Prev</button>
+            <button className="btn ghost sm" type="button" onClick={back} disabled={(i === 0 && step === 0) || editing}>← Prev</button>
             <span className="present-count">{i + 1} / {n}</span>
-            <button className="btn ghost sm" type="button" onClick={() => go(i + 1)} disabled={i === n - 1 || editing}>Next →</button>
+            <button className="btn ghost sm" type="button" onClick={fwd} disabled={(i === n - 1 && step >= (slide.steps || 1) - 1) || editing}>Next →</button>
           </div>
           <div className="present-mid">
             {/* Who saved last. Without this, a teammate's edit arriving (or

@@ -10,6 +10,43 @@ import { PARTS as P } from './final.jsx'
    the three answers the instructor asked every team to bring. */
 const { base, card, tag, NAVY, SERIF, BAR, Head, Point, TRY_QR, Shot, Missed } = P
 
+/* The opening, built in steps on a timeline. At 0 the name stands alone in
+   the middle. On the first press it moves up to the corner and the first stop
+   lights; each press after lights the next, and the last stays lit. */
+const STOPS = [
+  ['This summer', 'Skin problem around the eyes'],
+  ['Same month', 'Dad got hurt. The family’s health money felt used up'],
+  ['So instead', 'Asked an AI what it might be'],
+  ['In the end', 'Never got it checked'],
+]
+const Moment = ({ at = 4 }) => {
+  const open = at === 0
+  const ease = 'all .55s cubic-bezier(.2,.7,.2,1)'
+  return (
+    <div style={{ ...base(NAVY, '#EEF3FA'), padding: 0, position: 'relative' }}>
+      <div style={{ position: 'absolute', left: open ? 640 : 80, top: open ? 360 : 150, transform: open ? 'translate(-50%,-50%)' : 'translate(0,-50%)', transition: ease, whiteSpace: 'nowrap' }}>
+        <p style={{ fontFamily: SERIF, fontSize: open ? 150 : 96, fontWeight: 600, lineHeight: 1, color: '#FFFFFF', margin: 0, transition: ease }}><T p="mo.name">Jordan, 21</T></p>
+      </div>
+      <span style={{ position: 'absolute', left: 80, top: 62, ...tag('#6FB0EC'), fontSize: 15, letterSpacing: '2.5px', opacity: open ? 0 : 1, transition: 'opacity .5s .2s' }}><T p="mo.ey">From our interviews</T></span>
+      <span style={{ position: 'absolute', left: 80, top: 222, fontSize: 22, color: '#AEC2DD', fontWeight: 600, opacity: open ? 0 : 1, transition: 'opacity .5s .25s' }}><T p="mo.facts">Works · In school · Insured since childhood</T></span>
+      <div style={{ position: 'absolute', left: 80, right: 80, top: 400, display: 'flex', opacity: open ? 0 : 1, transition: 'opacity .5s .3s' }}>
+        <span style={{ position: 'absolute', left: 14, right: '13%', top: 13, borderTop: '4px solid #2B4A73' }} />
+        {STOPS.map(([k, h], i) => {
+          const now = at === i + 1, seen = at > i + 1, end = i === 3 && at >= 4
+          const lit = now || end
+          return (
+            <div key={k} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 14, position: 'relative', opacity: lit || seen ? 1 : 0.3, transition: 'opacity .35s' }}>
+              <span style={{ width: 30, height: 30, borderRadius: '50%', background: lit ? '#8FC3F2' : NAVY, border: `4px solid ${lit ? '#8FC3F2' : '#5676B8'}`, boxShadow: `0 0 0 8px ${NAVY}${lit ? ', 0 0 0 12px rgba(143,195,242,.28)' : ''}`, zIndex: 1, transition: 'all .35s' }} />
+              <span style={{ ...tag('#6FB0EC'), fontSize: 14 }}><T p={`mo.k${i}`}>{k}</T></span>
+              <p style={{ fontFamily: SERIF, fontSize: 34, fontWeight: 600, lineHeight: 1.16, color: lit ? '#8FC3F2' : '#FFFFFF', margin: 0, paddingRight: 26, transition: 'color .35s' }}><T p={`mo.h${i}`}>{h}</T></p>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 /* The demo, live. The phone on the right is the real prototype and nothing
    plays by itself: the speaker taps it. */
 const Demo = () => (
@@ -198,7 +235,7 @@ const mock = {
   slides: [
     /* Notes are the spoken script, word for word. `who` is the speaker label
        and is never read out. */
-    { id: 'moment', nk: 'mock5-moment', who: 'Derek', node: P.S1, notes:
+    { id: 'moment', nk: 'mock5-moment', who: 'Derek', node: <Moment />, steps: 5, build: (at) => <Moment at={at} />, notes:
       "I want to start with someone we interviewed. Jordan is 21, works, goes to school, and has had health insurance their whole life.\n\nThis summer, Jordan noticed something wrong with the skin around their eyes. But Jordan's dad had hurt his shoulder that same month, and Jordan felt like the family had already spent too much on health.\n\nSo instead of seeing a doctor, Jordan asked an AI what it might be. And never got it checked." },
 
     { id: 'why', nk: 'mock5-why', who: 'Derek', node: P.S2, notes:
