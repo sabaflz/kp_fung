@@ -5,9 +5,10 @@ import nov20 from './nov20.jsx'
 import final from './final.jsx'
 import mock from './mock.jsx'
 import update from './update.jsx'
+import showcase from './showcase.jsx'
 
 // Each deck lives here, keyed by the id used in /present/<id>.
-export const DECKS = { bet1, bet2, bet3, nov20, mock, update, final }
+export const DECKS = { bet1, bet2, bet3, nov20, mock, update, final, showcase }
 
 /* The order and labels the Presentations page shows, oldest first. `stage`
    says where in the project the deck sits, since the file names alone do not
@@ -20,4 +21,5 @@ export const DECK_LIST = [
   { id: 'update', stage: 'Class update · 90 seconds', when: 'Dec 1', blurb: 'Three slides: where we are, live proof that people used it, and what could break plus our ask.' },
   { id: 'mock', stage: 'Partner pitch · dry run', when: 'Dec 3', blurb: 'The Dec 8 talk in about five minutes, with the prototype driven live. First run in class on Dec 1.' },
   { id: 'final', stage: 'Final Showcase', when: 'Dec 8', blurb: 'The whole project in seven and a half minutes: one real person, what we built, what the evidence shows, and our recommendation.' },
+  { id: 'showcase', stage: 'Showcase · new version', when: 'Dec 8', blurb: 'Rebuilt after the partner dry run: the challenge, the road from a long list to three benefits, what other plans offer, the research site, and who chooses the allowance.' },
 ]

@@ -276,4 +276,7 @@ const mock = {
   ],
 }
 
+/* Pieces the Dec 8 showcase deck reuses. Exporting them changes nothing here. */
+export const MOCK_PARTS = { Moment, Demo, Flyer, Rec, useFinished }
+
 export default mock
