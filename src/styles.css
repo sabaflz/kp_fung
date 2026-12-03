@@ -1364,3 +1364,12 @@ div.pt-tile-open{cursor:default}
 
 /* Which slide this is, bottom right, to match the speaker tag. Never printed. */
 .sld-num{position:absolute; right:20px; bottom:14px; z-index:5; padding:4px 10px; border-radius:999px; background:rgba(14,30,58,.82); color:#fff; font:600 11.5px/1 Inter,system-ui,sans-serif; letter-spacing:.4px; box-shadow:0 0 0 1px rgba(255,255,255,.22); font-variant-numeric:tabular-nums}
+
+/* Presenting with the bar hidden. A hint shows once, briefly, when the bar
+   goes away; a button appears only when the pointer rests on the bottom edge. */
+.present.bare .present-bar{display:none}
+.present-barehint{position:absolute; left:50%; bottom:18px; transform:translateX(-50%); z-index:8; padding:7px 14px; border-radius:999px; background:rgba(14,30,58,.9); color:#fff; font:600 13px/1 Inter,system-ui,sans-serif; pointer-events:none; animation:bareHint 2.6s ease forwards}
+.present-barehint ~ .present-barehint{display:none}
+@keyframes bareHint{0%,70%{opacity:1} 100%{opacity:0}}
+.present-bareshow{position:absolute; left:0; right:0; bottom:0; height:16px; z-index:7; border:0; background:transparent; color:transparent; font:600 12px/1 Inter,system-ui,sans-serif; cursor:default}
+.present-bareshow:hover{height:30px; background:rgba(14,30,58,.9); color:#fff; cursor:pointer}

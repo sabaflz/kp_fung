@@ -42,6 +42,8 @@ export default function Deck({ deckId = 'bet1' }) {
 
   const [i, setI] = useState(0)
   const [notes, setNotes] = useState(false)
+  // Presenting with the bottom bar hidden: arrow keys or a click move on.
+  const [bare, setBare] = useState(false)
   const [editing, setEditing] = useState(false)
   const [overrides, setOverrides] = useState({})
   const [dirty, setDirty] = useState(false)
@@ -156,12 +158,13 @@ export default function Deck({ deckId = 'bet1' }) {
       if (editing) { if (e.key === 'Escape') document.activeElement?.blur?.(); return }
       if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); fwd() }
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); back() }
-      else if (e.key === 'Escape') { if (notes) setNotes(false); else exit() }
+      else if (e.key === 'Escape') { if (bare) setBare(false); else if (notes) setNotes(false); else exit() }
       else if ((e.key === 'n' || e.key === 'N') && team) setNotes((v) => !v)
+      else if (e.key === 'h' || e.key === 'H') setBare((v) => !v)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [i, go, fwd, back, exit, notes, team, editing])
+  }, [i, go, fwd, back, exit, notes, team, editing, bare])
 
   // The notes alone, as a text file: each slide's number, speaker and script,
   // using the saved version wherever someone has edited it.
@@ -230,7 +233,7 @@ export default function Deck({ deckId = 'bet1' }) {
 
   return (
     <DeckContentCtx.Provider value={ctx}>
-      <div className={'present' + (editing ? ' editing' : '')}>
+      <div className={'present' + (editing ? ' editing' : '') + (bare && !editing ? ' bare' : '')}>
         {editing && (
           <div className={'deck-edithint' + (saveState === 'error' ? ' error' : '')}>
             {saveState === 'error'
@@ -241,7 +244,15 @@ export default function Deck({ deckId = 'bet1' }) {
         {team && loadError && !editing && (
           <div className="deck-edithint error">Couldn't load saved edits: {loadError}</div>
         )}
-        <div className="present-stage">
+        <div className="present-stage" onClick={(e) => {
+          // With the bar hidden, a click on the slide moves on. Clicks on
+          // anything that does its own job, like the live prototype, are left alone.
+          if (!bare || editing) return
+          if (e.target.closest('.pt-phone, button, a, input, textarea, select, summary, iframe, [contenteditable="true"]')) return
+          fwd()
+        }}>
+          {bare && !editing && <span className="present-barehint">Controls hidden · H or Esc to show</span>}
+          {bare && !editing && <button type="button" className="present-bareshow" onClick={(e) => { e.stopPropagation(); setBare(false) }}>Show controls</button>}
           <DeckStage><div className={deck.motion && !editing ? 'sld sld-in' : 'sld'} key={deck.motion ? i : 's'}>{slide.build && !editing ? slide.build(step) : slide.node}{deck.showSpeaker && slide.who && !editing && (<span className="sld-who" aria-hidden="true"><i />{slide.who}</span>)}{deck.showSpeaker && !editing && (<span className="sld-num" aria-hidden="true">{i + 1} / {n}</span>)}</div></DeckStage>
           {team && notes && (
             <div className="deck-notes">
@@ -289,6 +300,7 @@ export default function Deck({ deckId = 'bet1' }) {
             {team && !editing && <button className="btn ghost sm" type="button" onClick={downloadNotes}>Download notes</button>}
             {!editing && <button className="btn ghost sm" type="button" onClick={() => window.print()}>Download PDF</button>}
             {!editing && <button className="btn ghost sm" type="button" onClick={toggleFull}>Full screen</button>}
+            {!editing && <button className="btn ghost sm" type="button" onClick={() => setBare(true)} title="Hide this bar. Press H or Esc to bring it back.">Hide controls</button>}
           </div>
         </div>
 
