@@ -193,6 +193,41 @@ export default function Deck({ deckId = 'bet1' }) {
   const slide = deck.slides[i]
   const ctx = { overrides, editing, setField }
 
+  // The whole script on one page, opened in its own tab. Each speaker gets a
+  // quiet colour so one person's slides can be found at a glance. It reads the
+  // saved notes, so it always matches what the Notes panel shows.
+  if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('view') === 'script') {
+    const TINTS = [['#3D5FA8', '#EEF2FA'], ['#2E7D5B', '#EDF6F1'], ['#A9722A', '#FAF3E8'], ['#7A5AA6', '#F3EFF8'], ['#5B6678', '#F1F3F6']]
+    const people = [...new Set(deck.slides.map((s) => s.who || 'Unassigned'))]
+    const tint = (who) => TINTS[Math.min(people.indexOf(who || 'Unassigned'), TINTS.length - 1)]
+    return (
+      <div className="script-page">
+        <div className="script-wrap">
+          <p className="script-eyebrow">Full script</p>
+          <h1 className="script-h1">{deck.title}</h1>
+          {!team ? <p className="script-note">Sign in as a team member to see the script.</p> : (
+            <>
+              <div className="script-legend">
+                {people.map((who) => (<span key={who} style={{ background: tint(who)[1], borderColor: tint(who)[0], color: tint(who)[0] }}>{who} · {deck.slides.filter((s) => (s.who || 'Unassigned') === who).length} slides</span>))}
+              </div>
+              <p className="script-note">This shows the notes as they are saved right now. Reload the tab after anyone edits.</p>
+              {deck.slides.map((s, k) => {
+                const [line, bg] = tint(s.who)
+                const text = String(overrides[`${s.nk || s.id}.notes`] ?? s.notes ?? '').trim()
+                return (
+                  <section key={s.id} className="script-slide" style={{ borderLeftColor: line, background: bg }}>
+                    <header><b style={{ color: line }}>{s.who || 'Unassigned'}</b><span>Slide {k + 1} of {deck.slides.length}</span></header>
+                    <p>{text || '(no notes)'}</p>
+                  </section>
+                )
+              })}
+            </>
+          )}
+        </div>
+      </div>
+    )
+  }
+
   return (
     <DeckContentCtx.Provider value={ctx}>
       <div className={'present' + (editing ? ' editing' : '')}>
@@ -250,6 +285,7 @@ export default function Deck({ deckId = 'bet1' }) {
               </>
             )}
             {team && <button className="btn ghost sm" type="button" onClick={() => setNotes((v) => !v)}>{notes ? 'Hide notes' : 'Notes'}</button>}
+            {team && !editing && <a className="btn ghost sm" href={`/present/${deck.id}?view=script`} target="_blank" rel="noreferrer">Open script</a>}
             {team && !editing && <button className="btn ghost sm" type="button" onClick={downloadNotes}>Download notes</button>}
             {!editing && <button className="btn ghost sm" type="button" onClick={() => window.print()}>Download PDF</button>}
             {!editing && <button className="btn ghost sm" type="button" onClick={toggleFull}>Full screen</button>}
