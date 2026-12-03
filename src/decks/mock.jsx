@@ -10,30 +10,6 @@ import { PARTS as P } from './final.jsx'
    the three answers the instructor asked every team to bring. */
 const { base, card, tag, NAVY, SERIF, BAR, Head, Point, TRY_QR, Shot, Missed } = P
 
-/* The opening. The speaker tells the story; the slide only has to hold a
-   person in mind: a name, three facts, and how it ended. */
-const Moment = () => (
-  <div style={{ ...base(NAVY, '#EEF3FA'), padding: '64px 84px', gap: 0, justifyContent: 'space-between' }}>
-    <div style={{ display: 'flex', alignItems: 'center', gap: 40 }}>
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 22 }}>
-        <span style={{ ...tag('#6FB0EC'), fontSize: 15, letterSpacing: '2.5px' }}><T p="mo.ey">From our interviews</T></span>
-        <p style={{ fontFamily: SERIF, fontSize: 124, fontWeight: 600, lineHeight: 0.95, color: '#FFFFFF', margin: 0 }}><T p="mo.name">Jordan, 21</T></p>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          {['Works', 'In school', 'Insured since childhood'].map((t, i) => (
-            <span key={t} style={{ border: '2px solid #3D5FA8', color: '#D6E4F7', borderRadius: 999, padding: '9px 18px', fontSize: 20, fontWeight: 600 }}><T p={`mo.c${i}`}>{t}</T></span>
-          ))}
-        </div>
-      </div>
-      <div style={{ flex: 'none', transform: 'scale(.86)', transformOrigin: 'right center' }}>{Missed}</div>
-    </div>
-    <div style={{ display: 'flex', alignItems: 'baseline', gap: 26, borderTop: '2px solid #2B4A73', paddingTop: 26 }}>
-      <span style={{ fontFamily: SERIF, fontSize: 34, fontWeight: 600, color: '#AEC2DD' }}><T p="mo.b1">Noticed a skin problem.</T></span>
-      <span style={{ fontFamily: SERIF, fontSize: 34, fontWeight: 600, color: '#AEC2DD' }}><T p="mo.b2">Asked an AI.</T></span>
-      <span style={{ fontFamily: SERIF, fontSize: 34, fontWeight: 600, color: '#8FC3F2' }}><T p="mo.b3">Never got it checked.</T></span>
-    </div>
-  </div>
-)
-
 /* The demo, live. The phone on the right is the real prototype and nothing
    plays by itself: the speaker taps it. */
 const Demo = () => (
@@ -184,7 +160,7 @@ const mock = {
   slides: [
     /* Notes are the spoken script, word for word. `who` is the speaker label
        and is never read out. */
-    { id: 'moment', nk: 'mock5-moment', who: 'Derek', node: <Moment />, notes:
+    { id: 'moment', nk: 'mock5-moment', who: 'Derek', node: P.S1, notes:
       "I want to start with someone we interviewed. Jordan is 21, works, goes to school, and has had health insurance their whole life.\n\nThis summer, Jordan noticed something wrong with the skin around their eyes. But Jordan's dad had hurt his shoulder that same month, and Jordan felt like the family had already spent too much on health.\n\nSo instead of seeing a doctor, Jordan asked an AI what it might be. And never got it checked." },
 
     { id: 'why', nk: 'mock5-why', who: 'Derek', node: P.S2, notes:
