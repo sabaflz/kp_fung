@@ -155,6 +155,23 @@ export default function Deck({ deckId = 'bet1' }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [i, go, exit, notes, team, editing])
 
+  // The notes alone, as a text file: each slide's number, speaker and script,
+  // using the saved version wherever someone has edited it.
+  const downloadNotes = () => {
+    const lines = [deck.title, 'Presenter notes', '']
+    deck.slides.forEach((s, k) => {
+      const text = overrides[`${s.nk || s.id}.notes`] ?? s.notes ?? ''
+      lines.push('----------------------------------------', `Slide ${k + 1} of ${deck.slides.length}${s.who ? ` · ${s.who}` : ''}`, '', String(text).trim() || '(no notes)', '')
+    })
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const el = document.createElement('a')
+    el.href = url
+    el.download = `${String(deck.title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-notes.txt`
+    document.body.appendChild(el); el.click(); el.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 2000)
+  }
+
   const toggleFull = () => {
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {})
     else document.exitFullscreen?.().catch(() => {})
@@ -225,6 +242,7 @@ export default function Deck({ deckId = 'bet1' }) {
               </>
             )}
             {team && <button className="btn ghost sm" type="button" onClick={() => setNotes((v) => !v)}>{notes ? 'Hide notes' : 'Notes'}</button>}
+            {team && !editing && <button className="btn ghost sm" type="button" onClick={downloadNotes}>Download notes</button>}
             {!editing && <button className="btn ghost sm" type="button" onClick={() => window.print()}>Download PDF</button>}
             {!editing && <button className="btn ghost sm" type="button" onClick={toggleFull}>Full screen</button>}
           </div>
