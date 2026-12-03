@@ -146,7 +146,7 @@ function Answers() {
 
 const mock = {
   id: 'mock',
-  title: 'Mock pitch · Dec 1',
+  title: 'Partner pitch · Dec 3',
   slides: [
     /* Notes are the spoken script, word for word. `who` is the speaker label
        and is never read out. */
