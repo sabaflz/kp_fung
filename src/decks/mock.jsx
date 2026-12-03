@@ -90,34 +90,72 @@ function Flyer() {
   )
 }
 
-/* The recommendation, with the package spelled out and the story closed. */
+/* The recommendation as a pilot in three steps, each with a small picture,
+   then the evidence and the story's close. */
+const body7 = { fontSize: 17.5, lineHeight: 1.4, color: '#5B6678', margin: 0 }
+const PilotToggle = (
+  <svg width="200" height="92" viewBox="0 0 200 92" aria-hidden="true">
+    <rect x="1" y="1" width="198" height="90" rx="14" fill="#fff" stroke="#D5DAE3" strokeWidth="2" />
+    <text x="15" y="33" fontFamily="Inter,sans-serif" fontWeight="700" fontSize="14.5" fill="#16233E">Wellbeing allowance</text>
+    <text x="15" y="54" fontFamily="Inter,sans-serif" fontSize="12" fill="#5B6678">$300 a year. Spend it your way.</text>
+    <rect x="141" y="62" width="44" height="22" rx="11" fill="#15803D" /><circle cx="174" cy="73" r="8" fill="#fff" />
+  </svg>
+)
+/* A phone the size of a thumbnail, showing the same switch: a reminder that
+   this is the screen from the demo. */
+const PilotPhone = (
+  <svg width="58" height="104" viewBox="0 0 58 104" aria-hidden="true">
+    <rect x="1.5" y="1.5" width="55" height="101" rx="11" fill="#0E1E3A" />
+    <rect x="5" y="5" width="48" height="94" rx="8" fill="#F5F7FB" />
+    <rect x="5" y="5" width="48" height="16" rx="8" fill="#003087" /><rect x="5" y="13" width="48" height="8" fill="#003087" />
+    <rect x="10" y="10.5" width="20" height="4" rx="2" fill="#AEC2DD" />
+    <rect x="9" y="27" width="40" height="30" rx="5" fill="#fff" stroke="#D5DAE3" />
+    <rect x="13" y="32" width="22" height="4" rx="2" fill="#16233E" /><rect x="13" y="40" width="16" height="3" rx="1.5" fill="#B7BFCC" />
+    <rect x="32" y="46" width="13" height="7" rx="3.5" fill="#15803D" /><circle cx="41.5" cy="49.5" r="2.4" fill="#fff" />
+    <rect x="9" y="62" width="40" height="12" rx="4" fill="#fff" stroke="#E2E5EB" />
+    <rect x="9" y="84" width="40" height="10" rx="5" fill="#003087" />
+  </svg>
+)
+const PilotRing = (
+  <svg width="100" height="100" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="40" fill="none" stroke="#E2E7F0" strokeWidth="11" />
+    <circle cx="50" cy="50" r="40" fill="none" stroke="#003087" strokeWidth="11" strokeLinecap="round" strokeDasharray="251" strokeDashoffset="62" transform="rotate(-90 50 50)" />
+    <text x="50" y="56" textAnchor="middle" fontFamily="Georgia,serif" fontWeight="700" fontSize="21" fill="#16233E">$278</text>
+  </svg>
+)
+const PilotBars = (
+  <svg width="170" height="92" viewBox="0 0 170 92" aria-hidden="true">
+    {[[0, 66, 'Who adds it'], [1, 44, 'Who uses it'], [2, 54, 'What they pick']].map(([i, w, l]) => (
+      <g key={l}><text x="0" y={16 + i * 30} fontFamily="Inter,sans-serif" fontSize="12" fontWeight="600" fill="#5B6678">{l}</text>
+        <rect x="0" y={21 + i * 30} width="170" height="7" rx="3.5" fill="#E2E7F0" /><rect x="0" y={21 + i * 30} width={w * 1.7} height="7" rx="3.5" fill="#3D5FA8" /></g>
+    ))}
+  </svg>
+)
 function Rec() {
   const n = useFinished()
-  const C = ({ k, lab, children }) => (
-    <div style={{ ...card, flex: 1, gap: 10, padding: '20px 22px' }}>
-      <span style={tag('#0067A8')}><T p={`r.l${k}`}>{lab}</T></span>
-      {children}
+  const St = ({ k, lab, h, p, pic }) => (
+    <div style={{ ...card, flex: 1, padding: '18px 20px', gap: 8 }}>
+      <div style={{ height: 108, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>{pic}</div>
+      <span style={tag('#0067A8')}><T p={`pl.l${k}`}>{lab}</T></span>
+      <p style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 600, lineHeight: 1.15, color: '#16233E', margin: 0 }}><T p={`pl.h${k}`}>{h}</T></p>
+      <p style={body7}><T p={`pl.p${k}`}>{p}</T></p>
     </div>
   )
-  const body = { fontSize: 18.5, lineHeight: 1.42, color: '#16233E', margin: 0 }
   return (
-    <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 16 }}>
+    <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 14 }}>
       {BAR}
       <Head eyp="r.ey" ey="Our recommendation" hp="r.h2" h="Pilot the wellbeing allowance with members 18 to 30." />
-      <div style={{ display: 'flex', gap: 16, flex: 1 }}>
-        <C k="1" lab="The package">
-          <p style={body}><T p="r.p1" b="#003087">**$300 a year**, added with one tap at enrollment. It starts with **everyday health, mental wellbeing and physical wellbeing**, with room for two more that members’ own choices decide.</T></p>
-        </C>
-        <C k="2" lab="Why we believe it">
-          <p style={body}><T p="r.p2a" b="#003087">**5 of 5** chose money they control over a fixed bundle.</T></p>
-          <p style={body}><b style={{ color: '#003087' }}>{n == null ? '–' : n}</b> <T p="r.p2b">people have finished it on their own from a link, with no one explaining.</T></p>
-        </C>
-        <C k="3" lab="What the pilot settles">
-          <p style={body}><T p="r.p3">The price and what happens to unused money. We never tested price, on purpose, so those are decided with our partner.</T></p>
-        </C>
+      <div style={{ display: 'flex', gap: 14, alignItems: 'stretch' }}>
+        <St k="1" lab="1 · Offer it" h="One tap at enrollment" p="$300 a year, as one extra option next to the plan." pic={<>{PilotToggle}{PilotPhone}</>} />
+        <St k="2" lab="2 · Members use it" h="Three ways to spend it" p="Everyday health, mental wellbeing and physical wellbeing, with room for two more." pic={PilotRing} />
+        <St k="3" lab="3 · Learn from it" h="The pilot answers what we could not" p="Who adds it, who uses it, and what it should cost. We never tested price, on purpose." pic={PilotBars} />
       </div>
-      <div style={{ background: '#003087', borderRadius: 14, padding: '18px 26px' }}>
-        <p style={{ fontFamily: SERIF, fontSize: 27, fontWeight: 600, lineHeight: 1.25, color: '#FFFFFF', margin: 0 }}>
+      <p style={{ fontSize: 18.5, lineHeight: 1.4, color: '#16233E', margin: 0 }}>
+        <span style={{ ...tag('#0067A8'), marginRight: 12 }}><T p="pl.wl">Why we believe it</T></span>
+        <b style={{ color: '#003087' }}>5 of 5</b> <T p="pl.w1">chose money they control over a fixed bundle, and</T> <b style={{ color: '#003087' }}>{n == null ? '–' : n}</b> <T p="pl.w2">people have finished it on their own from a link.</T>
+      </p>
+      <div style={{ background: '#003087', borderRadius: 14, padding: '16px 24px' }}>
+        <p style={{ fontFamily: SERIF, fontSize: 24, fontWeight: 600, lineHeight: 1.25, color: '#FFFFFF', margin: 0 }}>
           <T p="r.close">Jordan waited because the family’s health money felt used up. This is money that would be Jordan’s own, already set aside.</T>
         </p>
       </div>
