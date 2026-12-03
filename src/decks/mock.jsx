@@ -29,6 +29,7 @@ const Moment = ({ at = 4 }) => {
       </div>
       <span style={{ position: 'absolute', left: 80, top: 62, ...tag('#6FB0EC'), fontSize: 15, letterSpacing: '2.5px', opacity: open ? 0 : 1, transition: 'opacity .5s .2s' }}><T p="mo.ey">From our interviews</T></span>
       <span style={{ position: 'absolute', left: 80, top: 222, fontSize: 22, color: '#AEC2DD', fontWeight: 600, opacity: open ? 0 : 1, transition: 'opacity .5s .25s' }}><T p="mo.facts">Works · In school · Insured since childhood</T></span>
+      <div style={{ position: 'absolute', right: 86, top: 44, transform: 'scale(.74)', transformOrigin: 'top right', opacity: open ? 0 : 1, transition: 'opacity .5s .3s' }}>{Missed}</div>
       <div style={{ position: 'absolute', left: 80, right: 80, top: 400, display: 'flex', opacity: open ? 0 : 1, transition: 'opacity .5s .3s' }}>
         <span style={{ position: 'absolute', left: 14, right: '13%', top: 13, borderTop: '4px solid #2B4A73' }} />
         {STOPS.map(([k, h], i) => {
@@ -202,25 +203,37 @@ function Rec() {
 
 /* The three answers. */
 function Answers() {
-  const Q = ({ k, n, h, p }) => (
-    <div style={{ ...card, flex: 1, gap: 10, padding: '22px 24px' }}>
-      <span style={{ fontFamily: SERIF, fontSize: 50, fontWeight: 600, lineHeight: 1, color: '#0067A8' }}>{n}</span>
-      <p style={{ fontFamily: SERIF, fontSize: 27, fontWeight: 600, lineHeight: 1.18, color: '#16233E', margin: 0 }}><T p={`q.h${k}`}>{h}</T></p>
-      <p style={{ fontSize: 18.5, lineHeight: 1.42, color: '#5B6678', margin: 0 }}><T p={`q.p${k}`}>{p}</T></p>
+  const n = useFinished()
+  const Q = ({ k, num, h, p }) => (
+    <div style={{ ...card, flex: 1, gap: 8, padding: '18px 22px' }}>
+      <p style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 600, lineHeight: 1.18, color: '#16233E', margin: 0 }}><span style={{ color: '#0067A8', marginRight: 10 }}>{num}</span><T p={`q.h${k}`}>{h}</T></p>
+      <p style={{ fontSize: 17.5, lineHeight: 1.4, color: '#5B6678', margin: 0 }}><T p={`q.p${k}`}>{p}</T></p>
+    </div>
+  )
+  const Stat = ({ k, v, l }) => (
+    <div style={{ flex: 1, display: 'flex', alignItems: 'baseline', gap: 12 }}>
+      <span style={{ fontFamily: SERIF, fontSize: 58, fontWeight: 600, lineHeight: 1, color: '#FFFFFF' }}>{v}</span>
+      <span style={{ fontSize: 17, lineHeight: 1.25, color: '#C9D6EA', fontWeight: 600 }}><T p={`sc.l${k}`}>{l}</T></span>
     </div>
   )
   return (
-    <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 16 }}>
+    <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 14 }}>
       {BAR}
-      <Head eyp="q.ey" ey="Before the showcase" hp="q.h2" h="Three places your expertise would help us most" />
-      <div style={{ display: 'flex', gap: 16, flex: 1 }}>
-        <Q k="1" n="1" h="Does the recommendation hold up?" p="A pilot at enrollment for members 18 to 30. What would make it stronger, and what would stop it?" />
-        <Q k="2" n="2" h="How big is the moment?" p="Roughly how many members aged 18 to 30 go through enrollment each year?" />
-        <Q k="3" n="3" h="Would Jordan ever see it?" p="Jordan is on a parent’s plan. If someone else handles the family’s enrollment, where should this offer appear?" />
+      <Head eyp="sc.ey" ey="One semester" hp="sc.h2" h="What we built, and where your expertise comes in" />
+      <div style={{ display: 'flex', gap: 22, background: NAVY, borderRadius: 16, padding: '20px 28px' }}>
+        <Stat k="1" v="11" l="interviews" />
+        <Stat k="2" v="3" l="tests, each with a bar set first" />
+        <Stat k="3" v="1" l="working prototype" />
+        <Stat k="4" v={n == null ? '–' : n} l="people finished it on their own" />
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 18, background: '#003087', borderRadius: 14, padding: '12px 22px 12px 12px' }}>
-        <div style={{ borderRadius: 8, overflow: 'hidden', flex: 'none', lineHeight: 0 }}>{TRY_QR}</div>
-        <p style={{ fontFamily: SERIF, fontSize: 26, fontWeight: 600, lineHeight: 1.25, color: '#FFFFFF', margin: 0 }}><T p="q.qr">Try the prototype yourself while we talk. Scan and tap around.</T></p>
+      <div style={{ display: 'flex', gap: 14, flex: 1 }}>
+        <Q k="1" num="1" h="Does the recommendation hold up?" p="A pilot at enrollment for members 18 to 30. What would make it stronger, and what would stop it?" />
+        <Q k="2" num="2" h="How big is the moment?" p="Roughly how many members aged 18 to 30 go through enrollment each year?" />
+        <Q k="3" num="3" h="Would Jordan ever see it?" p="Jordan is on a parent’s plan. If someone else handles the family’s enrollment, where should this offer appear?" />
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 18, background: '#003087', borderRadius: 14, padding: '10px 22px 10px 10px' }}>
+        <div style={{ borderRadius: 8, overflow: 'hidden', flex: 'none', lineHeight: 0, transform: 'scale(.86)', margin: -8 }}>{TRY_QR}</div>
+        <p style={{ fontFamily: SERIF, fontSize: 25, fontWeight: 600, lineHeight: 1.25, color: '#FFFFFF', margin: 0 }}><T p="q.qr">Try the prototype yourself while we talk. Scan and tap around.</T></p>
       </div>
     </div>
   )
@@ -231,6 +244,8 @@ const mock = {
   // A small name tag in the corner of each slide while presenting, so a large
   // call can tell who is speaking without anyone announcing it.
   showSpeaker: true,
+  // A short settle-and-sweep when the slide changes.
+  motion: true,
   title: 'Partner pitch · Dec 3',
   slides: [
     /* Notes are the spoken script, word for word. `who` is the speaker label
