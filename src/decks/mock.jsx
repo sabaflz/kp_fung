@@ -37,8 +37,8 @@ const Moment = ({ at = 4 }) => {
           return (
             <div key={k} style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 14, position: 'relative', opacity: lit || seen ? 1 : 0.3, transition: 'opacity .35s' }}>
               <span style={{ width: 30, height: 30, borderRadius: '50%', background: lit ? '#8FC3F2' : NAVY, border: `4px solid ${lit ? '#8FC3F2' : '#5676B8'}`, boxShadow: `0 0 0 8px ${NAVY}${lit ? ', 0 0 0 12px rgba(143,195,242,.28)' : ''}`, zIndex: 1, transition: 'all .35s' }} />
-              <span style={tag('#6FB0EC')}><T p={`mo.k${i}`}>{k}</T></span>
-              <p style={{ fontFamily: SERIF, fontSize: 30, fontWeight: 600, lineHeight: 1.16, color: lit ? '#8FC3F2' : '#FFFFFF', margin: 0, paddingRight: 24, transition: 'color .35s' }}><T p={`mo.h${i}`}>{h}</T></p>
+              <span style={{ ...tag('#6FB0EC'), fontSize: 14 }}><T p={`mo.k${i}`}>{k}</T></span>
+              <p style={{ fontFamily: SERIF, fontSize: 34, fontWeight: 600, lineHeight: 1.16, color: lit ? '#8FC3F2' : '#FFFFFF', margin: 0, paddingRight: 26, transition: 'color .35s' }}><T p={`mo.h${i}`}>{h}</T></p>
             </div>
           )
         })}
