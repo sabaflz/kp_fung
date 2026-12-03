@@ -182,7 +182,7 @@ export default function Deck({ deckId = 'bet1' }) {
           <div className="deck-edithint error">Couldn't load saved edits: {loadError}</div>
         )}
         <div className="present-stage">
-          <DeckStage><div className="sld">{slide.node}</div></DeckStage>
+          <DeckStage><div className="sld">{slide.node}{deck.showSpeaker && slide.who && !editing && (<span className="sld-who" aria-hidden="true"><i />{slide.who}</span>)}</div></DeckStage>
           {team && notes && (
             <div className="deck-notes">
               <span className="deck-notes-k">Presenter notes · slide {i + 1}{slide.who ? ` · ${slide.who} speaks` : ''}</span>

@@ -55,34 +55,34 @@ function useFinished() {
 function Flyer() {
   const n = useFinished()
   const Bul = ({ k, c, items }) => (
-    <ul style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 3 }}>
+    <ul style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 7 }}>
       {items.map((t, i) => <li key={i} style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.3, color: c }}><T p={`fl3.${k}${i}`}>{t}</T></li>)}
     </ul>
   )
   return (
-    <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 14 }}>
+    <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 0, justifyContent: 'space-between' }}>
       {BAR}
       <Head eyp="fl3.ey" ey="What testing taught us" hp="fl3.h2" h="Twice, people got stuck. Twice, we fixed it." />
-      <div style={{ display: 'flex', gap: 20, alignItems: 'stretch' }}>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div style={{ display: 'flex', gap: 30, alignItems: 'stretch' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <span style={tag('#9A5B13')}><T p="fl3.la">First flyer</T></span>
-          <Shot src="/final/flyer-v1.png" alt="The first version of the flyer" w={400} />
+          <Shot src="/final/flyer-v1.png" alt="The first version of the flyer" w={370} />
           <Bul k="a" c="#9A5B13" items={['Button below the screen', 'Benefits could not be tapped']} />
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <span style={tag('#166534')}><T p="fl3.lb">Rebuilt flyer</T></span>
-          <Shot src="/final/flyer-v2.png" alt="The rebuilt flyer" w={400} />
+          <Shot src="/final/flyer-v2.png" alt="The rebuilt flyer" w={370} />
           <Bul k="b" c="#166534" items={['One clear button, always in view', 'Tap any benefit to see what is included']} />
         </div>
-        <div style={{ flex: 1, background: '#15803D', borderRadius: 16, padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 6 }}>
+        <div style={{ flex: 1, background: '#15803D', borderRadius: 16, padding: '24px 26px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 10 }}>
           <span style={{ ...tag('#D7F5E0') }}><T p="fl.l">Since the rebuild</T></span>
-          <span style={{ fontFamily: SERIF, fontSize: 88, fontWeight: 600, lineHeight: 1, color: '#FFFFFF' }}>{n == null ? '–' : n}</span>
-          <p style={{ fontSize: 17.5, lineHeight: 1.38, color: '#FFFFFF', margin: 0 }}><T p="fl.t">people opened a link we sent and went all the way through, with nobody there to explain it.</T></p>
+          <span style={{ fontFamily: SERIF, fontSize: 96, fontWeight: 600, lineHeight: 1, color: '#FFFFFF' }}>{n == null ? '–' : n}</span>
+          <p style={{ fontSize: 18.5, lineHeight: 1.42, color: '#FFFFFF', margin: 0 }}><T p="fl.t">people opened a link we sent and went all the way through, with nobody there to explain it.</T></p>
         </div>
       </div>
-      <div style={{ background: '#FFFFFF', border: '1px solid #E2E5EB', borderLeft: '6px solid #003087', borderRadius: 12, padding: '13px 20px', display: 'flex', gap: 16, alignItems: 'baseline' }}>
-        <span style={{ ...tag('#0067A8'), flex: 'none' }}><T p="fl3.sl">Same lesson in our survey</T></span>
-        <p style={{ fontSize: 18, lineHeight: 1.38, color: '#16233E', margin: 0 }}>
+      <div style={{ background: '#FFFFFF', border: '1px solid #E2E5EB', borderLeft: '6px solid #003087', borderRadius: 12, padding: '18px 24px', display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <span style={tag('#0067A8')}><T p="fl3.sl">Same lesson in our survey</T></span>
+        <p style={{ fontSize: 19, lineHeight: 1.42, color: '#16233E', margin: 0 }}>
           <T p="fl3.st" b="#003087">The first version showed benefit names only, and people asked what they meant. **We added a plain description to each one, and the questions stopped.**</T>
         </p>
       </div>
@@ -153,6 +153,9 @@ function Answers() {
 
 const mock = {
   id: 'mock',
+  // A small name tag in the corner of each slide while presenting, so a large
+  // call can tell who is speaking without anyone announcing it.
+  showSpeaker: true,
   title: 'Partner pitch · Dec 3',
   slides: [
     /* Notes are the spoken script, word for word. `who` is the speaker label
