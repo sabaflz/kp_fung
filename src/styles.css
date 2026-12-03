@@ -1361,3 +1361,6 @@ div.pt-tile-open{cursor:default}
 .script-slide header b{font:700 17px/1.2 Inter,system-ui,sans-serif}
 .script-slide header span{font:600 12.5px/1.2 Inter,system-ui,sans-serif; letter-spacing:1px; text-transform:uppercase; color:#7A8291}
 .script-slide p{margin:0; white-space:pre-wrap; font-size:18px; line-height:1.55; color:#16233E; min-width:0; overflow-wrap:anywhere}
+
+/* Which slide this is, bottom right, to match the speaker tag. Never printed. */
+.sld-num{position:absolute; right:20px; bottom:14px; z-index:5; padding:4px 10px; border-radius:999px; background:rgba(14,30,58,.82); color:#fff; font:600 11.5px/1 Inter,system-ui,sans-serif; letter-spacing:.4px; box-shadow:0 0 0 1px rgba(255,255,255,.22); font-variant-numeric:tabular-nums}
