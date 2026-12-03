@@ -43,7 +43,7 @@ function useFinished() {
     let alive = true
     supabase.from('landing_events').select('source').eq('event', 'done').then(({ data, error }) => {
       if (!alive || error) return
-      setN((data || []).filter((e) => e.source && e.source !== 'direct' && e.source !== 'test' && !/^interview|^supervised/.test(e.source)).length)
+      setN((data || []).filter((e) => e.source && e.source !== 'direct' && e.source !== 'test' && !/^interview|^supervised|^class/.test(e.source)).length)
     })
     return () => { alive = false }
   }, [])
@@ -54,24 +54,37 @@ function useFinished() {
    and what people have done with the new one since. */
 function Flyer() {
   const n = useFinished()
+  const Bul = ({ k, c, items }) => (
+    <ul style={{ margin: 0, paddingLeft: 20, display: 'flex', flexDirection: 'column', gap: 3 }}>
+      {items.map((t, i) => <li key={i} style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.3, color: c }}><T p={`fl3.${k}${i}`}>{t}</T></li>)}
+    </ul>
+  )
   return (
     <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 14 }}>
       {BAR}
-      <Head eyp="fl.ey" ey="Test 3 · Will people act on it?" hp="fl.h2" h="We rebuilt the flyer, and people now finish on their own." />
-      <div style={{ display: 'flex', gap: 22, alignItems: 'center', flex: 1 }}>
+      <Head eyp="fl3.ey" ey="What testing taught us" hp="fl3.h2" h="Twice, people got stuck. Twice, we fixed it." />
+      <div style={{ display: 'flex', gap: 20, alignItems: 'stretch' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <Shot src="/final/flyer-v1.png" alt="The first version of the flyer" w={440} />
-          <span style={{ fontSize: 16, fontWeight: 700, color: '#9A5B13' }}><T p="fl.a">First version: the only button was below the screen.</T></span>
+          <span style={tag('#9A5B13')}><T p="fl3.la">First flyer</T></span>
+          <Shot src="/final/flyer-v1.png" alt="The first version of the flyer" w={400} />
+          <Bul k="a" c="#9A5B13" items={['Button below the screen', 'Benefits could not be tapped']} />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <Shot src="/final/flyer-v2.png" alt="The rebuilt flyer" w={440} />
-          <span style={{ fontSize: 16, fontWeight: 700, color: '#166534' }}><T p="fl.b">Rebuilt: one clear button, and it fits any screen.</T></span>
+          <span style={tag('#166534')}><T p="fl3.lb">Rebuilt flyer</T></span>
+          <Shot src="/final/flyer-v2.png" alt="The rebuilt flyer" w={400} />
+          <Bul k="b" c="#166534" items={['One clear button, always in view', 'Tap any benefit to see what is included']} />
         </div>
-        <div style={{ flex: 1, background: '#15803D', borderRadius: 16, padding: '22px 24px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 8 }}>
+        <div style={{ flex: 1, background: '#15803D', borderRadius: 16, padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 6 }}>
           <span style={{ ...tag('#D7F5E0') }}><T p="fl.l">Since the rebuild</T></span>
-          <span style={{ fontFamily: SERIF, fontSize: 92, fontWeight: 600, lineHeight: 1, color: '#FFFFFF' }}>{n == null ? '–' : n}</span>
-          <p style={{ fontSize: 18.5, lineHeight: 1.4, color: '#FFFFFF', margin: 0 }}><T p="fl.t">people opened a link we sent and went all the way through, with nobody there to explain it.</T></p>
+          <span style={{ fontFamily: SERIF, fontSize: 88, fontWeight: 600, lineHeight: 1, color: '#FFFFFF' }}>{n == null ? '–' : n}</span>
+          <p style={{ fontSize: 17.5, lineHeight: 1.38, color: '#FFFFFF', margin: 0 }}><T p="fl.t">people opened a link we sent and went all the way through, with nobody there to explain it.</T></p>
         </div>
+      </div>
+      <div style={{ background: '#FFFFFF', border: '1px solid #E2E5EB', borderLeft: '6px solid #003087', borderRadius: 12, padding: '13px 20px', display: 'flex', gap: 16, alignItems: 'baseline' }}>
+        <span style={{ ...tag('#0067A8'), flex: 'none' }}><T p="fl3.sl">Same lesson in our survey</T></span>
+        <p style={{ fontSize: 18, lineHeight: 1.38, color: '#16233E', margin: 0 }}>
+          <T p="fl3.st" b="#003087">The first version showed benefit names only, and people asked what they meant. **We added a plain description to each one, and the questions stopped.**</T>
+        </p>
       </div>
     </div>
   )
@@ -114,31 +127,25 @@ function Rec() {
 
 /* The three answers. */
 function Answers() {
-  const n = useFinished()
-  const A = ({ k, q, children }) => (
-    <div style={{ ...card, flex: 1, gap: 12, padding: '22px 24px' }}>
-      <span style={tag('#7A8291')}><T p={`a.q${k}`}>{q}</T></span>
-      {children}
+  const Q = ({ k, n, h, p }) => (
+    <div style={{ ...card, flex: 1, gap: 10, padding: '22px 24px' }}>
+      <span style={{ fontFamily: SERIF, fontSize: 50, fontWeight: 600, lineHeight: 1, color: '#0067A8' }}>{n}</span>
+      <p style={{ fontFamily: SERIF, fontSize: 27, fontWeight: 600, lineHeight: 1.18, color: '#16233E', margin: 0 }}><T p={`q.h${k}`}>{h}</T></p>
+      <p style={{ fontSize: 18.5, lineHeight: 1.42, color: '#5B6678', margin: 0 }}><T p={`q.p${k}`}>{p}</T></p>
     </div>
   )
-  const body = { fontSize: 19.5, lineHeight: 1.42, color: '#16233E', margin: 0 }
   return (
-    <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 18 }}>
+    <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 16 }}>
       {BAR}
-      <Head eyp="a.ey" ey="Where we are today" hp="a.h2" h="Three answers before Dec 8" />
+      <Head eyp="q.ey" ey="Before the showcase" hp="q.h2" h="Three places your expertise would help us most" />
       <div style={{ display: 'flex', gap: 16, flex: 1 }}>
-        <A k="1" q="1 · How many of our 5 real users?">
-          <span style={{ fontFamily: SERIF, fontSize: 76, fontWeight: 600, lineHeight: 1, color: '#003087' }}>{n == null ? '–' : n} <span style={{ fontSize: 34, color: '#7A8291' }}>{n != null && n > 5 ? '· goal was 5' : 'of 5'}</span></span>
-          <p style={body}><T p="a2.p1">finished the ten picks on their own, from a link we sent. Live from our site.</T></p>
-        </A>
-        <A k="2" q="2 · What is most likely to break?">
-          <p style={{ ...body, fontFamily: SERIF, fontSize: 30, fontWeight: 600, lineHeight: 1.18 }}><T p="a2.h2b">Keeping the number honest.</T></p>
-          <p style={body}><T p="a2.p2">Most people who finished so far know one of us. This week we reach further out, so the five are people who owe us nothing.</T></p>
-        </A>
-        <A k="3" q="3 · What we need from you">
-          <p style={{ ...body, fontFamily: SERIF, fontSize: 30, fontWeight: 600, lineHeight: 1.18 }}><T p="a.h3b">Tell us where you got lost.</T></p>
-          <p style={body}><T p="a.p3">And whether the proof convinced you. If you are 18 to 30 and handle your own coverage, scan the code and try it.</T></p>
-        </A>
+        <Q k="1" n="1" h="Does the recommendation hold up?" p="A pilot at enrollment for members 18 to 30. What would make it stronger, and what would stop it?" />
+        <Q k="2" n="2" h="How big is the moment?" p="Roughly how many members aged 18 to 30 go through enrollment each year?" />
+        <Q k="3" n="3" h="Would Jordan ever see it?" p="Jordan is on a parent’s plan. If someone else handles the family’s enrollment, where should this offer appear?" />
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 18, background: '#003087', borderRadius: 14, padding: '12px 22px 12px 12px' }}>
+        <div style={{ borderRadius: 8, overflow: 'hidden', flex: 'none', lineHeight: 0 }}>{TRY_QR}</div>
+        <p style={{ fontFamily: SERIF, fontSize: 26, fontWeight: 600, lineHeight: 1.25, color: '#FFFFFF', margin: 0 }}><T p="q.qr">Try the prototype yourself while we talk. Scan and tap around.</T></p>
       </div>
     </div>
   )
@@ -171,8 +178,8 @@ const mock = {
     { id: 'rec', nk: 'mock5-rec', who: 'Saba', node: <Rec />, notes:
       "So here's our recommendation. Pilot the wellbeing allowance with members eighteen to thirty, offered right at enrollment.\n\nStart with the three categories you saw, and let members' own choices decide what gets added.\n\nThe one thing we'd leave to the pilot is price, because we never tested it.\n\nAnd think back to Jordan. Jordan waited because the family's health money felt used up. With this, there would be money that was Jordan's own, already set aside." },
 
-    { id: 'answers', nk: 'mock5-answers', who: 'Saba', node: <Answers />, notes:
-      "How many of our five real users do we have? The number on the screen, and it's live. Those are people who finished the survey on their own.\n\nWhat's most likely to break before December eighth? Keeping that number honest. Most of these people know one of us, so this week we're reaching further out.\n\nAnd what we need from you: tell us where you got confused, and whether our evidence convinced you. Thank you." },
+    { id: 'answers', nk: 'mock6-answers', who: 'Saba', node: <Answers />, notes:
+      "That's our pitch. And since this is a dry run, there are three places where your expertise would help us most before the showcase.\n\nFirst, does the recommendation hold up? A pilot at enrollment for members eighteen to thirty. We'd like to know what would make it stronger, and what would stop it.\n\nSecond, how big is that moment? Roughly how many members that age go through enrollment each year?\n\nAnd third, Jordan is on a parent's plan. If someone else handles the family's enrollment, where would this offer need to appear for Jordan to see it?\n\nAnd while we talk, the prototype is yours to try. Just scan the code. Thank you." },
   ],
 }
 
