@@ -600,6 +600,6 @@ const final = {
 }
 
 /* Pieces the shorter mock-pitch deck reuses, so the two cannot drift apart. */
-export const PARTS = { S1, S2, S4, S6, SF2, S9, Shot, Missed, Point, Head, TRY_QR, base, card, tag, NAVY, SERIF, BAR }
+export const PARTS = { S1, S2, S4, S6, SF2, S9, Shot, Missed, useProof, Point, Head, TRY_QR, base, card, tag, NAVY, SERIF, BAR }
 
 export default final
