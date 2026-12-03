@@ -10,6 +10,37 @@ import { PARTS as P } from './final.jsx'
    the three answers the instructor asked every team to bring. */
 const { base, card, tag, NAVY, SERIF, BAR, Head, Point, TRY_QR, Shot, Missed } = P
 
+/* The opening, built in steps. The speaker tells the story and each press of
+   Next lights the card he has reached. `at` 0 shows the three cards waiting;
+   1, 2 and 3 light them in turn, and the last one stays filled. */
+const MIc = ({ d }) => (<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#8FC3F2" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>)
+const MOMENT = [
+  ['This summer', 'Noticed a skin problem around their eyes', <><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="2.8" /></>],
+  ['Instead of a doctor', 'Asked an AI what it might be', <><path d="M4 5h16v11H9l-5 4z" /><path d="M9 10h.01M12 10h.01M15 10h.01" /></>],
+  ['What happened', 'Never got it checked', <><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18M9.5 13.5l5 5M14.5 13.5l-5 5" /></>],
+]
+const Moment = ({ at = 3 }) => (
+  <div style={{ ...base(NAVY, '#EEF3FA'), padding: '56px 72px', gap: 26 }}>
+    <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
+      <p style={{ fontFamily: SERIF, fontSize: 76, fontWeight: 600, lineHeight: 1, color: '#FFFFFF', margin: 0 }}><T p="mo.name">Jordan, 21</T></p>
+      <span style={{ fontSize: 21, color: '#AEC2DD', fontWeight: 600 }}><T p="mo.facts">Works · In school · Insured since childhood</T></span>
+    </div>
+    <div style={{ display: 'flex', gap: 18, flex: 1, alignItems: 'stretch' }}>
+      {MOMENT.map(([k, h, ico], i) => {
+        const now = at === i + 1, seen = at > i + 1, end = i === 2 && at >= 3
+        return (
+          <div key={k} style={{ flex: 1, borderRadius: 20, padding: '30px 28px', display: 'flex', flexDirection: 'column', gap: 16,
+            background: end ? '#003087' : now ? '#1D3A6E' : '#15264A', border: `2px solid ${now || end ? '#8FC3F2' : 'transparent'}`, opacity: now || seen || end ? 1 : 0.32 }}>
+            <MIc d={ico} />
+            <span style={tag('#6FB0EC')}><T p={`mo.k${i}`}>{k}</T></span>
+            <p style={{ fontFamily: SERIF, fontSize: 36, fontWeight: 600, lineHeight: 1.12, color: now || end ? '#FFFFFF' : '#D6E4F7', margin: 0 }}><T p={`mo.h${i}`}>{h}</T></p>
+          </div>
+        )
+      })}
+    </div>
+  </div>
+)
+
 /* The demo, live. The phone on the right is the real prototype and nothing
    plays by itself: the speaker taps it. */
 const Demo = () => (
@@ -198,7 +229,7 @@ const mock = {
   slides: [
     /* Notes are the spoken script, word for word. `who` is the speaker label
        and is never read out. */
-    { id: 'moment', nk: 'mock5-moment', who: 'Derek', node: P.S1, notes:
+    { id: 'moment', nk: 'mock5-moment', who: 'Derek', node: <Moment />, steps: 4, build: (at) => <Moment at={at} />, notes:
       "I want to start with someone we interviewed. Jordan is 21, works, goes to school, and has had health insurance their whole life.\n\nThis summer, Jordan noticed something wrong with the skin around their eyes. But Jordan's dad had hurt his shoulder that same month, and Jordan felt like the family had already spent too much on health.\n\nSo instead of seeing a doctor, Jordan asked an AI what it might be. And never got it checked." },
 
     { id: 'why', nk: 'mock5-why', who: 'Derek', node: P.S2, notes:
