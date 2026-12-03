@@ -17,7 +17,7 @@ export const DECK_LIST = [
   { id: 'bet2', stage: 'Bet #2', blurb: 'Which benefits people pick when two packages of equal value go head to head.' },
   { id: 'bet3', stage: 'Bet #3 · before it ran', when: 'Nov 13', blurb: 'The plan: the flyer, the page it links to, and the 4 of 5 bar we set.' },
   { id: 'nov20', stage: 'Bet #3 · what we learned, and what is next', when: 'Nov 20', blurb: 'What the first sessions taught us, the rebuilt flyer, partner feedback, the ad test, and where the final story is heading.' },
-  { id: 'mock', stage: 'Mock pitch · in class', when: 'Dec 1', blurb: 'The Dec 8 talk in about four minutes, with the prototype driven live and three answers on where we stand.' },
+  { id: 'mock', stage: 'Partner pitch · dry run', when: 'Dec 3', blurb: 'The Dec 8 talk in about five minutes, with the prototype driven live. First run in class on Dec 1.' },
   { id: 'update', stage: 'Class update · 90 seconds', when: 'Dec 1', blurb: 'Three slides: where we are, live proof that people used it, and what could break plus our ask.' },
   { id: 'final', stage: 'Final Showcase', when: 'Dec 8', blurb: 'The whole project in seven and a half minutes: one real person, what we built, what the evidence shows, and our recommendation.' },
 ]
