@@ -1,5 +1,12 @@
 // Competitive market assessment: supplemental benefits for 18-to-30-year-olds.
 // Combines the team's California competitor review with national market research.
+//
+// This page is the October review, kept as background. Its last two sections
+// (the survey fit and the "KP Launch" recommendation with a price target) are
+// where the team stood before the bets ran. They stay as a record and say so
+// in their titles; the current recommendation lives in the Showcase deck.
+
+import { Link } from 'react-router-dom'
 
 const UPDATED = 'October 2026'
 
@@ -51,8 +58,8 @@ const JUMP = [
   ['california', 'California'],
   ['pricing', 'Pricing'],
   ['works', 'What works'],
-  ['survey', 'Survey fit'],
-  ['recommend', 'Recommendation'],
+  ['survey', 'First survey fit'],
+  ['recommend', 'October recommendation'],
   ['sources', 'Sources'],
 ]
 
@@ -171,7 +178,7 @@ export default function Market() {
           Supplemental benefits for 18 to 30
         </h1>
         <p className="lede">
-          What competitors offer, what it costs, and whether anyone builds for this life stage. Updated {UPDATED}. Combines our California competitor review with national market research.
+          What competitors offer, what it costs, and whether anyone builds for this life stage. Written in {UPDATED} and kept as the background to our bets. Combines our California competitor review with national market research.
         </p>
       </div>
 
@@ -188,7 +195,7 @@ export default function Market() {
         <Stat n={'$280+'} l="young adults already pay out of pocket for online therapy alone, per month" />
         <Stat n="$178" l="avg 2026 marketplace net premium (up 58%)" />
         <Stat n="$1,398" l="avg MA flex-card value, the model to borrow" />
-        <Stat n={'$10–$25'} l="proposed KP add-on, per month" />
+        <Stat n={'$10–$25'} l="add-on price range our October review suggested, per month" />
       </div>
 
       <Section id="opportunity" title="The opportunity: four open gaps" note="where KP can win">
@@ -248,7 +255,7 @@ export default function Market() {
         </div>
       </Section>
 
-      <Section id="survey" title="How it maps to our survey" note="keep breadth, test delivery" flush>
+      <Section id="survey" title="How it mapped to our first survey" note="October 2026" flush>
         <Table
           head={['Offering or model', 'Status', 'Add or change?', 'Rationale']}
           rows={SURVEY.map((r) => [r[0], <Pill k={r[1]} key={r[1] + r[0]} />, r[2], r[3]])}
@@ -258,8 +265,16 @@ export default function Market() {
         </div>
       </Section>
 
-      <Section id="recommend" title={'Recommendation: the "KP Launch" package'} note="a life-event product">
+      <Section id="recommend" title={'October recommendation: the "KP Launch" package'} note="replaced in December">
         <div style={{ display: 'grid', gap: 16 }}>
+          <div className="mk-then">
+            <span className="mk-badge muted">October 2026</span>
+            <p>
+              Our starting point, kept as a record. The bets since then replaced it: we now recommend piloting a
+              wellbeing allowance with members 18 to 30, and we left price to that pilot rather than test it.{' '}
+              <Link to="/present/showcase">See the current recommendation</Link>
+            </p>
+          </div>
           <div>
             <div className="eyebrow" style={{ marginBottom: 6 }}>Triggered by a life event</div>
             <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>
