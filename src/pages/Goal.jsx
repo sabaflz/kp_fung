@@ -112,10 +112,10 @@ export default function Goal() {
                 <span className={'goal-bet-status s-' + b.status.toLowerCase().replace(/\s+/g, '-')}>{b.status}</span>
               </span>
               <span className="goal-bet-title">{b.title}</span>
-              <span className="goal-bet-sum">{b.summary}</span>
             </Link>
           ))}
         </div>
+        <Link className="btn ghost sm" to="/bets" style={{ marginTop: 12 }}>Read how each bet led to the next</Link>
       </div>
     </div>
   )
