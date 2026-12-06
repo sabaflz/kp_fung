@@ -225,7 +225,7 @@ export default function Deck({ deckId = 'bet1' }) {
           {!team ? <p className="script-note">Sign in as a team member to see the script.</p> : (
             <>
               <div className="script-legend">
-                {people.map((who) => (<span key={who} style={{ background: tint(who)[1], borderColor: tint(who)[0], color: tint(who)[0] }}>{who} · {deck.slides.filter((s) => (s.who || 'Unassigned') === who).length} slides</span>))}
+                {people.map((who) => (<span key={who} style={{ background: tint(who)[1], borderColor: tint(who)[0], color: tint(who)[0] }}>{who} · {(() => { const k = deck.slides.filter((s) => (s.who || 'Unassigned') === who).length; return `${k} ${k === 1 ? 'slide' : 'slides'}` })()}</span>))}
               </div>
               <p className="script-note">This shows the notes as they are saved right now. Reload the tab after anyone edits.</p>
               {deck.slides.map((s, k) => {

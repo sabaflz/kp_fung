@@ -83,7 +83,9 @@ function useExtras() {
   }, [])
   return useMemo(() => {
     const a = analyzeResponses(rows, { round: 2 })
-    const extra = a.benefits.filter((b) => !FIXED.includes(b.id)).slice(0, 2)
+    // With nothing readable (always the case signed out, on /try) the slots stay
+    // open. A list in its default order is not a survey result.
+    const extra = a.n ? a.benefits.filter((b) => !FIXED.includes(b.id)).slice(0, 2) : []
     return { n: a.n, extra }
   }, [rows])
 }
