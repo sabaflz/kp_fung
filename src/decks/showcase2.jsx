@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
+import { cloneElement, useEffect, useState } from 'react'
 import { T, useDeckContent } from './content.jsx'
 import { useFindings } from '../lib/findings.js'
-import { R2_BY_ID } from '../data/packages.js'
+import { BENEFIT_BY_ID, R2_BY_ID } from '../data/packages.js'
 import Prototype from '../pages/Prototype.jsx'
 import { PARTS as P } from './final.jsx'
 import { MOCK_PARTS as M } from './mock.jsx'
-import { Person, Face } from './cast.jsx'
+import { Person, Face, Peep } from './cast.jsx'
 import sabaPhoto from './team/saba.jpg'
 import derekPhoto from './team/derek.jpg'
 import alliePhoto from './team/allie.jpg'
@@ -29,6 +29,10 @@ import alliePhoto from './team/allie.jpg'
      so on the slide and in the script: "our story, not our data". The idea
      slide replays the same months with the allowance, and the prototype pays
      for the gym Jordan had to drop.
+   - Wherever a slide can show something, it shows it: the months are drawn
+     panels, a count of people is a row of people, the survey rounds are live
+     charts, and the last slide is the three of us. Words on a slide are what
+     the picture cannot say: a name, a number, a source, a limit.
 
    Rules this file keeps: every count that can be read live is read live;
    the two survey rounds are never added into one rate; the concept is marked
@@ -43,7 +47,7 @@ const MONO = "'IBM Plex Mono', ui-monospace, monospace"
 // The look: Kaiser Permanente's own blues, read from the stylesheets of their
 // public sites. Colour only: no logo and no wordmark, so every slide that
 // shows the concept still says in words that it is a student concept. Orange
-// appears once, for the miss.
+// marks what goes wrong: the bet we missed, and the months Jordan goes without.
 const NAVY = '#003B71'
 const NAVY2 = '#0B4C8A'
 const LINE = '#2C6CA6'
@@ -143,37 +147,47 @@ const Pop = ({ on, delay = 0, children, style }) => (
   <div style={{ opacity: on ? 1 : 0, transform: on ? 'none' : 'scale(.6)', transition: `opacity .35s ease ${delay}s, transform .5s cubic-bezier(.3,1.5,.5,1) ${delay}s`, ...style }}>{children}</div>
 )
 
-/* 1 · The challenge, in the words of the brief, with the three of us hearing
-   it. The two rings are the brief's own contrast: who has extras today, and
-   who nobody has asked about. */
+/* 1 · The challenge, in the words of the brief. The brief's own contrast is
+   drawn: an older member beside a full ring, and Jordan beside an empty one.
+   That ring is the deck's one picture, and it is his from here to the end. */
 function Challenge({ at = 1 }) {
   return (
     <div className="s2" style={page(NAVY, '#EAF3FA', { padding: '56px 80px' })}>
-      <div aria-hidden="true" style={{ position: 'absolute', left: 560, top: 240, width: 720, height: 480, overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', left: 0, top: 0, width: 840, height: 840, borderRadius: '50%', background: TINT }} />
+      <div aria-hidden="true" style={{ position: 'absolute', left: 734, top: 420, width: 546, height: 300, overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', left: 0, top: 0, width: 600, height: 600, borderRadius: '50%', background: TINT }} />
       </div>
       <span className="s2-rise" style={{ ...mono(SKY, 15), position: 'relative' }}><T p="c.ey">The challenge we were given · September 2026</T></span>
-      <p className="s2-rise s2-d1" style={{ ...serif(55, '#FFFFFF'), lineHeight: 1.14, marginTop: 26, position: 'relative' }}>
+      <p className="s2-rise s2-d1" style={{ ...serif(50, '#FFFFFF'), lineHeight: 1.14, marginTop: 24, position: 'relative' }}>
         <T p="c.q">{'“Nobody has seriously asked\nwhat the equivalent might be\nfor an 18 to 30 year old.”'}</T>
       </p>
-      <span className="s2-rise s2-d2" style={{ fontSize: 16.5, lineHeight: 1.45, color: FOG, marginTop: 18, maxWidth: 420, position: 'relative' }}><T p="c.src">From the project brief Kaiser Permanente gave us, on supplemental benefits</T></span>
-      <div className="s2-rise s2-d3" style={{ display: 'flex', gap: 34, alignItems: 'center', marginTop: 'auto', marginBottom: 34, position: 'relative' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <Ring size={112} sw={10}><span style={count(30, '#FFFFFF')}><T p="c.r1">65+</T></span></Ring>
-          <span style={{ fontSize: 18.5, lineHeight: 1.32, color: '#FFFFFF', fontWeight: 600, maxWidth: 170 }}><T p="c.r1l">Extra benefits on top of the plan</T></span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <Ring size={112} sw={10} pct={0} track={SKY} dashed><span style={count(21, SKY)}><T p="c.r2">18 to 30</T></span></Ring>
-          <span style={count(64, SKY)}><T p="c.r2l">?</T></span>
+      <span className="s2-rise s2-d2" style={{ fontSize: 16, lineHeight: 1.45, color: FOG, marginTop: 16, position: 'relative' }}><T p="c.src">From the project brief Kaiser Permanente gave us, on supplemental benefits</T></span>
+
+      <div className="s2-rise s2-d3" style={{ position: 'absolute', left: 30, bottom: 0, width: 316, height: 356 }}>
+        <div style={{ position: 'absolute', left: 0, bottom: 0 }}><Person who="elder" h={286} look={1} delay={0.3} /></div>
+        <div style={{ position: 'absolute', left: 174, top: 0 }}>
+          <Ring size={142} sw={12}>
+            <span style={count(35, '#FFFFFF')}><T p="c.r1">65+</T></span>
+            <span style={{ fontSize: 14.5, fontWeight: 600, color: FOG }}><T p="c.r1s">extra benefits</T></span>
+          </Ring>
         </div>
       </div>
-      <div style={{ position: 'absolute', left: 646, bottom: 0 }} className="s2-up s2-d2"><Person who="derek" w={292} look={-1} delay={0.6} /></div>
-      <div style={{ position: 'absolute', left: 988, bottom: 0 }} className="s2-up s2-d3"><Person who="allie" w={292} look={-1} delay={1.4} /></div>
-      <div style={{ position: 'absolute', left: 800, bottom: 0 }} className="s2-up s2-d1"><Person who="saba" w={336} look={-1} /></div>
-      <Pop on={at >= 1} style={{ position: 'absolute', left: 742, top: 248, transformOrigin: '50% 100%' }}>
-        <div style={{ position: 'relative', background: KPB, borderRadius: 28, padding: '18px 34px 20px', boxShadow: '0 16px 40px rgba(0,25,60,.35)' }}>
-          <span style={{ ...big(56, '#FFFFFF'), whiteSpace: 'nowrap', display: 'block' }}><T p="c.a">So we asked.</T></span>
-          <span aria-hidden="true" style={{ position: 'absolute', left: 200, bottom: -16, width: 34, height: 34, background: KPB, transform: 'rotate(45deg)', borderRadius: 6 }} />
+      <div className="s2-rise s2-d4" style={{ position: 'absolute', left: 356, bottom: 0, width: 316, height: 356 }}>
+        <div style={{ position: 'absolute', left: 0, bottom: 0 }}><Person who="jordan" h={286} look={1} mood="calm" delay={1} /></div>
+        <div style={{ position: 'absolute', left: 174, top: 0 }}>
+          <Ring size={142} sw={12} pct={0} track={SKY} dashed>
+            <span style={count(52, SKY)}><T p="c.r2l">?</T></span>
+            <span style={{ fontSize: 14.5, fontWeight: 600, color: SKY }}><T p="c.r2">18 to 30</T></span>
+          </Ring>
+        </div>
+      </div>
+
+      <div style={{ position: 'absolute', left: 800, bottom: 0 }} className="s2-up s2-d2"><Person who="derek" h={280} look={-1} delay={0.6} /></div>
+      <div style={{ position: 'absolute', left: 1036, bottom: 0 }} className="s2-up s2-d3"><Person who="allie" h={280} look={-1} delay={1.4} /></div>
+      <div style={{ position: 'absolute', left: 908, bottom: 0 }} className="s2-up s2-d1"><Person who="saba" h={300} look={-1} /></div>
+      <Pop on={at >= 1} style={{ position: 'absolute', left: 810, top: 288, transformOrigin: '50% 100%' }}>
+        <div style={{ position: 'relative', background: KPB, borderRadius: 28, padding: '16px 32px 18px', boxShadow: '0 16px 40px rgba(0,25,60,.35)' }}>
+          <span style={{ ...big(54, '#FFFFFF'), whiteSpace: 'nowrap', display: 'block' }}><T p="c.a">So we asked.</T></span>
+          <span aria-hidden="true" style={{ position: 'absolute', left: 204, bottom: -15, width: 32, height: 32, background: KPB, transform: 'rotate(45deg)', borderRadius: 6 }} />
         </div>
       </Pop>
     </div>
@@ -183,14 +197,14 @@ function Challenge({ at = 1 }) {
 /* 2 · Who asked. Our photos, each with the character that stands in for us
    through the rest of the talk. */
 const Team = () => (
-  <div className="s2" style={page(TINT, TEXT, { padding: '50px 72px 54px', gap: 30, justifyContent: 'center' })}>
+  <div className="s2" style={page(TINT, TEXT, { padding: '46px 72px 50px', gap: 26, justifyContent: 'center' })}>
     <Top eyp="tw.ey" ey="Who asked" hp="tw.h" h="Three students. One question." size={50} c={NAVY} />
     <div style={{ display: 'flex', gap: 20, alignItems: 'stretch' }}>
       {PEOPLE.map((p, i) => (
-        <div key={p.id} className={`s2-rise s2-d${i + 2}`} style={{ flex: 1, background: CARD, borderRadius: 26, padding: '30px 28px 26px', display: 'flex', flexDirection: 'column', boxShadow: '0 14px 40px rgba(0,59,113,.10)' }}>
-          <div style={{ position: 'relative', height: 238, borderBottom: `3px solid ${TINT}` }}>
-            <div style={{ position: 'absolute', right: -20, bottom: 0 }}><Person who={p.id} w={194} raise="r" wave delay={i * 0.7} /></div>
-            <div style={{ position: 'absolute', left: 6, bottom: 18 }}><Photo src={p.photo} name={p.name} size={194} /></div>
+        <div key={p.id} className={`s2-rise s2-d${i + 2}`} style={{ flex: 1, background: CARD, borderRadius: 26, padding: '28px 28px 26px', display: 'flex', flexDirection: 'column', boxShadow: '0 14px 40px rgba(0,59,113,.10)' }}>
+          <div style={{ position: 'relative', height: 262, borderBottom: `3px solid ${TINT}` }}>
+            <div style={{ position: 'absolute', left: 4, bottom: 34 }}><Photo src={p.photo} name={p.name} size={184} /></div>
+            <div style={{ position: 'absolute', right: -26, bottom: 0 }}><Person who={p.id} h={252} raise="r" wave delay={i * 0.7} /></div>
           </div>
           <p style={{ ...big(27, NAVY), lineHeight: 1.14, marginTop: 18 }}><T p={`tm.n${i}`}>{p.name}</T></p>
           <p style={{ fontSize: 17.5, lineHeight: 1.35, color: MUTE, margin: '6px 0 0', fontWeight: 500 }}><T p={`tm.s${i}`}>{p.study}</T></p>
@@ -200,9 +214,10 @@ const Team = () => (
   </div>
 )
 
-/* 3 · Jordan, as a short story in four beats. Jordan is drawn in one colour
-   on purpose: the interview is anonymous. The three wants are editable so
-   they can be matched, word for word, to the interview record. */
+/* 3 · Jordan, as a short story in four beats. The interview is real and the
+   name is changed; the drawing is made up. The three wants are editable so
+   they can be matched, word for word, to the interview record. On the last
+   beat each want gets a price tag: Jordan pays for all of it himself. */
 const WANTS = ['Sleep better', 'Manage stress', 'Stay active']
 const FACTS = ['Works', 'Goes to school', 'Insured his whole life']
 const ICON = {
@@ -220,7 +235,7 @@ const iconFor = (t) => {
   if (/activ|exerc|fit|gym|mov/.test(s)) return ICON.move
   return ICON.other
 }
-const SPOTS = [[792, 62], [918, 144], [776, 226]]
+const SPOTS = [[786, 50], [922, 128], [776, 206]]
 function Jordan({ at = 3, live = false }) {
   const { overrides } = useDeckContent()
   const hello = live && at === 0
@@ -235,32 +250,33 @@ function Jordan({ at = 3, live = false }) {
       </div>
       <Rev on={at >= 1} style={{ marginTop: 14 }}><p style={serif(84, KPB)}><T p="jd.l2">Jordan isn’t sick.</T></p></Rev>
 
-      <div style={{ position: 'absolute', left: 104, bottom: 0 }} className="s2-up s2-d2"><Person who="derek" w={270} prop="note" look={1} delay={0.8} /></div>
-      <div style={{ position: 'absolute', right: 66, bottom: 0 }} className="s2-from-r"><Person who="jordan" w={430} look={-1} raise={hello ? 'l' : undefined} wave /></div>
+      <div style={{ position: 'absolute', left: 92, bottom: 0 }} className="s2-up s2-d2"><Person who="derek" h={300} hold="note" look={1} delay={0.8} /></div>
+      <div style={{ position: 'absolute', right: 64, bottom: 0 }} className="s2-from-r"><Person who="jordan" h={424} look={-1} raise={hello ? 'l' : undefined} wave /></div>
 
-      <Pop on={at >= 1} delay={0.25} style={{ position: 'absolute', left: 1104, top: 372 }}>
+      <Pop on={at >= 1} delay={0.25} style={{ position: 'absolute', left: 1096, top: 286 }}>
         <span style={{ width: 62, height: 62, borderRadius: '50%', background: KPB, display: 'grid', placeItems: 'center', boxShadow: `0 0 0 5px ${TINT}, 0 8px 20px rgba(0,59,113,.25)` }}>
           <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" d="M5 12.6l4.4 4.4L19 7.4" /></svg>
         </span>
       </Pop>
 
-      {[[1010, 318, 9], [996, 298, 6]].map(([x, y, r], i) => (
+      {[[986, 298, 8], [974, 280, 5]].map(([x, y, r], i) => (
         <Pop key={i} on={at >= 2} delay={i * 0.08} style={{ position: 'absolute', left: x - r, top: y - r }}>
           <span style={{ display: 'block', width: r * 2, height: r * 2, borderRadius: '50%', background: CARD, boxShadow: '0 2px 8px rgba(0,59,113,.14)' }} />
         </Pop>
       ))}
       {WANTS.map((w, i) => (
         <Pop key={i} on={at >= 2} delay={0.16 + i * 0.16} style={{ position: 'absolute', left: SPOTS[i][0], top: SPOTS[i][1] }}>
-          <div className="s2-float" style={{ animationDelay: `${i * 0.9}s`, display: 'flex', alignItems: 'center', gap: 12, background: CARD, borderRadius: 999, padding: '9px 26px 9px 10px', boxShadow: '0 10px 28px rgba(0,59,113,.16)' }}>
+          <div className="s2-float" style={{ animationDelay: `${i * 0.9}s`, position: 'relative', display: 'flex', alignItems: 'center', gap: 12, background: CARD, borderRadius: 999, padding: '9px 26px 9px 10px', boxShadow: '0 10px 28px rgba(0,59,113,.16)' }}>
             <span style={{ width: 44, height: 44, borderRadius: '50%', background: KPB, display: 'grid', placeItems: 'center', flex: 'none' }}>
               <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">{iconFor(overrides?.[`jd.w${i}`] ?? w)}</svg>
             </span>
             <span style={{ fontSize: 28, fontWeight: 700, color: NAVY, whiteSpace: 'nowrap' }}><T p={`jd.w${i}`}>{w}</T></span>
+            <span aria-hidden="true" style={{ position: 'absolute', right: -13, top: -13, width: 36, height: 36, borderRadius: '50%', background: FLAME_D, color: '#FFFFFF', display: 'grid', placeItems: 'center', fontSize: 20, fontWeight: 800, boxShadow: `0 0 0 3px ${TINT}`, opacity: at >= 3 ? 1 : 0, transform: at >= 3 ? 'none' : 'scale(.4)', transition: `opacity .3s ease ${0.1 + i * 0.14}s, transform .45s cubic-bezier(.3,1.5,.5,1) ${0.1 + i * 0.14}s` }}>$</span>
           </div>
         </Pop>
       ))}
 
-      <Rev on={at >= 3} style={{ position: 'absolute', left: 362, bottom: 50, width: 476 }}>
+      <Rev on={at >= 3} style={{ position: 'absolute', left: 364, bottom: 50, width: 480 }}>
         <div style={{ background: NAVY, borderRadius: 22, padding: '22px 26px 24px', boxShadow: '0 16px 40px rgba(0,59,113,.25)' }}>
           <p style={{ fontSize: 26, fontWeight: 600, lineHeight: 1.26, color: FOG, margin: 0 }}>
             <T p="jd.q" b="#FFFFFF">{'None of that is a doctor’s visit.\n**So Jordan pays for it himself.**'}</T>
@@ -271,72 +287,103 @@ function Jordan({ at = 3, live = false }) {
   )
 }
 
-/* The story's three months. They are shown twice: as they go (slide 4), and
-   replayed with the allowance (slide 7). Jordan is a real interview; these
-   three months are a story we wrote, with our partner's agreement, and both
-   slides say so. Nothing in it is reported as a finding. */
-const GLYPH = {
-  save: () => <text x="12" y="17.6" textAnchor="middle" fontFamily={SANS} fontSize="16" fontWeight="800" fill="#FFFFFF">$</text>,
-  bill: (tone) => <g><path fill="#FFFFFF" d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path fill="none" stroke={tone} strokeWidth="2" strokeLinecap="round" d="M9.5 8.5h5M9.5 12.5h5" /></g>,
-  care: () => <path fill="#FFFFFF" d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" />,
-}
+/* The story's three months, as three drawn panels. They are shown twice: as
+   they go (slide 4), and replayed with the allowance (slide 7). Jordan is a
+   real interview; these three months are a story we wrote, with our
+   partner's agreement, and both slides say so. Nothing in it is a finding. */
 const MONTHS = [
-  { glyph: 'save', lab: 'Month one', h: 'Saved up for one thing', p: 'The gym or the sleep program. Jordan can’t afford both.', then: 'The gym and the sleep program. He doesn’t have to choose.' },
-  { glyph: 'bill', lab: 'Month two', h: 'Dad’s accident', p: 'The bills pile up, and Jordan wants to help.', then: 'The bills still come. This money can only go to his wellbeing.' },
-  { glyph: 'care', lab: 'Month three', h: 'His sister breaks her hand', p: 'More bills. The family comes first.', then: 'The family still comes first. The gym stays.' },
+  { lab: 'Month one', h: 'Saved up for one thing' },
+  { lab: 'Month two', h: 'Dad’s accident' },
+  { lab: 'Month three', h: 'His sister breaks her hand' },
 ]
-const ITEMS = ['Gym membership', 'Sleep program']
+const ITEMS = ['Gym', 'Sleep program']
+const WARM = '#FCEBE2'
 const Kept = ({ ok, p, children }) => (
-  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, alignSelf: 'flex-start', padding: '5px 13px 5px 6px', borderRadius: 999, fontSize: 16.5, fontWeight: 700, whiteSpace: 'nowrap', background: ok ? TINT : '#FCEBE2', color: ok ? BLUE : FLAME_D }}>
+  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '5px 13px 5px 6px', borderRadius: 999, fontSize: 16.5, fontWeight: 700, whiteSpace: 'nowrap', background: ok ? TINT : WARM, color: ok ? BLUE : FLAME_D }}>
     <span style={{ width: 24, height: 24, borderRadius: '50%', background: ok ? KPB : FLAME_D, display: 'grid', placeItems: 'center', flex: 'none' }}>
       <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#FFFFFF" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" d={ok ? 'M5 12.6l4.4 4.4L19 7.4' : 'M6 6l12 12M18 6L6 18'} /></svg>
     </span>
     <span style={{ textDecoration: ok ? 'none' : 'line-through' }}><T p={p}>{children}</T></span>
   </span>
 )
-/* `after` is the replay: the same month, with the allowance. */
+/* A pile of bills: each sheet sits a little off the one under it. */
+const TILT = [-7, 6, -3, 8, -5, 4]
+function Bills({ n = 3 }) {
+  const h = 96 + (n - 1) * 9
+  return (
+    <svg width="92" height={h} viewBox={`-16 ${-(n - 1) * 9 - 10} 92 ${h}`} aria-hidden="true" style={{ display: 'block' }}>
+      {Array.from({ length: n }, (_, i) => (
+        <g key={i} transform={`translate(0 ${-i * 9}) rotate(${TILT[i % TILT.length]} 30 40)`}>
+          <path fill="#FFFFFF" stroke="#E0B9A6" strokeWidth="1.4" strokeLinejoin="round" d="M0 0H60V76l-7.5-6-7.5 6-7.5-6-7.5 6-7.5-6-7.5 6-7.5-6L0 76Z" />
+          <path fill="none" stroke={FLAME_D} strokeWidth="4" strokeLinecap="round" d="M10 16H50M10 30H50M10 44H32" />
+        </g>
+      ))}
+    </svg>
+  )
+}
+const Coins = () => (
+  <svg width="64" height="62" viewBox="0 0 64 62" aria-hidden="true" style={{ display: 'block' }}>
+    {[46, 34, 22].map((y) => (<g key={y}><ellipse cx="32" cy={y + 6} rx="26" ry="9" fill="#D9A21B" /><ellipse cx="32" cy={y} rx="26" ry="9" fill="#FEC941" /></g>))}
+    <text x="32" y="27" textAnchor="middle" fontFamily={SANS} fontSize="13" fontWeight="800" fill="#8A6508">$</text>
+  </svg>
+)
+/* What Jordan is doing that month. `after` is the replay, with the allowance:
+   the bills still come, and the gym stays. */
+function Scene({ k, after }) {
+  const trouble = !after && k > 1
+  const lifting = { raise: 'both', hold: 'weight', holdL: 'weight' }
+  const pose = after ? (k === 1 ? lifting : { raise: 'r', hold: 'weight', mood: 'calm' })
+    : k === 1 ? lifting
+      : k === 2 ? { hold: 'bill', mood: 'worried' }
+        : { mood: 'sad', tilt: 9, l: 3, r: 3 }
+  return (
+    <div aria-hidden="true" style={{ height: 258, borderRadius: 14, background: trouble ? WARM : TINT, position: 'relative', overflow: 'hidden' }}>
+      <span style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 30, background: trouble ? '#F6D9CB' : '#D3E7F2' }} />
+      <div style={{ position: 'absolute', left: k === 1 ? 40 : 8, bottom: 4 }}><Person who="jordan" h={236} look={k === 1 ? 0 : 1} {...pose} /></div>
+      {k === 1 && !after && <div style={{ position: 'absolute', right: 26, bottom: 20 }}><Coins /></div>}
+      {k > 1 && <div style={{ position: 'absolute', right: 20, bottom: 18 }}><Bills n={k === 2 ? 3 : 6} /></div>}
+      {after && (
+        <div style={{ position: 'absolute', right: 12, top: 12 }}>
+          <Ring size={54} sw={6} color={KPB} track={RULE}><span style={{ fontSize: 19, fontWeight: 800, color: NAVY, lineHeight: 1 }}>$</span></Ring>
+        </div>
+      )}
+    </div>
+  )
+}
 function Month({ k, m, after }) {
-  const tone = after || k === 1 ? KPB : FLAME_D
   const kept = (i) => after || (k === 1 && i === 0)
   return (
-    <div style={{ flex: 1, background: CARD, borderRadius: 22, padding: '20px 20px 22px', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 12px 34px rgba(0,59,113,.12)' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <span style={{ width: 46, height: 46, borderRadius: '50%', background: tone, display: 'grid', placeItems: 'center', flex: 'none' }}>
-          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">{GLYPH[m.glyph](tone)}</svg>
-        </span>
-        <span style={mono(MUTE, 13)}><T p={`sq.l${k}`}>{m.lab}</T></span>
-      </div>
-      <p style={{ ...big(24, NAVY), lineHeight: 1.14 }}><T p={`sq.h${k}`}>{m.h}</T></p>
-      <p style={{ fontSize: 16.5, lineHeight: 1.4, color: MUTE, margin: 0, flex: 1 }}><T p={after ? `rp.p${k}` : `sq.p${k}`}>{after ? m.then : m.p}</T></p>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
-        {ITEMS.map((name, i) => <Kept key={i} ok={kept(i)} p={`sq.i${i}`}>{name}</Kept>)}
+    <div style={{ flex: 1, background: CARD, borderRadius: 22, padding: 16, display: 'flex', flexDirection: 'column', gap: 9, boxShadow: '0 12px 34px rgba(0,59,113,.12)' }}>
+      <Scene k={k} after={after} />
+      <span style={{ ...mono(MUTE, 12.5), marginTop: 2 }}><T p={`sq.m${k}`}>{m.lab}</T></span>
+      <p style={{ ...big(25, NAVY), lineHeight: 1.12 }}><T p={`sq.h${k}`}>{m.h}</T></p>
+      <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
+        {ITEMS.map((name, i) => <Kept key={i} ok={kept(i)} p={`sq.k${i}`}>{name}</Kept>)}
       </div>
     </div>
   )
 }
 
-/* 4 · Then life happened. One click per month, and Jordan's face follows. */
+/* 4 · Then life happened. One click per month. */
 function Months({ at = 3 }) {
-  const mood = at <= 0 ? 'happy' : at === 1 ? 'worried' : 'sad'
   return (
-    <div className="s2" style={page(TINT, TEXT, { padding: '48px 72px' })}>
+    <div className="s2" style={page(TINT, TEXT, { padding: '44px 72px 56px' })}>
       <span className="s2-rise" style={mono(BLUE)}><T p="sq.ey">Jordan’s next three months · this part is our story, not our data</T></span>
-      <h2 className="s2-rise s2-d1" style={{ ...big(52, NAVY), marginTop: 12 }}><T p="sq.h">Then life happened.</T></h2>
-      <div style={{ position: 'absolute', left: 78, top: 196 }} className="s2-rise s2-d2">
-        <Ring size={124} sw={10} pct={0} track={FLAME_D} dashed>
-          <span style={num(34, FLAME_D)}><T p="sq.n">$0</T></span>
-          <span style={mono(FLAME_D, 10)}><T p="sq.nl">set aside</T></span>
+      <h2 className="s2-rise s2-d1" style={{ ...big(52, NAVY), marginTop: 10 }}><T p="sq.h">Then life happened.</T></h2>
+      <div style={{ position: 'absolute', right: 72, top: 28 }} className="s2-rise s2-d2">
+        <Ring size={112} sw={9} pct={0} track={FLAME_D} dashed>
+          <span style={num(31, FLAME_D)}><T p="sq.n">$0</T></span>
+          <span style={mono(FLAME_D, 9.5)}><T p="sq.nl">set aside</T></span>
         </Ring>
       </div>
-      <div style={{ position: 'absolute', left: 28, bottom: 0 }} className="s2-up s2-d1"><Person who="jordan" w={340} mood={mood} look={1} /></div>
-      <div style={{ position: 'absolute', left: 400, top: 176, width: 808, display: 'flex', gap: 16, alignItems: 'stretch' }}>
+      <div style={{ display: 'flex', gap: 18, marginTop: 22, alignItems: 'stretch' }}>
         {MONTHS.map((m, i) => (
           <Rev key={i} on={at >= i} style={{ flex: 1, display: 'flex' }}><Month k={i + 1} m={m} /></Rev>
         ))}
       </div>
-      <Rev on={at >= 3} style={{ position: 'absolute', left: 400, bottom: 50, width: 808 }}>
-        <p style={serif(33, NAVY)}><T p="sq.l1">Jordan still isn’t sick.</T></p>
-        <p style={serif(33, KPB)}><T p="sq.l2">But the first thing to go was what keeps him well.</T></p>
+      <Rev on={at >= 3} style={{ marginTop: 'auto' }}>
+        <p style={serif(34, NAVY)}><T p="sq.l1">Jordan still isn’t sick.</T></p>
+        <p style={serif(34, KPB)}><T p="sq.l2">But the first thing to go was what keeps him well.</T></p>
       </Rev>
     </div>
   )
@@ -354,17 +401,17 @@ function Room({ at = 1, live = false }) {
       <p className="s2-rise s2-d1" style={{ ...big(60, '#FFFFFF'), lineHeight: 1.08, maxWidth: 1090, marginTop: 20 }}>
         <T p="rm.q">Hands up if you have ever cancelled a gym membership, a class or an app to save money.</T>
       </p>
-      <div style={{ position: 'absolute', left: 676, bottom: 0 }} className="s2-up s2-d2"><Person who="derek" w={262} raise={up ? 'l' : undefined} high delay={0.5} /></div>
-      <div style={{ position: 'absolute', left: 1036, bottom: 0 }} className="s2-up s2-d3"><Person who="allie" w={244} raise={up ? 'r' : undefined} high delay={1.3} /></div>
-      <div style={{ position: 'absolute', left: 818, bottom: 0 }} className="s2-up s2-d1"><Person who="saba" w={300} raise={up ? 'r' : undefined} high /></div>
-      <Rev on={at >= 1} style={{ position: 'absolute', left: 80, bottom: 54, width: 600 }}>
-        <div style={{ background: NAVY, borderRadius: 20, padding: '20px 26px', display: 'flex', alignItems: 'center', gap: 22, boxShadow: '0 16px 40px rgba(0,30,70,.3)' }}>
+      <div style={{ position: 'absolute', left: 716, bottom: 0 }} className="s2-up s2-d2"><Person who="derek" h={300} raise={up ? 'l' : undefined} high delay={0.5} /></div>
+      <div style={{ position: 'absolute', left: 1024, bottom: 0 }} className="s2-up s2-d3"><Person who="allie" h={300} raise={up ? 'r' : undefined} high delay={1.3} /></div>
+      <div style={{ position: 'absolute', left: 862, bottom: 0 }} className="s2-up s2-d1"><Person who="saba" h={324} raise={up ? 'l' : undefined} high /></div>
+      <Rev on={at >= 1} style={{ position: 'absolute', left: 80, bottom: 54, width: 590 }}>
+        <div style={{ background: NAVY, borderRadius: 20, padding: '20px 28px', display: 'flex', alignItems: 'center', gap: 24, boxShadow: '0 16px 40px rgba(0,30,70,.3)' }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, flex: 'none', minWidth: 104 }}>
-            <span style={num(56, SKY)}>{dash(counts.interviews)}</span>
+            <span style={num(60, SKY)}>{dash(counts.interviews)}</span>
             <span style={mono(FOG, 12)}><T p="rm.nl">interviews</T></span>
           </div>
-          <p style={{ fontSize: 19.5, lineHeight: 1.38, color: '#DCE9F4', margin: 0 }}>
-            <T p="rm.f" b="#FFFFFF">**This room is not our data. Our interviews are.** Cost gets in the way, even for small things: one person backed out of a calorie tracking app the moment it asked for a subscription.</T>
+          <p style={{ fontSize: 23, lineHeight: 1.32, color: '#DCE9F4', margin: 0, fontWeight: 500 }}>
+            <T p="rm.say" b="#FFFFFF">{'This room is not our data.\n**Our interviews are: cost gets in the way, even for small things.**'}</T>
           </p>
         </div>
       </Rev>
@@ -372,66 +419,77 @@ function Room({ at = 1, live = false }) {
   )
 }
 
-/* 6 · The word "equivalent", answered. Figures are from the team's market
-   review; the source says two thirds of plans, so the slide says plans. */
-const PLANS = ['Oscar', 'UnitedHealthcare', 'Aetna', 'Anthem', 'Cigna', 'Blue Shield CA', 'Anthem Blue Cross', 'Health Net', 'Molina', 'Aetna CA']
+/* 6 · The word "equivalent", answered with two people and two rings. Figures
+   are from the team's market review; the source says two thirds of plans, so
+   the slide says plans. */
 const Equivalent = () => (
-  <div className="s2" style={page(MIST, TEXT, { gap: 22 })}>
+  <div className="s2" style={page(MIST, TEXT, { gap: 18, padding: '46px 72px 44px' })}>
     <Top eyp="eq.ey" ey="The equivalent of what?" hp="eq.h" h={'An allowance is not new to health plans.\nIt is new to our generation.'} size={42} />
     <div className="s2-rise s2-d2" style={{ display: 'flex', gap: 18, flex: 1, minHeight: 0 }}>
-      <div style={{ flex: 1, background: NAVY, borderRadius: 20, padding: '28px 32px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-        <span style={mono(FOG)}><T p="eq.ml">Medicare Advantage · for people on Medicare</T></span>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-          <span style={num(128, SKY)}><T p="eq.n1">66%</T></span>
-          <span style={{ fontSize: 24, lineHeight: 1.28, color: '#FFFFFF', fontWeight: 600 }}><T p="eq.n1l">of plans include an over-the-counter allowance</T></span>
+      <div style={{ flex: 1, background: NAVY, borderRadius: 22, padding: '22px 30px 0', display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <span style={mono(FOG, 13)}><T p="eq.ml">Medicare Advantage · for people on Medicare</T></span>
+        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, flex: 1, minHeight: 0 }}>
+          <Person who="elder" h={340} look={1} delay={0.4} style={{ marginLeft: -36 }} />
+          <div style={{ flex: 1, alignSelf: 'center', display: 'flex', flexDirection: 'column', gap: 12, paddingBottom: 14 }}>
+            <Ring size={176} sw={18} pct={0.66}>
+              <span style={num(48, '#FFFFFF')}><T p="eq.n1">66%</T></span>
+            </Ring>
+            <span style={{ fontSize: 20, lineHeight: 1.26, color: '#FFFFFF', fontWeight: 600 }}><T p="eq.n1l">of plans include an over-the-counter allowance</T></span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, borderTop: `2px solid ${LINE}`, paddingTop: 10 }}>
+              <span style={num(32, SKY)}><T p="eq.n2">≈$276</T></span>
+              <span style={{ fontSize: 15, lineHeight: 1.3, color: FOG }}><T p="eq.n2l">{'a year,\nabout $23 a month'}</T></span>
+            </div>
+          </div>
         </div>
-        <div style={{ borderTop: `2px solid ${LINE}`, paddingTop: 20, display: 'flex', alignItems: 'center', gap: 20 }}>
-          <span style={num(68, '#FFFFFF')}><T p="eq.n2">≈$276</T></span>
-          <span style={{ fontSize: 20, lineHeight: 1.35, color: FOG }}><T p="eq.n2l">{'a year,\nabout $23 a month'}</T></span>
-        </div>
-        <span style={{ fontSize: 13.5, lineHeight: 1.4, color: FOG }}><T p="eq.src">Sources: KFF 2026 (66% of plans) and Milliman 2026 (about $23 a month). Full list on our research site.</T></span>
       </div>
-      <div style={{ ...paperCard, flex: 1.08, padding: '28px 32px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-        <span style={mono(BLUE)}><T p="eq.yl">For members 18 to 30 · our market review</T></span>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-          <span style={count(104, TEXT)}><T p="eq.n3">0 of 10</T></span>
-          <span style={{ fontSize: 22, lineHeight: 1.28, color: TEXT, fontWeight: 600 }}><T p="eq.n3l">offerings we reviewed are built for 18 to 30 year olds</T></span>
+      <div style={{ ...paperCard, borderRadius: 22, flex: 1, padding: '22px 30px 0', display: 'flex', flexDirection: 'column', gap: 4 }}>
+        <span style={mono(BLUE, 13)}><T p="eq.yl">For members 18 to 30 · our market review</T></span>
+        <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, flex: 1, minHeight: 0 }}>
+          <Person who="jordan" h={340} look={1} mood="worried" delay={1.1} style={{ marginLeft: -36 }} />
+          <div style={{ flex: 1, alignSelf: 'center', display: 'flex', flexDirection: 'column', gap: 12, paddingBottom: 14 }}>
+            <Ring size={176} sw={18} pct={0} track="#9AA7BA" dashed>
+              <span style={count(36, TEXT)}><T p="eq.n3">0 of 10</T></span>
+            </Ring>
+            <span style={{ fontSize: 20, lineHeight: 1.26, color: TEXT, fontWeight: 600 }}><T p="eq.n3l">offerings we reviewed are built for 18 to 30 year olds</T></span>
+            {/* ten offerings, and not one is filled in */}
+            <div aria-hidden="true" style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 36px)', gap: 7, borderTop: `2px solid ${RULE}`, paddingTop: 12 }}>
+              {Array.from({ length: 10 }, (_, i) => (
+                <span key={i} style={{ height: 24, borderRadius: 7, border: `2px dashed #9AA7BA`, background: MIST }} />
+              ))}
+            </div>
+          </div>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {PLANS.map((x) => (<span key={x} style={{ border: `1px solid ${RULE}`, background: MIST, borderRadius: 999, padding: '6px 13px', fontSize: 15.5, color: MUTE, fontWeight: 600 }}>{x}</span>))}
-        </div>
-        <p style={{ fontSize: 17, lineHeight: 1.42, color: MUTE, margin: 0 }}><T p="eq.f">Five national and five in California, from eight insurers. What they offer young adults is mostly discount portals and apps.</T></p>
       </div>
     </div>
+    <span className="s2-rise s2-d3" style={{ fontSize: 13.5, lineHeight: 1.4, color: MUTE }}><T p="eq.src3">Sources: KFF 2026 (66% of plans) and Milliman 2026 (about $23 a month). Our review, five national and five in California: Oscar, UnitedHealthcare, Aetna, Anthem, Cigna, Blue Shield CA, Anthem Blue Cross, Health Net, Molina and Aetna CA. What they offer young adults is mostly discount portals and apps.</T></span>
   </div>
 )
 
 /* 7 · The idea: the same three months, replayed with the money set aside.
-   Same layout as slide 4 on purpose, so the only things that change are the
-   ring, the ticks and Jordan's face. */
+   Same panels as slide 4 on purpose, so the only things that change are the
+   ring, the ticks and Jordan. */
 const Idea = () => (
-  <div className="s2" style={page(TINT, TEXT, { padding: '48px 72px' })}>
+  <div className="s2" style={page(TINT, TEXT, { padding: '44px 72px 56px' })}>
     <span className="s2-rise" style={mono(BLUE)}><T p="id.ey">The idea · a student concept, not an existing benefit</T></span>
-    <h2 className="s2-rise s2-d1" style={{ ...big(48, NAVY), marginTop: 12 }}><T p="id.h">What if the money was already set aside?</T></h2>
-    <div style={{ position: 'absolute', left: 78, top: 196 }} className="s2-rise s2-d2">
-      <Ring size={124} sw={10} color={KPB} track={RULE}>
-        <span style={num(31, NAVY)}><T p="id.n">$300</T></span>
-        <span style={mono(BLUE, 10)}><T p="id.nl">a year</T></span>
+    <h2 className="s2-rise s2-d1" style={{ ...big(48, NAVY), marginTop: 10, lineHeight: 1.14 }}><T p="id.h">What if the money was already set aside?</T></h2>
+    <div style={{ position: 'absolute', right: 72, top: 28 }} className="s2-rise s2-d2">
+      <Ring size={112} sw={9} color={KPB} track={RULE}>
+        <span style={num(28, NAVY)}><T p="id.n">$300</T></span>
+        <span style={mono(BLUE, 9.5)}><T p="id.nl">a year</T></span>
       </Ring>
     </div>
-    <div style={{ position: 'absolute', left: 28, bottom: 0 }} className="s2-up s2-d1"><Person who="jordan" w={340} look={1} /></div>
-    <div style={{ position: 'absolute', left: 400, top: 176, width: 808, display: 'flex', gap: 16, alignItems: 'stretch' }}>
+    <div style={{ display: 'flex', gap: 18, marginTop: 22, alignItems: 'stretch' }}>
       {MONTHS.map((m, i) => (
         <div key={i} className={`s2-rise s2-d${i + 2}`} style={{ flex: 1, display: 'flex' }}><Month k={i + 1} m={m} after /></div>
       ))}
     </div>
-    <div className="s2-rise s2-d4" style={{ position: 'absolute', left: 400, bottom: 44, width: 808, display: 'flex', flexDirection: 'column', gap: 10 }}>
-      <div style={{ background: NAVY, borderRadius: 18, padding: '16px 24px 18px' }}>
-        <p style={{ fontSize: 21, lineHeight: 1.36, color: '#DCE9F4', margin: 0 }}>
+    <div className="s2-rise s2-d4" style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: 8 }}>
+      <div style={{ background: NAVY, borderRadius: 16, padding: '13px 24px 15px' }}>
+        <p style={{ fontSize: 20.5, lineHeight: 1.34, color: '#DCE9F4', margin: 0 }}>
           <T p="id.bar" b="#FFFFFF">**A wellbeing allowance.** $300 a year on top of the health plan, that can only go to health and wellbeing.</T>
         </p>
       </div>
-      <span style={mono(MUTE, 12)}><T p="id.foot">At our example prices these three months use $220 of the $300. No price has been set.</T></span>
+      <span style={mono(MUTE, 11.5)}><T p="id.foot">At our example prices these three months use $220 of the $300. No price has been set.</T></span>
     </div>
   </div>
 )
@@ -440,80 +498,90 @@ const Idea = () => (
    is the same component the public /try page shows; it records nothing. In
    the story it is Jordan's parent who adds it, which is what our partners
    told us: the subscriber is the one who chooses. */
-const Beat = ({ k, h, p }) => (
-  <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
-    <span style={{ ...num(26, BLUE), width: 30, flex: 'none', paddingTop: 2 }}>{k}</span>
-    <div>
-      <p style={{ fontSize: 22, fontWeight: 700, color: TEXT, margin: 0, lineHeight: 1.2 }}><T p={`dm.h${k}`}>{h}</T></p>
-      <p style={{ fontSize: 17, lineHeight: 1.4, color: MUTE, margin: '3px 0 0' }}><T p={`dm.p${k}`}>{p}</T></p>
-    </div>
-  </div>
-)
 const PLUM = '#583985'
+const STEPS = ['Add it at enrollment', 'Pick what helps', 'Pay with the allowance']
 const Demo = () => (
-  <div className="s2" style={page(MIST, TEXT, { flexDirection: 'row', alignItems: 'center', gap: 48, padding: '40px 72px' })}>
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 16 }}>
+  <div className="s2" style={page(MIST, TEXT, { flexDirection: 'row', alignItems: 'center', gap: 44, padding: '38px 64px' })}>
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 16, minWidth: 0 }}>
       <span className="s2-rise" style={mono(BLUE)}><T p="dm.ey">What we built · live · in our story, Jordan’s mom adds it</T></span>
-      <div className="s2-rise s2-d1" style={{ display: 'flex', alignItems: 'flex-end', gap: 4, height: 172, borderBottom: `3px solid ${TINT}` }}>
-        <Person who="mom" w={160} look={1} delay={0.4} />
-        <div style={{ flex: 1, alignSelf: 'center', position: 'relative', background: PLUM, borderRadius: 22, padding: '16px 22px 18px', marginLeft: 6 }}>
-          <span aria-hidden="true" style={{ position: 'absolute', left: -9, top: '50%', width: 22, height: 22, marginTop: -11, background: PLUM, transform: 'rotate(45deg)', borderRadius: 4 }} />
-          <p style={{ ...big(25, '#FFFFFF'), lineHeight: 1.2, position: 'relative' }}><T p="dm.say">“I added something to our plan. Take a look.”</T></p>
+      <div className="s2-rise s2-d1" style={{ display: 'flex', alignItems: 'flex-end', height: 296, background: TINT, borderRadius: 24, padding: '0 6px' }}>
+        <Person who="mom" h={276} look={1} hold="phone" delay={0.4} style={{ marginLeft: -22 }} />
+        <div style={{ flex: 1, alignSelf: 'center', position: 'relative', background: PLUM, borderRadius: 24, padding: '18px 24px 20px', margin: '0 0 40px -8px' }}>
+          <span aria-hidden="true" style={{ position: 'absolute', left: -9, top: '50%', width: 24, height: 24, marginTop: -12, background: PLUM, transform: 'rotate(45deg)', borderRadius: 4 }} />
+          <p style={{ ...big(28, '#FFFFFF'), lineHeight: 1.2, position: 'relative' }}><T p="dm.say">“I added something to our plan. Take a look.”</T></p>
         </div>
-        <Person who="jordan" w={160} look={-1} />
+        <Person who="jordan" h={276} look={-1} style={{ marginRight: -22, marginLeft: -26 }} />
       </div>
-      <Beat k="1" h="Add it at enrollment" p="One extra option, where the plan is already being chosen." />
-      <Beat k="2" h="Pick what helps" p="Three ways to spend it to start: everyday health, mental wellbeing, physical wellbeing." />
-      <Beat k="3" h="Pay with the allowance" p="The balance moves. Nothing comes out of pocket." />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 18, background: NAVY, borderRadius: 18, padding: '12px 22px 12px 12px' }}>
+      <div className="s2-rise s2-d2" style={{ display: 'flex', alignItems: 'stretch', gap: 8 }}>
+        {STEPS.map((h, i) => (
+          <div key={i} style={{ ...paperCard, borderRadius: 16, flex: 1, padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 12 }}>
+            <span style={{ width: 38, height: 38, borderRadius: '50%', background: KPB, color: '#FFFFFF', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: 19, fontWeight: 500, flex: 'none' }}>{i + 1}</span>
+            <span style={{ fontSize: 19, fontWeight: 700, color: TEXT, lineHeight: 1.18 }}><T p={`dm.h${i + 1}`}>{h}</T></span>
+          </div>
+        ))}
+      </div>
+      <div className="s2-rise s2-d3" style={{ display: 'flex', alignItems: 'center', gap: 20, background: NAVY, borderRadius: 18, padding: '12px 24px 12px 12px' }}>
         <span style={{ display: 'block', borderRadius: 10, overflow: 'hidden', flex: 'none', lineHeight: 0 }}>{P.TRY_QR}</span>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-          <span style={big(25, SKY)}><T p="dm.qr">Your turn. Scan it and spend the $300.</T></span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <span style={big(30, SKY)}><T p="dm.qr">Your turn. Scan it and spend the $300.</T></span>
           <span style={{ fontSize: 15, lineHeight: 1.4, color: FOG }}><T p="dm.foot">A student concept. Prices are examples, and no plan’s name is on it.</T></span>
         </div>
       </div>
     </div>
-    <div style={{ width: 306, height: 594, position: 'relative', flex: 'none' }}>
-      <div style={{ position: 'absolute', left: 0, top: 0, transform: 'scale(.9)', transformOrigin: '0 0' }}>
+    <div style={{ width: 326, height: 634, position: 'relative', flex: 'none' }}>
+      <div style={{ position: 'absolute', left: 0, top: 0, transform: 'scale(.96)', transformOrigin: '0 0' }}>
         <Prototype hands name="Jordan" />
       </div>
     </div>
   </div>
 )
 
-/* 9 · Three bets, each with the bar that was set before it ran. */
+/* 9 · Three bets, each with the bar that was set before it ran. The answer
+   is the picture: five people who did, five who did not. */
+const Peeps = ({ n = 5, of = 5, color = KPB, off = '#C9CFD9', size = 44 }) => (
+  <div aria-hidden="true" style={{ display: 'flex', gap: 7, alignItems: 'flex-end' }}>
+    {Array.from({ length: of }, (_, i) => <Peep key={i} size={size} color={i < n ? color : off} />)}
+  </div>
+)
+const Pack = ({ c }) => (
+  <span style={{ width: 92, height: 66, borderRadius: 14, border: `2.5px solid ${c}`, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 7, flex: 'none' }}>
+    {[1, 0.7, 0.45].map((o) => <span key={o} style={{ width: 17, height: 17, borderRadius: 5, background: c, opacity: o }} />)}
+  </span>
+)
 function Bets() {
   const { r1, r2 } = P.useProof()
   const people = r1.n + r2.n
-  const Bet = ({ k, q, ring, t, foot, fc = MUTE }) => (
-    <div style={{ ...paperCard, flex: 1, padding: '24px 26px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+  const Bet = ({ k, q, pic, n, t, foot, fc = MUTE, tone = TEXT }) => (
+    <div style={{ ...paperCard, flex: 1, padding: '22px 24px 20px', display: 'flex', flexDirection: 'column', gap: 10 }}>
       <span style={mono(BLUE)}>Bet #{k}</span>
-      <p style={{ ...big(28, TEXT), lineHeight: 1.12 }}><T p={`bt.q${k}`}>{q}</T></p>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 20, flex: 1 }}>
-        {ring}
-        <p style={{ fontSize: 19, lineHeight: 1.38, color: TEXT, margin: 0 }}><T p={`bt.t${k}`} b={BLUE}>{t}</T></p>
-      </div>
+      <p style={{ fontSize: 21.5, fontWeight: 600, lineHeight: 1.2, color: MUTE, margin: 0, minHeight: 52 }}><T p={`bt.q${k}`}>{q}</T></p>
+      <div style={{ height: 84, display: 'flex', alignItems: 'flex-end', gap: 10, marginTop: 6 }}>{pic}</div>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 4 }}>{n(tone)}</div>
+      <p style={{ fontSize: 19, lineHeight: 1.36, color: TEXT, margin: 0, flex: 1 }}><T p={`bt.t${k}`} b={BLUE}>{t}</T></p>
       <span style={{ ...mono(fc, 12), lineHeight: 1.55, borderTop: `1px solid ${RULE}`, paddingTop: 12, minHeight: 37 }}><T p={`bt.f${k}`}>{foot}</T></span>
     </div>
   )
   return (
-    <div className="s2" style={page(MIST, TEXT, { gap: 22, justifyContent: 'center' })}>
+    <div className="s2" style={page(MIST, TEXT, { gap: 16, justifyContent: 'center', padding: '38px 72px 56px' })}>
       <Top eyp="bt.ey" ey="How we tested it" hp="bt.h" h="Three bets. We set the bar before each one." size={46} />
       <div className="s2-rise s2-d2" style={{ display: 'flex', gap: 16, alignItems: 'stretch' }}>
-        <Bet k="1" q="Would people want the choice?"
-          ring={<Ring size={130} sw={11} color={BLUE} track={RULE}><span style={count(28, TEXT)}><T p="bt.n1">5 of 5</T></span></Ring>}
+        <Bet k="1" q="Would people want the choice?" tone={BLUE}
+          pic={<Peeps n={5} />}
+          n={(c) => <span style={count(62, c)}><T p="bt.n1">5 of 5</T></span>}
           t="chose **money they control** over a bundle someone picked for them."
           foot="Bar for Bet #1 · met" fc={BLUE} />
         <Bet k="2" q="What belongs in it?"
-          ring={<Ring size={130} sw={11} pct={0} track={RULE}><span style={num(40, TEXT)}>{people || '–'}</span><span style={mono(MUTE, 10.5)}>aged 18 to 30</span></Ring>}
+          pic={<><Pack c={KPB} /><span style={{ ...mono(MUTE, 13), alignSelf: 'center' }}>or</span><Pack c={NAVY} /><span style={{ ...count(27, MUTE), alignSelf: 'center', marginLeft: 4 }}>× 10</span></>}
+          n={(c) => <><span style={{ ...num(62, c), letterSpacing: '-0.03em' }}>{people || '–'}</span><span style={mono(MUTE, 13)}>aged 18 to 30</span></>}
           t="each made **ten trade-offs** between two packages of equal value."
           foot="Two rounds, read separately · nobody was asked what they would pay" />
-        <Bet k="3" q="Would people act on it?"
-          ring={<Ring size={130} sw={11} pct={0} track={FLAME_D} dashed><span style={count(28, FLAME_D)}><T p="bt.n3">0 of 5</T></span></Ring>}
+        <Bet k="3" q="Would people act on it?" tone={FLAME_D}
+          pic={<Peeps n={0} />}
+          n={(c) => <span style={count(62, c)}><T p="bt.n3">0 of 5</T></span>}
           t="clicked through from our first flyer in the first minute."
           foot="Bar for Bet #3: 4 of 5 within one minute, unprompted · missed" fc={FLAME_D} />
       </div>
-      <div className="s2-rise s2-d3" style={{ background: NAVY, borderRadius: 16, padding: '18px 28px' }}>
+      <div className="s2-rise s2-d3" style={{ background: NAVY, borderRadius: 16, padding: '17px 28px' }}>
         <p style={{ fontSize: 21, lineHeight: 1.4, color: '#DCE9F4', margin: 0 }}>
           <T p="bt.bar" b={SKY}>**Saying you want something is not the same as doing something.** So the bet we missed taught us the most.</T>
         </p>
@@ -522,53 +590,60 @@ function Bets() {
   )
 }
 
-/* 10 · How a long list became three. Every count is read live, and round 1
-   and round 2 are shown side by side, never added together. */
-function Chose() {
-  const { counts } = useFindings()
-  const { r1, r2 } = P.useProof()
-  const Step = ({ k, n, lab, h, p }) => (
-    <div style={{ ...paperCard, flex: 1, padding: '12px 20px', display: 'flex', gap: 18, alignItems: 'center' }}>
-      <span style={{ ...num(46, TEXT), minWidth: 70, textAlign: 'center', flex: 'none' }}>{n}</span>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-        <span style={mono(BLUE, 12)}><T p={`ch.l${k}`}>{lab}</T></span>
-        <p style={{ fontSize: 20.5, fontWeight: 700, color: TEXT, margin: 0, lineHeight: 1.2 }}><T p={`ch.h${k}`}>{h}</T></p>
-        <p style={{ fontSize: 16, lineHeight: 1.38, color: MUTE, margin: 0 }}><T p={`ch.p${k}`}>{p}</T></p>
+/* 10 · How a long list became three, as two live charts. Round 1 and round 2
+   sit side by side and are never added together. Dental and vision are
+   crossed out where they stood: wanted, and already in most plans. */
+const TAKEN_OUT = ['dental', 'vision']
+function Bars({ rows, nameOf, dark, mark = 0, out = [] }) {
+  const ink = dark ? '#FFFFFF' : TEXT
+  const soft = dark ? FOG : MUTE
+  return rows.map((b, i) => {
+    const gone = out.includes(b.id)
+    const lead = !gone && i < mark
+    return (
+      <div key={b.id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '2px 0' }}>
+        <span style={{ width: 206, flex: 'none', fontSize: 18.5, fontWeight: lead || gone ? 700 : 500, color: gone ? FLAME_D : lead ? ink : soft, textDecoration: gone ? 'line-through' : 'none', whiteSpace: 'nowrap' }}>{nameOf(b.id)}</span>
+        <span style={{ flex: 1, height: 22, background: dark ? NAVY2 : '#E3EAF1', borderRadius: 999, position: 'relative' }}>
+          <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: 999, width: `${b.mean * 100}%`, background: gone ? '#F3B596' : dark ? (lead ? SKY : '#5F93C2') : KPB }} />
+          <span style={{ position: 'absolute', left: '50%', top: -4, bottom: -4, borderLeft: `2px dashed ${dark ? FOG : '#8E9AAD'}` }} />
+        </span>
+        <span style={{ ...num(17.5, gone ? FLAME_D : lead ? SKY : soft), width: 48, flex: 'none', textAlign: 'right', letterSpacing: 0 }}>{Math.round(b.mean * 100)}%</span>
       </div>
-    </div>
-  )
+    )
+  })
+}
+function Chose() {
+  const { r1, r2 } = P.useProof()
   return (
-    <div className="s2" style={page(MIST, TEXT, { gap: 18, padding: '48px 72px' })}>
+    <div className="s2" style={page(MIST, TEXT, { gap: 16, padding: '46px 72px' })}>
       <Top eyp="ch.ey" ey="Bet #2 · what we learned" hp="ch.h" h="We did not ask what people want. We made them choose." size={41} />
-      <div className="s2-rise s2-d2" style={{ display: 'flex', gap: 18, flex: 1, minHeight: 0 }}>
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <Step k="1" n={dash(counts.interviews)} lab="Interviews" h="Cost gets in the way" p="So does not knowing what a plan already covers." />
-          <Step k="2" n={r1.n || '–'} lab="Survey round 1 · aged 18 to 30" h="Dental came first" p="But dental and vision already come with most plans, so they cannot set an offer apart." />
-          <Step k="3" n="2" lab="Taken out" h="Dental and vision" p="A supplemental benefit should add something, not repeat it." />
+      <div className="s2-rise s2-d2" style={{ display: 'flex', flex: 1, minHeight: 0, alignItems: 'stretch' }}>
+        <div style={{ ...paperCard, borderRadius: 20, flex: 1, padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 11, justifyContent: 'center' }}>
+          <span style={mono(BLUE, 13)}>Survey round 1 · {r1.n} aged 18 to 30 · live</span>
+          {r1.n === 0
+            ? <p style={{ fontSize: 20, color: TEXT, margin: 0 }}>Round 1 is loading.</p>
+            : <Bars rows={r1.benefits} nameOf={(id) => BENEFIT_BY_ID[id]?.name || id} out={TAKEN_OUT} />}
+          <p style={{ fontSize: 19, lineHeight: 1.36, color: TEXT, margin: '8px 0 0', fontWeight: 500 }}>
+            <T p="ch.out" b={FLAME_D}>**Dental and vision** already come with most plans, so we took both out.</T>
+          </p>
         </div>
-        <div style={{ flex: 1.05, background: NAVY, borderRadius: 20, padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 9, justifyContent: 'center' }}>
+        <span aria-hidden="true" style={{ alignSelf: 'center', flex: 'none', margin: '0 -13px', zIndex: 1, width: 46, height: 46, borderRadius: '50%', background: KPB, display: 'grid', placeItems: 'center', boxShadow: `0 0 0 5px ${MIST}` }}>
+          <svg width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5" /></svg>
+        </span>
+        <div style={{ flex: 1.04, background: NAVY, borderRadius: 20, padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 10, justifyContent: 'center' }}>
           <span style={mono(SKY, 13)}>Survey round 2 · {r2.n} aged 18 to 30 · live</span>
           {r2.n === 0
             ? <p style={{ fontSize: 20, color: '#FFFFFF', margin: 0 }}>Round 2 is collecting.</p>
-            : r2.benefits.map((b, i) => (
-              <div key={b.id} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <span style={{ width: 196, flex: 'none', fontSize: 16.5, fontWeight: i < 2 ? 700 : 500, color: i < 2 ? '#FFFFFF' : FOG }}>{R2_BY_ID[b.id]?.name || b.id}</span>
-                <span style={{ flex: 1, height: 18, background: NAVY2, borderRadius: 999, position: 'relative' }}>
-                  <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: 999, width: `${b.mean * 100}%`, background: i < 2 ? SKY : '#5F93C2' }} />
-                  <span style={{ position: 'absolute', left: '50%', top: -4, bottom: -4, borderLeft: `2px dashed ${FOG}` }} />
-                </span>
-                <span style={{ ...num(17, i < 2 ? SKY : FOG), width: 46, flex: 'none', textAlign: 'right', letterSpacing: 0 }}>{Math.round(b.mean * 100)}%</span>
-              </div>
-            ))}
+            : <Bars rows={r2.benefits} nameOf={(id) => R2_BY_ID[id]?.name || id} dark mark={2} />}
           <span style={{ fontSize: 13.5, lineHeight: 1.4, color: FOG, marginTop: 4 }}><T p="ch.cap">How often each benefit was in the package people picked. The dashed line is an even split. A small sample: a direction, not a ranking.</T></span>
         </div>
       </div>
       <div className="s2-rise s2-d3" style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <span style={mono(BLUE)}><T p="ch.rl">Where it landed</T></span>
         {/* Everyday health is the lead idea, so it is listed first. */}
-        <span style={{ background: NAVY, color: SKY, borderRadius: 999, padding: '8px 18px', fontSize: 18, fontWeight: 700 }}><T p="ch.c1">Everyday health · in no plan we reviewed</T></span>
-        <span style={{ background: NAVY, color: '#FFFFFF', borderRadius: 999, padding: '8px 18px', fontSize: 18, fontWeight: 700 }}><T p="ch.c2">Mental wellbeing</T></span>
-        <span style={{ background: NAVY, color: '#FFFFFF', borderRadius: 999, padding: '8px 18px', fontSize: 18, fontWeight: 700 }}><T p="ch.c3">Physical wellbeing</T></span>
+        <span style={{ background: NAVY, color: SKY, borderRadius: 999, padding: '9px 20px', fontSize: 19, fontWeight: 700 }}><T p="ch.c1">Everyday health · in no plan we reviewed</T></span>
+        <span style={{ background: NAVY, color: '#FFFFFF', borderRadius: 999, padding: '9px 20px', fontSize: 19, fontWeight: 700 }}><T p="ch.c2">Mental wellbeing</T></span>
+        <span style={{ background: NAVY, color: '#FFFFFF', borderRadius: 999, padding: '9px 20px', fontSize: 19, fontWeight: 700 }}><T p="ch.c3">Physical wellbeing</T></span>
       </div>
     </div>
   )
@@ -659,64 +734,109 @@ function Minute({ at = 4 }) {
   )
 }
 
-/* 12 · How it reaches Jordan. Shaped by what the partners said on Dec 3,
-   and marked as not yet tested. */
+/* 12 · How it reaches Jordan: three moments, each drawn. Shaped by what the
+   partners said on Dec 3, and marked as not yet tested. The quote is the
+   real interview's. */
+const Toggle = ({ on = true, w = 50 }) => {
+  const h = Math.round(w * 0.56)
+  return (
+    <span aria-hidden="true" style={{ width: w, height: h, borderRadius: 999, background: on ? KPB : '#C3C8D1', position: 'relative', display: 'block', flex: 'none' }}>
+      <span style={{ position: 'absolute', top: 3, left: on ? w - h + 3 : 3, width: h - 6, height: h - 6, borderRadius: '50%', background: '#FFFFFF' }} />
+    </span>
+  )
+}
+const slip = { background: CARD, borderRadius: 12, boxShadow: '0 6px 18px rgba(0,59,113,.14)' }
+const tiny = (c) => ({ fontSize: 13.5, fontWeight: 700, color: c, whiteSpace: 'nowrap' })
+const PICS = [
+  // The subscriber turns it on, where the plan is already being chosen.
+  <>
+    <div style={{ position: 'absolute', left: 4, bottom: 2 }}><Person who="mom" h={172} look={1} /></div>
+    <div style={{ ...slip, position: 'absolute', left: 140, top: 34, width: 180, padding: '13px 14px', display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <span style={tiny(MUTE)}>Health plan</span>
+        <svg width="20" height="20" viewBox="0 0 24 24"><path fill="none" stroke={KPB} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" d="M5 12.6l4.4 4.4L19 7.4" /></svg>
+      </div>
+      <span style={{ height: 1, background: RULE }} />
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+        <span style={tiny(NAVY)}>Allowance</span><Toggle />
+      </div>
+    </div>
+  </>,
+  // A follow-up offer to a household with someone 18 to 30 in it.
+  <>
+    <div style={{ position: 'absolute', left: -2, bottom: 2 }}><Person who="mom" h={152} look={1} /></div>
+    <div style={{ position: 'absolute', left: 70, bottom: 2 }}><Person who="jordan" h={152} look={1} mood="calm" /></div>
+    <div style={{ ...slip, position: 'absolute', right: 12, top: 18, padding: '10px 16px 10px 10px', display: 'flex', alignItems: 'center', gap: 10 }}>
+      <span style={{ width: 32, height: 32, borderRadius: '50%', background: KPB, display: 'grid', placeItems: 'center', flex: 'none' }}>
+        <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#FFFFFF" d="M12 3a6 6 0 0 0-6 6v4.2L4.3 16.6c-.4.7.1 1.4.9 1.4h13.6c.8 0 1.3-.7.9-1.4L18 13.2V9a6 6 0 0 0-6-6zM9.6 19.6a2.5 2.5 0 0 0 4.8 0z" /></svg>
+      </span>
+      <span style={tiny(NAVY)}>Add it?</span>
+    </div>
+  </>,
+  // At 26 the balance goes with him.
+  <>
+    <div style={{ position: 'absolute', left: 4, bottom: 2 }}><Person who="jordan" h={172} look={1} /></div>
+    <div style={{ position: 'absolute', left: 138, top: 24, width: 186, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
+      <span style={{ ...tiny(MUTE), background: CARD, border: `1px solid ${RULE}`, borderRadius: 999, padding: '4px 14px' }}>Parent’s plan</span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <Ring size={46} sw={6} color={KPB} track={RULE}><span style={{ fontSize: 16, fontWeight: 800, color: NAVY, lineHeight: 1 }}>$</span></Ring>
+        <svg width="22" height="34" viewBox="0 0 22 34"><path fill="none" stroke={KPB} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" d="M11 3v26M3 21l8 8 8-8" /></svg>
+      </div>
+      <span style={{ ...tiny('#FFFFFF'), background: NAVY, borderRadius: 999, padding: '5px 16px' }}>His own plan</span>
+    </div>
+  </>,
+]
 const MOMENTS = [
-  ['1', 'At open enrollment', 'The subscriber adds it for the family', 'One extra option next to the plan, chosen by the person who enrolls the household.'],
-  ['2', 'After enrollment', 'Offered to households with an 18 to 30 year old', 'A follow-up offer once the plan is chosen, so it is not buried in the first decision.'],
-  ['3', 'At 26', 'The balance rolls over to their own plan', 'Aging off a parent’s plan becomes a reason to stay, not a moment to leave.'],
+  ['1', 'At open enrollment', 'The subscriber adds it for the family'],
+  ['2', 'After enrollment', 'Offered to households with an 18 to 30 year old'],
+  ['3', 'At 26', 'The balance rolls over to their own plan'],
 ]
 const Reach = () => (
-  <div className="s2" style={page(MIST, TEXT, { gap: 20 })}>
+  <div className="s2" style={page(MIST, TEXT, { gap: 16, padding: '44px 72px 0' })}>
     <Top eyp="rc.ey" ey="How it reaches Jordan · proposed, not yet tested" hp="rc.h" h={'Jordan is on a parent’s plan.\nSo there are three moments to offer it.'} size={40} />
     <div className="s2-rise s2-d2" style={{ display: 'flex', gap: 14, alignItems: 'stretch' }}>
-      {MOMENTS.map(([n, lab, h, p], i) => (
-        <div key={n} style={{ flex: 1, ...(i === 2 ? { background: NAVY, borderRadius: 18 } : paperCard), padding: '20px 24px 22px', display: 'flex', flexDirection: 'column', gap: 9 }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
-            <span style={num(40, i === 2 ? SKY : BLUE)}>{n}</span>
-            <span style={mono(i === 2 ? FOG : MUTE, 13)}><T p={`rc.l${n}`}>{lab}</T></span>
+      {MOMENTS.map(([n, lab, h], i) => (
+        <div key={n} style={{ ...paperCard, flex: 1, padding: 14, display: 'flex', flexDirection: 'column', gap: 9 }}>
+          <div aria-hidden="true" style={{ height: 180, borderRadius: 12, background: TINT, position: 'relative', overflow: 'hidden' }}>{PICS[i]}</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 2 }}>
+            <span style={{ width: 30, height: 30, borderRadius: '50%', background: KPB, color: '#FFFFFF', display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: 16, fontWeight: 500, flex: 'none' }}>{n}</span>
+            <span style={mono(MUTE, 13)}><T p={`rc.l${n}`}>{lab}</T></span>
           </div>
-          <p style={{ ...big(25, i === 2 ? '#FFFFFF' : TEXT), lineHeight: 1.16 }}><T p={`rc.h${n}`}>{h}</T></p>
-          <p style={{ fontSize: 17, lineHeight: 1.42, color: i === 2 ? FOG : MUTE, margin: 0 }}><T p={`rc.p${n}`}>{p}</T></p>
+          <p style={{ ...big(21.5, TEXT), lineHeight: 1.18 }}><T p={`rc.h${n}`}>{h}</T></p>
         </div>
       ))}
     </div>
-    <div className="s2-rise s2-d3" style={{ display: 'flex', alignItems: 'center', gap: 36, flex: 1, minHeight: 0, borderTop: `2px solid ${RULE}`, paddingTop: 6 }}>
-      <div style={{ flex: 1 }}>
-        <p style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 31, fontWeight: 500, lineHeight: 1.24, color: TEXT, margin: 0 }}>
+    <div className="s2-rise s2-d3" style={{ display: 'flex', alignItems: 'flex-end', gap: 6, flex: 1, minHeight: 0 }}>
+      <Person who="jordan" h={206} look={1} style={{ marginLeft: 44 }} />
+      <div style={{ flex: 1, alignSelf: 'center', position: 'relative', background: CARD, borderRadius: 24, padding: '18px 28px 16px', boxShadow: '0 12px 34px rgba(0,59,113,.12)', marginBottom: 8 }}>
+        <span aria-hidden="true" style={{ position: 'absolute', left: -9, top: '50%', width: 24, height: 24, marginTop: -12, background: CARD, transform: 'rotate(45deg)', borderRadius: 4 }} />
+        <p style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 28, fontWeight: 500, lineHeight: 1.22, color: TEXT, margin: 0, position: 'relative' }}>
           <T p="rc.q">“I would want it to be affordable. If money isn’t used here, it can roll over to the next.”</T>
         </p>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 10 }}>
-          <Face who="jordan" size={40} bg={CARD} ring={KPB} style={{ marginLeft: 3 }} />
-          <span style={mono(MUTE, 12)}><T p="rc.qw">Jordan, on what a benefit like this should be</T></span>
-        </div>
+        <span style={{ ...mono(MUTE, 12), display: 'block', marginTop: 8 }}><T p="rc.qw">Jordan, on what a benefit like this should be</T></span>
       </div>
-      <p style={{ fontSize: 16.5, lineHeight: 1.42, color: MUTE, margin: 0, width: 310, flex: 'none' }}><T p="rc.f" b={TEXT}>**These three moments came out of our partners’ feedback.** It fits a plan, an add-on, or an offer to dependents.</T></p>
+      <p style={{ fontSize: 16, lineHeight: 1.4, color: MUTE, margin: '0 0 8px 22px', width: 212, flex: 'none', alignSelf: 'center' }}><T p="rc.f2" b={TEXT}>**These three moments came out of our partners’ feedback.**</T></p>
     </div>
   </div>
 )
 
-/* 13 · The research site, live. */
-const TOOLS = [
-  ['Choice survey', 'Ranks any set of benefits head to head.'],
-  ['Live results', 'Every answer and every step, as it happens.'],
-  ['Interview log', 'Question sets, quotes and follow-ups in one place.'],
-  ['Market review', 'What ten insurer offerings include, side by side.'],
-]
+/* 13 · The research site, live. The site is the picture; the words are only
+   the names of what it does. */
+const TOOLS = ['Choice survey', 'Live results', 'Interview log', 'Market review']
 const Site = () => (
-  <div className="s2" style={page(NAVY, '#EAF3FA', { flexDirection: 'row', gap: 32, padding: '42px 50px', alignItems: 'stretch' })}>
-    <div style={{ flex: 'none', width: 404, display: 'flex', flexDirection: 'column', gap: 14, justifyContent: 'center' }}>
+  <div className="s2" style={page(NAVY, '#EAF3FA', { flexDirection: 'row', gap: 30, padding: '40px 48px', alignItems: 'stretch' })}>
+    <div style={{ flex: 'none', width: 336, display: 'flex', flexDirection: 'column', gap: 16, justifyContent: 'center' }}>
       <span className="s2-rise" style={mono(SKY)}><T p="st.ey">The tool behind every number</T></span>
-      <h2 className="s2-rise s2-d1" style={big(37, '#FFFFFF')}><T p="st.h">We built our own research site, and it stays with our partner.</T></h2>
-      <div className="s2-rise s2-d2" style={{ display: 'flex', flexDirection: 'column', gap: 11, marginTop: 4 }}>
-        {TOOLS.map(([h, p], i) => (
-          <div key={h} style={{ display: 'flex', gap: 12, alignItems: 'baseline' }}>
-            <span style={{ width: 9, height: 9, borderRadius: '50%', background: SKY, flex: 'none', transform: 'translateY(-2px)' }} />
-            <p style={{ fontSize: 18, lineHeight: 1.36, color: FOG, margin: 0 }}><b style={{ color: '#FFFFFF' }}><T p={`st.h${i}`}>{h}</T></b> <T p={`st.p${i}`}>{p}</T></p>
+      <h2 className="s2-rise s2-d1" style={big(35, '#FFFFFF')}><T p="st.h">We built our own research site, and it stays with our partner.</T></h2>
+      <div className="s2-rise s2-d2" style={{ display: 'flex', flexDirection: 'column', gap: 9, marginTop: 4 }}>
+        {TOOLS.map((h, i) => (
+          <div key={h} style={{ display: 'flex', gap: 14, alignItems: 'center', background: NAVY2, border: `1px solid ${LINE}`, borderRadius: 14, padding: '10px 16px' }}>
+            <span style={{ ...num(20, SKY), width: 22, flex: 'none' }}>{i + 1}</span>
+            <span style={{ fontSize: 21, fontWeight: 700, color: '#FFFFFF' }}><T p={`st.h${i}`}>{h}</T></span>
           </div>
         ))}
       </div>
-      <p className="s2-rise s2-d3" style={{ fontSize: 17.5, lineHeight: 1.4, color: SKY, fontWeight: 600, margin: '6px 0 0' }}><T p="st.f">Point it at another question or age group, and it runs again.</T></p>
+      <p className="s2-rise s2-d3" style={{ fontSize: 18.5, lineHeight: 1.36, color: SKY, fontWeight: 600, margin: '2px 0 0' }}><T p="st.f">Point it at another question or age group, and it runs again.</T></p>
     </div>
     <div className="s2-rise s2-d2" style={{ flex: 1, borderRadius: 14, overflow: 'hidden', background: '#FFFFFF', display: 'flex', flexDirection: 'column', boxShadow: '0 22px 60px rgba(0,0,0,.45)' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 7, padding: '9px 14px', background: '#E9EBEE' }}>
@@ -733,31 +853,41 @@ const Site = () => (
 /* 14 · What our partner could do next. A recommendation, marked as one. */
 function Next() {
   const n = M.useFinished()
-  const Do = ({ k, lab, h, p }) => (
-    <div style={{ flex: 1, background: NAVY2, border: `1px solid ${LINE}`, borderRadius: 18, padding: '24px 26px 26px', display: 'flex', flexDirection: 'column', gap: 11 }}>
-      <span style={mono(SKY, 13)}><T p={`nx.l${k}`}>{lab}</T></span>
-      <p style={{ ...big(27, '#FFFFFF'), lineHeight: 1.12 }}><T p={`nx.h${k}`}>{h}</T></p>
-      <p style={{ fontSize: 18.5, lineHeight: 1.42, color: FOG, margin: 0 }}><T p={`nx.p${k}`}>{p}</T></p>
+  const Do = ({ k, h, s }) => (
+    <div style={{ flex: 1, background: NAVY2, border: `1px solid ${LINE}`, borderRadius: 18, padding: '18px 20px', display: 'flex', alignItems: 'center', gap: 16 }}>
+      <span style={{ width: 56, height: 56, borderRadius: '50%', background: SKY, color: NAVY, display: 'grid', placeItems: 'center', fontFamily: MONO, fontSize: 27, fontWeight: 500, flex: 'none' }}>{k}</span>
+      <div>
+        <p style={{ ...big(25, '#FFFFFF'), lineHeight: 1.14 }}><T p={`nx.h${k}`}>{h}</T></p>
+        <p style={{ fontSize: 16.5, lineHeight: 1.34, color: FOG, margin: '5px 0 0' }}><T p={`nx.s${k}`}>{s}</T></p>
+      </div>
     </div>
   )
   return (
-    <div className="s2" style={page(NAVY, '#EAF3FA', { gap: 20, padding: '50px 72px', justifyContent: 'center' })}>
+    <div className="s2" style={page(NAVY, '#EAF3FA', { gap: 18, padding: '46px 72px', justifyContent: 'center' })}>
       <Top eyp="nx.ey" ey="What Kaiser Permanente could do next · our recommendation" hp="nx.h" h="Pilot a wellbeing allowance with members 18 to 30." size={46} c="#FFFFFF" ec={SKY} />
-      <div className="s2-rise s2-d2" style={{ display: 'flex', gap: 14 }}>
-        <Do k="1" lab="First" h="One conversation" p="Thirty minutes with whoever runs enrollment. We will bring the prototype." />
-        <Do k="2" lab="Then" h="Pilot it at one moment" p="Set the bar before it starts, the way we did: who adds it, who uses it, and on what." />
-        <Do k="3" lab="And" h="Let the pilot set price" p="We never tested price, on purpose. Real use should answer it." />
+      <div className="s2-rise s2-d2" style={{ display: 'flex', gap: 14, alignItems: 'stretch' }}>
+        <Do k="1" h="One conversation" s="30 minutes with whoever runs enrollment" />
+        <Do k="2" h="Pilot it at one moment" s="Set the bar before it starts" />
+        <Do k="3" h="Let the pilot set price" s="We never tested price, on purpose" />
       </div>
       <div className="s2-rise s2-d3" style={{ display: 'flex', gap: 14, alignItems: 'stretch' }}>
-        <div style={{ flex: 1.15, background: SKY, borderRadius: 18, padding: '24px 28px 26px', display: 'flex', flexDirection: 'column', gap: 10, justifyContent: 'center' }}>
-          <span style={mono(NAVY, 13)}><T p="nx.wl">Why it fits</T></span>
-          <p style={{ ...big(30, NAVY), lineHeight: 1.18 }}><T p="nx.w">It is prevention: supporting people earlier and helping them stay healthy, before they need medical care.</T></p>
+        <div style={{ flex: 1.2, background: SKY, borderRadius: 18, padding: '0 26px 0 6px', display: 'flex', alignItems: 'flex-end', gap: 4 }}>
+          <Person who="jordan" h={216} raise="both" hold="weight" holdL="weight" style={{ marginTop: 14 }} />
+          <div style={{ alignSelf: 'center', display: 'flex', flexDirection: 'column', gap: 8, padding: '18px 0' }}>
+            <span style={mono(NAVY, 13)}><T p="nx.wl">Why it fits</T></span>
+            <p style={{ ...big(25, NAVY), lineHeight: 1.2 }}><T p="nx.w">It is prevention: supporting people earlier and helping them stay healthy, before they need medical care.</T></p>
+          </div>
         </div>
-        <div style={{ flex: 1, border: `1px solid ${LINE}`, borderRadius: 18, padding: '24px 28px 26px', display: 'flex', flexDirection: 'column', gap: 10, justifyContent: 'center' }}>
+        <div style={{ flex: 1, border: `1px solid ${LINE}`, borderRadius: 18, padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 14, justifyContent: 'center' }}>
           <span style={mono(FOG, 13)}><T p="nx.el">Why we believe it</T></span>
-          <p style={{ fontSize: 21, lineHeight: 1.42, color: '#DCE9F4', margin: 0 }}>
-            <b style={{ color: '#FFFFFF' }}>5 of 5</b> <T p="nx.e1">chose money they control over a fixed bundle, and</T> <b style={{ color: SKY }}>{dash(n)}</b> <T p="nx.e2">people have finished it on their own from a link.</T>
-          </p>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+            <Peeps n={5} color={SKY} size={30} />
+            <p style={{ fontSize: 18.5, lineHeight: 1.32, color: '#DCE9F4', margin: 0 }}><b style={{ color: '#FFFFFF' }}>5 of 5</b> <T p="nx.e1b">chose money they control over a fixed bundle</T></p>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16, borderTop: `1px solid ${LINE}`, paddingTop: 14 }}>
+            <span style={{ ...num(50, SKY), minWidth: 78, textAlign: 'center', flex: 'none' }}>{dash(n)}</span>
+            <p style={{ fontSize: 18.5, lineHeight: 1.32, color: '#DCE9F4', margin: 0 }}><T p="nx.e2b">people have finished it on their own, from a link</T></p>
+          </div>
         </div>
       </div>
       <span className="s2-rise s2-d4" style={mono(FOG, 12)}><T p="nx.foot">A student recommendation. Nothing on this slide is a decision by Kaiser Permanente.</T></span>
@@ -765,46 +895,48 @@ function Next() {
   )
 }
 
-/* 15 · The close, and the team. It stays up for questions, with the
-   prototype one scan away. Jordan is back at the gym, inside the ring: the
-   allowance, already set aside. A link shows once there is a real one. */
+/* 15 · The close, and the team. It stays up for questions, so the three of
+   us are the picture: large photos, names and links, with the prototype one
+   scan away. Jordan is back at the gym, inside the ring: the allowance,
+   already set aside. A link shows once there is a real one. */
 function Close() {
   const { overrides, editing } = useDeckContent()
   const hasLink = (i) => { const v = String(overrides?.[`tm.k${i}`] ?? PEOPLE[i].link).trim(); return v !== '' && v !== LINK_TO_FILL }
   return (
-    <div className="s2" style={page(NAVY, '#EAF3FA', { padding: '44px 80px 50px', justifyContent: 'space-between' })}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 40 }}>
-        <span className="s2-rise" style={mono(FOG)}><T p="tm.ey">Thank you · we would love your questions</T></span>
+    <div className="s2" style={page(NAVY, '#EAF3FA', { padding: '34px 72px 46px', gap: 24, justifyContent: 'center' })}>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 30 }}>
+        <div>
+          <span className="s2-rise" style={mono(FOG)}><T p="tm.ey">Thank you · we would love your questions</T></span>
+          <p className="s2-rise s2-d1" style={{ ...serif(58, '#FFFFFF'), whiteSpace: 'nowrap', marginTop: 12 }}><T p="tm.l1">Jordan isn’t sick.</T></p>
+          <p className="s2-rise s2-d2" style={{ ...serif(58, SKY), whiteSpace: 'nowrap' }}><T p="tm.l2">Let’s keep it that way.</T></p>
+        </div>
         <div className="s2-rise s2-d2" style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 16 }}>
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
             <span style={num(30, '#FFFFFF')}><T p="tm.n">$300</T></span>
             <span style={mono(SKY, 11)}><T p="tm.nl">set aside</T></span>
           </div>
-          <Ring size={212} sw={14}>
-            <span aria-hidden="true" style={{ width: 170, height: 170, borderRadius: '50%', overflow: 'hidden', background: TINT, display: 'block' }}>
-              <Person who="jordan" w={150} raise="r" hold="weight" wave style={{ margin: '18px 0 0 -2px' }} />
+          <Ring size={172} sw={12}>
+            <span aria-hidden="true" style={{ width: 140, height: 140, borderRadius: '50%', overflow: 'hidden', background: TINT, display: 'grid', placeItems: 'center' }}>
+              <Person who="jordan" h={128} raise="both" hold="weight" holdL="weight" shadow={false} style={{ marginTop: 6 }} />
             </span>
           </Ring>
         </div>
       </div>
-      <div>
-        <p className="s2-rise s2-d1" style={{ ...serif(100, '#FFFFFF'), whiteSpace: 'nowrap' }}><T p="tm.l1">Jordan isn’t sick.</T></p>
-        <p className="s2-rise s2-d3" style={{ ...serif(100, SKY), whiteSpace: 'nowrap' }}><T p="tm.l2">Let’s keep it that way.</T></p>
-      </div>
-      <div className="s2-rise s2-d4" style={{ display: 'flex', gap: 12, alignItems: 'stretch' }}>
+      <div className="s2-rise s2-d3" style={{ display: 'flex', gap: 14, alignItems: 'stretch' }}>
         {PEOPLE.map((p, i) => (
-          <div key={p.id} style={{ flex: 1, background: NAVY2, border: `1px solid ${LINE}`, borderRadius: 18, padding: '14px 16px', display: 'flex', gap: 14, alignItems: 'center', minWidth: 0 }}>
-            <Photo src={p.photo} name={p.name} size={62} ring={SKY} gap={NAVY2} />
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 }}>
-              <p style={{ ...big(19, '#FFFFFF'), lineHeight: 1.16 }}><T p={`tm.n${i}`}>{p.name}</T></p>
-              <p style={{ fontSize: 14, lineHeight: 1.3, color: FOG, margin: 0 }}><T p={`tm.s${i}`}>{p.study}</T></p>
-              {(editing || hasLink(i)) && <p style={{ fontSize: 13, color: SKY, margin: 0, fontWeight: 600, overflowWrap: 'anywhere' }}><T p={`tm.k${i}`}>{p.link}</T></p>}
+          <div key={p.id} style={{ flex: 1, minWidth: 0, background: NAVY2, border: `1px solid ${LINE}`, borderRadius: 22, padding: '24px 14px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+            <div style={{ position: 'relative' }}>
+              <Photo src={p.photo} name={p.name} size={244} ring={SKY} gap={NAVY2} />
+              <Face who={p.id} size={68} bg={TINT} ring={NAVY2} style={{ position: 'absolute', right: -10, bottom: -6 }} />
             </div>
+            <p style={{ ...big(25, '#FFFFFF'), lineHeight: 1.14, marginTop: 22 }}><T p={`tm.n${i}`}>{p.name}</T></p>
+            <p style={{ fontSize: 15.5, lineHeight: 1.3, color: FOG, margin: '5px 0 0' }}><T p={`tm.s${i}`}>{p.study}</T></p>
+            {(editing || hasLink(i)) && <p style={{ fontSize: 14, color: SKY, margin: '4px 0 0', fontWeight: 600, overflowWrap: 'anywhere' }}><T p={`tm.k${i}`}>{p.link}</T></p>}
           </div>
         ))}
-        <div style={{ flex: 'none', display: 'flex', alignItems: 'center', gap: 12, background: NAVY2, border: `1px solid ${LINE}`, borderRadius: 18, padding: '10px 18px 10px 10px' }}>
-          <span style={{ display: 'block', borderRadius: 10, overflow: 'hidden', lineHeight: 0 }}>{P.TRY_QR}</span>
-          <span style={{ ...big(18, '#FFFFFF'), lineHeight: 1.2, maxWidth: 96 }}><T p="tm.qr">Try the prototype</T></span>
+        <div style={{ flex: 'none', width: 190, background: NAVY2, border: `1px solid ${LINE}`, borderRadius: 22, padding: '22px 16px 16px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 16 }}>
+          <span style={{ display: 'block', borderRadius: 14, overflow: 'hidden', lineHeight: 0 }}>{cloneElement(P.TRY_QR, { width: 154, height: 154 })}</span>
+          <span style={{ ...big(22, '#FFFFFF'), lineHeight: 1.18 }}><T p="tm.qr">Try the prototype</T></span>
         </div>
       </div>
     </div>
