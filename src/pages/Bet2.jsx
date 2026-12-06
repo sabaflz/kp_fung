@@ -6,6 +6,7 @@ import BenefitIcon from '../components/BenefitIcon.jsx'
 import { copyText, useToast } from '../components/ui.jsx'
 import { useAuth } from '../lib/auth.jsx'
 import { isOwner } from '../lib/team.js'
+import { SURVEY_LINK } from '../lib/site.js'
 
 function fmtWhen(iso) {
   if (!iso) return 'Unknown time'
@@ -641,7 +642,7 @@ export default function Bet2({ embedded = false }) {
 
           <div className="b2-share">
             <span>Survey link to share:</span>
-            <code>{typeof window !== 'undefined' ? window.location.origin + '/packages' : '/packages'}</code>
+            <code>{SURVEY_LINK}</code>
           </div>
         </>
       )}

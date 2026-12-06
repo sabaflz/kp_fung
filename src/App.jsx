@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, NavLink, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth, signOut } from './lib/auth.jsx'
 import { isViewer, isOwner, EMBED } from './lib/team.js'
+import { SURVEY_LINK } from './lib/site.js'
 import { ThemeToggle, ExitIcon, useToast, copyText } from './components/ui.jsx'
 import Login from './pages/Login.jsx'
 import Goal from './pages/Goal.jsx'
@@ -176,8 +177,7 @@ export default function App() {
   const openNav = () => { if (isMobile()) setDrawerOpen(true); else setCollapsed((v) => !v) }
 
   const copySurvey = async () => {
-    const url = (typeof window !== 'undefined' ? window.location.origin : '') + '/packages'
-    toast((await copyText(url)) ? 'Survey link copied' : 'Copy failed')
+    toast((await copyText(SURVEY_LINK)) ? 'Survey link copied' : 'Copy failed')
   }
 
   // Jump to a Market section from the sidebar, navigating there first if needed.
