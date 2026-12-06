@@ -674,6 +674,10 @@ footer.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);co
 .mk-list.sm{gap:5px;font-size:13.5px;line-height:1.45}
 .mk-callout{border:1px solid var(--line);border-left:3px solid var(--sv);background:var(--surface-2);border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.5;margin-top:12px}
 .mk-callout.brand{border-left-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
+/* Status line on a section kept as a record of an earlier position. */
+.mk-then{display:flex;gap:10px 12px;align-items:flex-start;flex-wrap:wrap;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:12px 14px}
+.mk-then p{margin:0;flex:1;min-width:240px;font-size:13.5px;line-height:1.5;color:var(--fg)}
+.mk-then a{color:var(--brand-ink);font-weight:600}
 .mk-trigger{display:inline-block;font-size:12.5px;font-weight:600;color:var(--brand-ink);background:var(--brand-soft);border:1px solid var(--line);border-radius:999px;padding:5px 11px}
 
 /* Login: switch between magic link and password */
