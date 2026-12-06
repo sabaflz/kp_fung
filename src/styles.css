@@ -536,7 +536,6 @@ footer.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);co
 .goal-bet-status{font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
 
 /* Bets hub */
-.bet-list{display:grid;gap:16px}
 .bet-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
 .bet-card-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .bet-week{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
@@ -849,9 +848,6 @@ footer.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);co
 .betnav-dot.s-collecting{background:var(--sv, #c08a2e); opacity:1}
 .betnav-tab.is-on .betnav-dot.s-supported,.betnav-tab.is-on .betnav-dot.s-collecting{background:currentColor}
 /* Hub cards are now links into each bet */
-.bet-card-link{display:block; text-decoration:none; color:inherit; transition:border-color .15s, transform .15s}
-.bet-card-link:hover{border-color:var(--brand)}
-.bet-sum{font-size:14.5px; line-height:1.55; color:var(--muted); margin:8px 0 0; max-width:70ch}
 .bet-live-line{font-size:13.5px; font-weight:600; color:var(--brand); margin:10px 0 0}
 .bet-more{display:inline-block; margin-top:14px; font-size:13.5px; font-weight:700; color:var(--brand)}
 @media (max-width:620px){ .betnav-tabs{width:100%} .betnav-present{width:100%; text-align:center} }
@@ -1151,7 +1147,6 @@ footer.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);co
   display:flex; flex-direction:column; gap:8px; align-items:flex-start}
 .goal-now-card p{margin:0; line-height:1.5; flex:1}
 .goal-now-k{font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--brand)}
-.goal-bet-sum{font-size:13.5px; line-height:1.45; color:var(--muted); font-weight:400}
 .goal-r2{list-style:none; margin:0; padding:0; display:grid; gap:9px; width:100%; align-self:stretch}
 .goal-r2 li{display:grid; grid-template-columns:minmax(120px,220px) 1fr 44px; gap:12px; align-items:center}
 .goal-r2-name{display:flex; align-items:center; gap:8px; font-weight:600; min-width:0}
@@ -1193,10 +1188,23 @@ footer.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);co
   .goal-tiles{grid-template-columns:1fr 1fr}
 }
 
-/* Bets list: three across when there is room, newest first either way */
-.bet-card-link{display:flex; flex-direction:column}
-.bet-card-link .bet-more{margin-top:auto; padding-top:14px}
-@media (min-width:1100px){ .bet-list{grid-template-columns:repeat(3,minmax(0,1fr))} }
+/* Bets: the journey, oldest first. A numbered rail on the left ties the
+   steps together; on a phone the rail goes and the cards stack. */
+.bet-path{list-style:none; margin:0; padding:0; display:grid; gap:14px}
+.bet-step{position:relative; display:grid; grid-template-columns:36px minmax(0,1fr); gap:0 16px}
+.bet-step-n{position:relative; z-index:1; width:36px; height:36px; margin-top:18px; border-radius:50%;
+  display:grid; place-items:center; font-size:15px; font-weight:700;
+  background:var(--brand-soft); color:var(--brand-ink); border:1px solid var(--line)}
+.bet-step:not(:last-child)::before{content:""; position:absolute; left:17px; top:54px; bottom:-32px; width:2px; background:var(--line)}
+.bet-story{display:grid; gap:12px; margin:0}
+.bet-story > div{display:grid; grid-template-columns:132px minmax(0,1fr); gap:3px 18px}
+.bet-story dt{font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding-top:3px}
+.bet-story dd{margin:0; font-size:14.5px; line-height:1.55; color:var(--fg); max-width:72ch}
+@media (max-width:680px){
+  .bet-step{grid-template-columns:minmax(0,1fr)}
+  .bet-step-n,.bet-step::before{display:none}
+  .bet-story > div{grid-template-columns:minmax(0,1fr)}
+}
 
 /* Bet 2: supporting cards two to a row; raw responses folded away */
 .b2-cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:16px; align-items:start}
