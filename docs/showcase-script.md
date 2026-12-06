@@ -2,7 +2,7 @@
 
 Every word below is said out loud. This is the same text as the presenter notes at /present/showcase. The name in each heading is who speaks and is never read out.
 
-About 6 minutes 17 seconds of speech, plus the live demo taps.
+About 6 minutes 21 seconds of speech, plus the live demo taps.
 
 ---
 
@@ -38,27 +38,27 @@ So we asked: what if some money was already set aside, just for their wellbeing?
 
 ## 4. Allie
 
-*Starts at about 1:19. About 41 seconds.*
+*Starts at about 1:19. About 42 seconds.*
 
 Getting to that idea took most of the semester. We started with sixteen interviews and a long list of possible benefits.
 
-Our first survey had people choose between packages, and dental came out on top. But dental and vision are things most plans already cover. People just didn't know that. So we took them out and ran a second round.
+Our first survey had people choose between packages, and dental came out on top. But dental and vision are already offered almost everywhere, and they wouldn't set our idea apart. So we took them out and ran a second round.
 
-This time, mental and physical wellbeing led. We kept everyday health, because it's the one thing no competitor offers. And the next benefit people would add is skin care, which is exactly what Jordan needed.
+This time, mental and physical wellbeing led. We kept everyday health, because none of the plans we reviewed offers it. And the next benefit people would add is skin care, which is exactly what Jordan needed.
 
 ## 5. Derek
 
-*Starts at about 2:00. About 30 seconds.*
+*Starts at about 2:01. About 31 seconds.*
 
-We also looked at what's already out there. We reviewed ten plans, five national and five in California. Not one builds a package for people our age.
+We also looked at what's already out there. We reviewed ten offerings, five national and five in California. Not one is built for people our age.
 
-Meanwhile, members over sixty five already get something like this. Most Medicare Advantage plans include an over the counter allowance of about two hundred seventy six dollars a year.
+Meanwhile, most members over sixty five already get something like this. About two thirds of Medicare Advantage plans include an over the counter allowance, worth about two hundred seventy six dollars a year.
 
 So our idea isn't new to health plans. It's new to our generation.
 
 ## 6. Allie
 
-*Starts at about 2:30. About 31 seconds.*
+*Starts at about 2:32. About 31 seconds.*
 
 Here's the idea. Picture the 24th of the month. Rent went out last week.
 
@@ -68,7 +68,7 @@ Now the same day with a wellbeing allowance: three hundred dollars a year, on to
 
 ## 7. Saba
 
-*Starts at about 3:01. About 38 seconds.*
+*Starts at about 3:03. About 38 seconds.*
 
 So we built a prototype, and I'll show you live.
 
@@ -80,7 +80,7 @@ Let's say I want a yoga class. I pick it, and pay with the allowance. Twenty two
 
 ## 8. Derek
 
-*Starts at about 3:39. About 29 seconds.*
+*Starts at about 3:41. About 29 seconds.*
 
 But a good idea isn't evidence. So we ran three tests, and set the bar for each one first.
 
@@ -92,9 +92,9 @@ And would people actually act on it? That one taught us the most.
 
 ## 9. Allie
 
-*Starts at about 4:08. About 33 seconds.*
+*Starts at about 4:10. About 35 seconds.*
 
-We made a flyer and showed it to five people. Nobody clicked, and when we looked again we saw why. The only button sat below the bottom of the screen.
+We made a flyer and showed it to five people. Nobody clicked in the first minute, and when we looked again we saw why. The only button sat below the bottom of the screen.
 
 So we rebuilt it, and sent it out with nobody there to explain it. The number in green is how many people went all the way through on their own.
 
@@ -102,7 +102,7 @@ We saw the same thing in our survey. Both times, the idea wasn't the problem. Th
 
 ## 10. Saba
 
-*Starts at about 4:41. About 31 seconds.*
+*Starts at about 4:45. About 31 seconds.*
 
 Everything you've seen comes from one place. We built our own research site.
 
@@ -112,7 +112,7 @@ And it's not tied to this project. Point it at a different question or a differe
 
 ## 11. Allie
 
-*Starts at about 5:12. About 33 seconds.*
+*Starts at about 5:16. About 33 seconds.*
 
 So how would this reach someone like Jordan? Our partners pushed us on this, and it made the idea better.
 
@@ -120,7 +120,7 @@ Jordan is on a parent's plan, so the parent is the one who chooses. That gives u
 
 ## 12. Saba
 
-*Starts at about 5:45. About 32 seconds.*
+*Starts at about 5:49. About 32 seconds.*
 
 So here's our recommendation. Pilot the wellbeing allowance with members eighteen to thirty.
 
