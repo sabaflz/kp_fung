@@ -1148,6 +1148,9 @@ footer.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);co
 
 /* ---- Audit fixes: partner-facing pages ---- */
 .s-bar-not-met{background:var(--surface-2);color:var(--muted)}
+.s-closed{background:var(--brand-soft);color:var(--brand-ink)}
+.betnav-dot.s-closed{background:var(--brand); opacity:1}
+.betnav-tab.is-on .betnav-dot.s-closed{background:currentColor}
 .betnav-dot.s-bar-not-met{background:var(--muted); opacity:1}
 .betnav-tab.is-on .betnav-dot.s-bar-not-met{background:currentColor}
 .login-help{margin:0; font-size:13px; line-height:1.45; color:var(--muted); text-align:center}
