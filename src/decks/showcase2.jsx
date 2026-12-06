@@ -24,6 +24,11 @@ import alliePhoto from './team/allie.jpg'
      phones. Neither is reported as data.
    - The opening is drawn, not written: the three of us and Jordan appear as
      characters (see cast.jsx), and our own photos introduce us.
+   - Jordan carries the whole talk. Slide 3 is the real interview. Slide 4 is
+     three months we wrote for Jordan (agreed with our partner), and it says
+     so on the slide and in the script: "our story, not our data". The idea
+     slide replays the same months with the allowance, and the prototype pays
+     for the gym Jordan had to drop.
 
    Rules this file keeps: every count that can be read live is read live;
    the two survey rounds are never added into one rate; the concept is marked
@@ -198,8 +203,8 @@ const Team = () => (
 /* 3 · Jordan, as a short story in four beats. Jordan is drawn in one colour
    on purpose: the interview is anonymous. The three wants are editable so
    they can be matched, word for word, to the interview record. */
-const WANTS = ['Sleep better', 'Manage stress', 'Eat healthier']
-const FACTS = ['Works', 'Goes to school', 'Insured their whole life']
+const WANTS = ['Sleep better', 'Manage stress', 'Stay active']
+const FACTS = ['Works', 'Goes to school', 'Insured his whole life']
 const ICON = {
   sleep: <path fill="#FFFFFF" d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" />,
   calm: <path fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15.5c3-3 6 3 9 0s6 3 9 0" />,
@@ -258,7 +263,7 @@ function Jordan({ at = 3, live = false }) {
       <Rev on={at >= 3} style={{ position: 'absolute', left: 362, bottom: 50, width: 476 }}>
         <div style={{ background: NAVY, borderRadius: 22, padding: '22px 26px 24px', boxShadow: '0 16px 40px rgba(0,59,113,.25)' }}>
           <p style={{ fontSize: 26, fontWeight: 600, lineHeight: 1.26, color: FOG, margin: 0 }}>
-            <T p="jd.q" b="#FFFFFF">{'None of that is a doctor’s visit.\n**What if a health plan could help with it too?**'}</T>
+            <T p="jd.q" b="#FFFFFF">{'None of that is a doctor’s visit.\n**So Jordan pays for it himself.**'}</T>
           </p>
         </div>
       </Rev>
@@ -266,7 +271,78 @@ function Jordan({ at = 3, live = false }) {
   )
 }
 
-/* 4 · The room's turn. The only slide on bright blue, so it reads as a change
+/* The story's three months. They are shown twice: as they go (slide 4), and
+   replayed with the allowance (slide 7). Jordan is a real interview; these
+   three months are a story we wrote, with our partner's agreement, and both
+   slides say so. Nothing in it is reported as a finding. */
+const GLYPH = {
+  save: () => <text x="12" y="17.6" textAnchor="middle" fontFamily={SANS} fontSize="16" fontWeight="800" fill="#FFFFFF">$</text>,
+  bill: (tone) => <g><path fill="#FFFFFF" d="M6 3h12v18l-3-2-3 2-3-2-3 2z" /><path fill="none" stroke={tone} strokeWidth="2" strokeLinecap="round" d="M9.5 8.5h5M9.5 12.5h5" /></g>,
+  care: () => <path fill="#FFFFFF" d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" />,
+}
+const MONTHS = [
+  { glyph: 'save', lab: 'Month one', h: 'Saved up for one thing', p: 'The gym or the sleep program. Jordan can’t afford both.', then: 'The gym and the sleep program. He doesn’t have to choose.' },
+  { glyph: 'bill', lab: 'Month two', h: 'Dad’s accident', p: 'The bills pile up, and Jordan wants to help.', then: 'The bills still come. This money can only go to his wellbeing.' },
+  { glyph: 'care', lab: 'Month three', h: 'His sister breaks her hand', p: 'More bills. The family comes first.', then: 'The family still comes first. The gym stays.' },
+]
+const ITEMS = ['Gym membership', 'Sleep program']
+const Kept = ({ ok, p, children }) => (
+  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, alignSelf: 'flex-start', padding: '5px 13px 5px 6px', borderRadius: 999, fontSize: 16.5, fontWeight: 700, whiteSpace: 'nowrap', background: ok ? TINT : '#FCEBE2', color: ok ? BLUE : FLAME_D }}>
+    <span style={{ width: 24, height: 24, borderRadius: '50%', background: ok ? KPB : FLAME_D, display: 'grid', placeItems: 'center', flex: 'none' }}>
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#FFFFFF" strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" d={ok ? 'M5 12.6l4.4 4.4L19 7.4' : 'M6 6l12 12M18 6L6 18'} /></svg>
+    </span>
+    <span style={{ textDecoration: ok ? 'none' : 'line-through' }}><T p={p}>{children}</T></span>
+  </span>
+)
+/* `after` is the replay: the same month, with the allowance. */
+function Month({ k, m, after }) {
+  const tone = after || k === 1 ? KPB : FLAME_D
+  const kept = (i) => after || (k === 1 && i === 0)
+  return (
+    <div style={{ flex: 1, background: CARD, borderRadius: 22, padding: '20px 20px 22px', display: 'flex', flexDirection: 'column', gap: 10, boxShadow: '0 12px 34px rgba(0,59,113,.12)' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <span style={{ width: 46, height: 46, borderRadius: '50%', background: tone, display: 'grid', placeItems: 'center', flex: 'none' }}>
+          <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">{GLYPH[m.glyph](tone)}</svg>
+        </span>
+        <span style={mono(MUTE, 13)}><T p={`sq.l${k}`}>{m.lab}</T></span>
+      </div>
+      <p style={{ ...big(24, NAVY), lineHeight: 1.14 }}><T p={`sq.h${k}`}>{m.h}</T></p>
+      <p style={{ fontSize: 16.5, lineHeight: 1.4, color: MUTE, margin: 0, flex: 1 }}><T p={after ? `rp.p${k}` : `sq.p${k}`}>{after ? m.then : m.p}</T></p>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
+        {ITEMS.map((name, i) => <Kept key={i} ok={kept(i)} p={`sq.i${i}`}>{name}</Kept>)}
+      </div>
+    </div>
+  )
+}
+
+/* 4 · Then life happened. One click per month, and Jordan's face follows. */
+function Months({ at = 3 }) {
+  const mood = at <= 0 ? 'happy' : at === 1 ? 'worried' : 'sad'
+  return (
+    <div className="s2" style={page(TINT, TEXT, { padding: '48px 72px' })}>
+      <span className="s2-rise" style={mono(BLUE)}><T p="sq.ey">Jordan’s next three months · this part is our story, not our data</T></span>
+      <h2 className="s2-rise s2-d1" style={{ ...big(52, NAVY), marginTop: 12 }}><T p="sq.h">Then life happened.</T></h2>
+      <div style={{ position: 'absolute', left: 78, top: 196 }} className="s2-rise s2-d2">
+        <Ring size={124} sw={10} pct={0} track={FLAME_D} dashed>
+          <span style={num(34, FLAME_D)}><T p="sq.n">$0</T></span>
+          <span style={mono(FLAME_D, 10)}><T p="sq.nl">set aside</T></span>
+        </Ring>
+      </div>
+      <div style={{ position: 'absolute', left: 28, bottom: 0 }} className="s2-up s2-d1"><Person who="jordan" w={340} mood={mood} look={1} /></div>
+      <div style={{ position: 'absolute', left: 400, top: 176, width: 808, display: 'flex', gap: 16, alignItems: 'stretch' }}>
+        {MONTHS.map((m, i) => (
+          <Rev key={i} on={at >= i} style={{ flex: 1, display: 'flex' }}><Month k={i + 1} m={m} /></Rev>
+        ))}
+      </div>
+      <Rev on={at >= 3} style={{ position: 'absolute', left: 400, bottom: 50, width: 808 }}>
+        <p style={serif(33, NAVY)}><T p="sq.l1">Jordan still isn’t sick.</T></p>
+        <p style={serif(33, KPB)}><T p="sq.l2">But the first thing to go was what keeps him well.</T></p>
+      </Rev>
+    </div>
+  )
+}
+
+/* 5 · The room's turn. The only slide on bright blue, so it reads as a change
    of mode. We put our own hands up first. The second step says plainly which
    part is evidence. */
 function Room({ at = 1, live = false }) {
@@ -276,7 +352,7 @@ function Room({ at = 1, live = false }) {
     <div className="s2" style={page(KPB, '#FFFFFF', { padding: '52px 80px' })}>
       <span className="s2-rise" style={mono('#FFFFFF', 15)}><T p="rm.ey">Your turn · a show of hands</T></span>
       <p className="s2-rise s2-d1" style={{ ...big(60, '#FFFFFF'), lineHeight: 1.08, maxWidth: 1090, marginTop: 20 }}>
-        <T p="rm.q">Hands up if, this year, you paid for something to help you sleep better, stress less, or stay active.</T>
+        <T p="rm.q">Hands up if you have ever cancelled a gym membership, a class or an app to save money.</T>
       </p>
       <div style={{ position: 'absolute', left: 676, bottom: 0 }} className="s2-up s2-d2"><Person who="derek" w={262} raise={up ? 'l' : undefined} high delay={0.5} /></div>
       <div style={{ position: 'absolute', left: 1036, bottom: 0 }} className="s2-up s2-d3"><Person who="allie" w={244} raise={up ? 'r' : undefined} high delay={1.3} /></div>
@@ -296,7 +372,7 @@ function Room({ at = 1, live = false }) {
   )
 }
 
-/* 5 · The word "equivalent", answered. Figures are from the team's market
+/* 6 · The word "equivalent", answered. Figures are from the team's market
    review; the source says two thirds of plans, so the slide says plans. */
 const PLANS = ['Oscar', 'UnitedHealthcare', 'Aetna', 'Anthem', 'Cigna', 'Blue Shield CA', 'Anthem Blue Cross', 'Health Net', 'Molina', 'Aetna CA']
 const Equivalent = () => (
@@ -330,65 +406,40 @@ const Equivalent = () => (
   </div>
 )
 
-/* 6 · The idea: the same day twice. The bar on the left is a drawing of one
-   pot of money, not a budget; it carries no figures. */
-const POT = [[5, 'Rent'], [2.6, 'Food'], [2, 'Bills']]
-const Pot = ({ dark }) => (
-  <div style={{ display: 'flex', height: 54, borderRadius: 12, overflow: 'hidden', gap: 3 }}>
-    {POT.map(([f, t], i) => (
-      <span key={t} style={{ flex: f, background: dark ? ['#0B4C8A', '#145A9B', '#2068AB'][i] : ['#4A5568', '#677083', '#8E96A5'][i], color: dark ? FOG : '#FFFFFF', fontSize: 16, fontWeight: 700, display: 'grid', placeItems: 'center' }}>{t}</span>
-    ))}
-  </div>
-)
+/* 7 · The idea: the same three months, replayed with the money set aside.
+   Same layout as slide 4 on purpose, so the only things that change are the
+   ring, the ticks and Jordan's face. */
 const Idea = () => (
-  <div className="s2" style={page(MIST, TEXT, { gap: 14, padding: '46px 72px 44px' })}>
-    <Top eyp="id.ey" ey="The idea · a student concept, not an existing benefit" hp="id.h" h="What if the money was already set aside?" size={46} />
-    <div className="s2-rise s2-d2" style={{ ...paperCard, padding: '20px 30px', display: 'flex', alignItems: 'center', gap: 30, flex: 1, minHeight: 0 }}>
-      <div style={{ width: 300, flex: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <span style={mono(MUTE, 13)}><T p="id.l1">The 24th of the month · today</T></span>
-        <p style={{ ...big(29, TEXT), lineHeight: 1.14 }}><T p="id.h1">One pot of money for everything.</T></p>
-      </div>
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <Pot />
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          {['A yoga class', 'A sleep app', 'Vitamins'].map((x, i) => (
-            <span key={x} style={{ border: `1.5px dashed ${FLAME_D}`, color: FLAME_D, borderRadius: 999, padding: '5px 14px', fontSize: 16, fontWeight: 700, whiteSpace: 'nowrap' }}><T p={`id.x${i}`}>{x}</T></span>
-          ))}
-        </div>
-        <p style={{ fontSize: 17.5, lineHeight: 1.4, color: MUTE, margin: 0 }}><T p="id.p1" b={TEXT}>These compete with rent and food. **They are the first to go.**</T></p>
-      </div>
-      <span style={{ ...big(44, MIST), flex: 'none', visibility: 'hidden' }} aria-hidden="true">+</span>
-      <Ring size={156} sw={13} pct={0} track={FLAME_D} dashed>
-        <span style={num(42, FLAME_D)}><T p="id.n0">$0</T></span>
-        <span style={mono(FLAME_D, 11)}><T p="id.n0l">set aside</T></span>
+  <div className="s2" style={page(TINT, TEXT, { padding: '48px 72px' })}>
+    <span className="s2-rise" style={mono(BLUE)}><T p="id.ey">The idea · a student concept, not an existing benefit</T></span>
+    <h2 className="s2-rise s2-d1" style={{ ...big(48, NAVY), marginTop: 12 }}><T p="id.h">What if the money was already set aside?</T></h2>
+    <div style={{ position: 'absolute', left: 78, top: 196 }} className="s2-rise s2-d2">
+      <Ring size={124} sw={10} color={KPB} track={RULE}>
+        <span style={num(31, NAVY)}><T p="id.n">$300</T></span>
+        <span style={mono(BLUE, 10)}><T p="id.nl">a year</T></span>
       </Ring>
     </div>
-    <div className="s2-rise s2-d3" style={{ background: NAVY, borderRadius: 20, padding: '20px 30px', display: 'flex', alignItems: 'center', gap: 30, flex: 1, minHeight: 0 }}>
-      <div style={{ width: 300, flex: 'none', display: 'flex', flexDirection: 'column', gap: 10 }}>
-        <span style={mono(SKY, 13)}><T p="id.l2">The same day · with a wellbeing allowance</T></span>
-        <p style={{ ...big(29, '#FFFFFF'), lineHeight: 1.14 }}><T p="id.h2">Its own pot, on top of the health plan.</T></p>
-      </div>
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <Pot dark />
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          {['Everyday health', 'Mental wellbeing', 'Physical wellbeing'].map((x, i) => (
-            <span key={x} style={{ border: `1.5px solid ${SKY}`, color: '#FFFFFF', borderRadius: 999, padding: '5px 13px', fontSize: 16, fontWeight: 600, whiteSpace: 'nowrap' }}><T p={`id.b${i}`}>{x}</T></span>
-          ))}
-        </div>
-        <p style={{ fontSize: 17.5, lineHeight: 1.4, color: FOG, margin: 0 }}><T p="id.p2" b="#FFFFFF">It can only go to health and wellbeing. **Nothing competes with it.**</T></p>
-      </div>
-      <span style={{ ...big(44, SKY), flex: 'none' }} aria-hidden="true">+</span>
-      <Ring size={156} sw={13}>
-        <span style={num(42, '#FFFFFF')}><T p="id.n">$300</T></span>
-        <span style={mono(SKY, 11)}><T p="id.nl">a year</T></span>
-      </Ring>
+    <div style={{ position: 'absolute', left: 28, bottom: 0 }} className="s2-up s2-d1"><Person who="jordan" w={340} look={1} /></div>
+    <div style={{ position: 'absolute', left: 400, top: 176, width: 808, display: 'flex', gap: 16, alignItems: 'stretch' }}>
+      {MONTHS.map((m, i) => (
+        <div key={i} className={`s2-rise s2-d${i + 2}`} style={{ flex: 1, display: 'flex' }}><Month k={i + 1} m={m} after /></div>
+      ))}
     </div>
-    <span className="s2-rise s2-d4" style={mono(MUTE, 12)}><T p="id.foot">$300 is the size of the allowance in our concept. No price has been set.</T></span>
+    <div className="s2-rise s2-d4" style={{ position: 'absolute', left: 400, bottom: 44, width: 808, display: 'flex', flexDirection: 'column', gap: 10 }}>
+      <div style={{ background: NAVY, borderRadius: 18, padding: '16px 24px 18px' }}>
+        <p style={{ fontSize: 21, lineHeight: 1.36, color: '#DCE9F4', margin: 0 }}>
+          <T p="id.bar" b="#FFFFFF">**A wellbeing allowance.** $300 a year on top of the health plan, that can only go to health and wellbeing.</T>
+        </p>
+      </div>
+      <span style={mono(MUTE, 12)}><T p="id.foot">At our example prices these three months use $220 of the $300. No price has been set.</T></span>
+    </div>
   </div>
 )
 
-/* 7 · The prototype, driven by hand, and on the room's own phones. The phone
-   is the same component the public /try page shows; it records nothing. */
+/* 8 · The prototype, driven by hand, and on the room's own phones. The phone
+   is the same component the public /try page shows; it records nothing. In
+   the story it is Jordan's parent who adds it, which is what our partners
+   told us: the subscriber is the one who chooses. */
 const Beat = ({ k, h, p }) => (
   <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start' }}>
     <span style={{ ...num(26, BLUE), width: 30, flex: 'none', paddingTop: 2 }}>{k}</span>
@@ -398,12 +449,18 @@ const Beat = ({ k, h, p }) => (
     </div>
   </div>
 )
+const PLUM = '#583985'
 const Demo = () => (
-  <div className="s2" style={page(MIST, TEXT, { flexDirection: 'row', alignItems: 'center', gap: 48, padding: '46px 72px' })}>
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 18 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-        <Face who="jordan" size={92} bg={CARD} ring={KPB} style={{ marginLeft: 4 }} />
-        <Top eyp="dm.ey" ey="What we built · live" hp="dm.h" h="Jordan wants to sleep better. Here is what that could look like." size={35} />
+  <div className="s2" style={page(MIST, TEXT, { flexDirection: 'row', alignItems: 'center', gap: 48, padding: '40px 72px' })}>
+    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <span className="s2-rise" style={mono(BLUE)}><T p="dm.ey">What we built · live · in our story, Jordan’s mom adds it</T></span>
+      <div className="s2-rise s2-d1" style={{ display: 'flex', alignItems: 'flex-end', gap: 4, height: 172, borderBottom: `3px solid ${TINT}` }}>
+        <Person who="mom" w={160} look={1} delay={0.4} />
+        <div style={{ flex: 1, alignSelf: 'center', position: 'relative', background: PLUM, borderRadius: 22, padding: '16px 22px 18px', marginLeft: 6 }}>
+          <span aria-hidden="true" style={{ position: 'absolute', left: -9, top: '50%', width: 22, height: 22, marginTop: -11, background: PLUM, transform: 'rotate(45deg)', borderRadius: 4 }} />
+          <p style={{ ...big(25, '#FFFFFF'), lineHeight: 1.2, position: 'relative' }}><T p="dm.say">“I added something to our plan. Take a look.”</T></p>
+        </div>
+        <Person who="jordan" w={160} look={-1} />
       </div>
       <Beat k="1" h="Add it at enrollment" p="One extra option, where the plan is already being chosen." />
       <Beat k="2" h="Pick what helps" p="Three ways to spend it to start: everyday health, mental wellbeing, physical wellbeing." />
@@ -424,7 +481,7 @@ const Demo = () => (
   </div>
 )
 
-/* 8 · Three bets, each with the bar that was set before it ran. */
+/* 9 · Three bets, each with the bar that was set before it ran. */
 function Bets() {
   const { r1, r2 } = P.useProof()
   const people = r1.n + r2.n
@@ -465,7 +522,7 @@ function Bets() {
   )
 }
 
-/* 9 · How a long list became three. Every count is read live, and round 1
+/* 10 · How a long list became three. Every count is read live, and round 1
    and round 2 are shown side by side, never added together. */
 function Chose() {
   const { counts } = useFindings()
@@ -517,7 +574,7 @@ function Chose() {
   )
 }
 
-/* 10 · The minute. The room watches the first flyer for one minute, played
+/* 11 · The minute. The room watches the first flyer for one minute, played
    in six seconds, and sees what the five people saw: nothing to press. */
 const RUN_MS = 6000
 function Clock({ phase, n }) {
@@ -602,7 +659,7 @@ function Minute({ at = 4 }) {
   )
 }
 
-/* 11 · How it reaches Jordan. Shaped by what the partners said on Dec 3,
+/* 12 · How it reaches Jordan. Shaped by what the partners said on Dec 3,
    and marked as not yet tested. */
 const MOMENTS = [
   ['1', 'At open enrollment', 'The subscriber adds it for the family', 'One extra option next to the plan, chosen by the person who enrolls the household.'],
@@ -639,7 +696,7 @@ const Reach = () => (
   </div>
 )
 
-/* 12 · The research site, live. */
+/* 13 · The research site, live. */
 const TOOLS = [
   ['Choice survey', 'Ranks any set of benefits head to head.'],
   ['Live results', 'Every answer and every step, as it happens.'],
@@ -673,7 +730,7 @@ const Site = () => (
   </div>
 )
 
-/* 13 · What our partner could do next. A recommendation, marked as one. */
+/* 14 · What our partner could do next. A recommendation, marked as one. */
 function Next() {
   const n = M.useFinished()
   const Do = ({ k, lab, h, p }) => (
@@ -708,9 +765,9 @@ function Next() {
   )
 }
 
-/* 14 · The close, and the team. It stays up for questions, with the
-   prototype one scan away. Jordan sits inside the ring: the allowance,
-   already set aside. A link shows once there is a real one. */
+/* 15 · The close, and the team. It stays up for questions, with the
+   prototype one scan away. Jordan is back at the gym, inside the ring: the
+   allowance, already set aside. A link shows once there is a real one. */
 function Close() {
   const { overrides, editing } = useDeckContent()
   const hasLink = (i) => { const v = String(overrides?.[`tm.k${i}`] ?? PEOPLE[i].link).trim(); return v !== '' && v !== LINK_TO_FILL }
@@ -723,7 +780,11 @@ function Close() {
             <span style={num(30, '#FFFFFF')}><T p="tm.n">$300</T></span>
             <span style={mono(SKY, 11)}><T p="tm.nl">set aside</T></span>
           </div>
-          <Ring size={128} sw={10}><Face who="jordan" size={96} /></Ring>
+          <Ring size={212} sw={14}>
+            <span aria-hidden="true" style={{ width: 170, height: 170, borderRadius: '50%', overflow: 'hidden', background: TINT, display: 'block' }}>
+              <Person who="jordan" w={150} raise="r" hold="weight" wave style={{ margin: '18px 0 0 -2px' }} />
+            </span>
+          </Ring>
         </div>
       </div>
       <div>
@@ -766,22 +827,25 @@ const showcase2 = {
       "I'm Saba, and this is Derek and Allie. We're the three students who asked." },
 
     { id: 'jordan', who: 'Derek', node: says('Derek', <Jordan />), steps: 4, build: (at) => says('Derek', <Jordan at={at} live />), notes:
-      "One of the people we asked was Jordan. I sat down with them in October. Jordan's twenty one. They work, they go to school, and they've had health insurance their whole life.\n\nAnd Jordan isn't sick. They don't need to see a doctor.\n\nBut Jordan wants to sleep better, manage stress, and eat healthier, and could use some help getting there.\n\nNone of that is a doctor's visit. So what if a health plan could help with it too?" },
+      "One of the people we asked was Jordan. I sat down with him in October. Jordan's twenty one. He works, he goes to school, and he's had health insurance his whole life.\n\nAnd Jordan isn't sick. He doesn't need to see a doctor.\n\nBut Jordan wants to sleep better, manage stress, and stay active.\n\nNone of that is a doctor's visit. So Jordan pays for it himself." },
+
+    { id: 'months', who: 'Derek', node: says('Derek', <Months />), steps: 4, build: (at) => says('Derek', <Months at={at} />), notes:
+      "Now picture Jordan's next three months. This part is our story, not our data.\n\nHe's saved up for one thing. He picks the gym, and lets the sleep program go.\n\nThen his dad's in an accident. The bills pile up, and the gym's the first thing Jordan drops.\n\nNext month, his sister breaks her hand. No gym again.\n\nJordan still isn't sick. But the first thing to go was what keeps him well." },
 
     { id: 'room', who: 'Derek', node: says('Derek', <Room />), steps: 2, build: (at) => says('Derek', <Room at={at} live />), notes:
-      "Before we answer that, let's try something. Hands up if, this year, you paid for something to help you sleep better, stress less, or stay active.\n\nLook around. Now, that's just this room. It isn't our data.\n\nOur data is the interviews, and what we heard is that cost gets in the way, even for small things. One person backed out of a calorie tracking app the moment it asked for a subscription." },
+      "Quick show of hands. Who here has ever cancelled a gym membership, a class, or an app to save money?\n\nLook around. That's just this room. It isn't our data.\n\nBut it's what our interviews told us. Cost gets in the way, even for small things." },
 
     { id: 'equivalent', who: 'Allie', node: says('Allie', <Equivalent />), notes:
       "So back to that word from our brief. The equivalent of what?\n\nOf this. About two thirds of Medicare Advantage plans include an over the counter allowance, worth about two hundred seventy six dollars a year.\n\nThen we looked at what's out there for people our age. We reviewed ten offerings from eight insurers, and not one is built for eighteen to thirty year olds. It's mostly discount portals and apps.\n\nSo an allowance isn't new to health plans. It's new to our generation." },
 
     { id: 'idea', who: 'Allie', node: says('Allie', <Idea />), notes:
-      "So here's our idea. Picture the twenty fourth of the month.\n\nToday, a yoga class or a sleep app comes out of the same money as rent and food. So it's the first thing to go.\n\nNow picture the same day with a wellbeing allowance. Three hundred dollars a year, on top of the health plan, that can only go to health and wellbeing. Nothing competes with it. It's already set aside.\n\nSaba will show you." },
+      "So what if Jordan had one? Picture those same three months again.\n\nThe accident still happens. The bills still come. But Jordan doesn't drop the gym, and he doesn't have to choose.\n\nThat's our idea. A wellbeing allowance. Three hundred dollars a year, on top of the health plan, that can only go to health and wellbeing.\n\nSaba will show you." },
 
     { id: 'demo', who: 'Saba', node: says('Saba', <Demo />), notes:
-      "This is a working prototype, and you can try it too. Scan the code and follow along.\n\nThis is what Jordan's family would see at enrollment. One extra option, the wellbeing allowance. I turn it on, and continue.\n\nNow there's three hundred dollars for the year, and three ways to use it. Jordan wanted to sleep better, so I'll open mental wellbeing and pick the sleep support program.\n\nPaid. Twenty five dollars comes off the balance, and nothing comes out of Jordan's pocket.\n\nTo be clear, this is our concept, not an existing benefit, and the prices are examples." },
+      "In our story, Jordan's mom adds it when she enrolls the family.\n\nThis is a working prototype, and you can try it too.\n\nOne extra option at enrollment, the wellbeing allowance. She turns it on, and continues.\n\nNow Jordan has three hundred dollars for the year, and three ways to use it. He opens physical wellbeing, and picks the gym.\n\nPaid. It comes off the balance, and nothing comes out of his pocket. And the sleep program he gave up? There's room for that too.\n\nTo be clear, this is our concept, not an existing benefit, and the prices are examples." },
 
     { id: 'bets', who: 'Allie', node: says('Allie', <Bets />), notes:
-      "But a good demo isn't evidence. So we made three bets, and we set the bar for each one before we ran it.\n\nBet one. Would people want the choice at all? Five out of five chose money they control over a bundle someone picked for them.\n\nBet two asked what belongs in it. And bet three asked whether people would act on it. We missed that one, and it taught us the most. Derek will take you through both." },
+      "But a good demo isn't evidence. So we made three bets, and we set the bar for each one before we ran it.\n\nBet one. Would people want the choice at all? Five out of five chose money they control over a bundle someone picked for them.\n\nBet two asked what belongs in it. And bet three asked whether people would act on it. We missed that one, and it taught us the most. Derek has both." },
 
     { id: 'chose', who: 'Derek', node: says('Derek', <Chose />), notes:
       "For bet two, we didn't ask people what they'd like. We made them choose between two packages of equal value.\n\nIn round one, dental came first. But dental and vision already come with most plans, so we took both out and ran it again.\n\nRound two is on the right, live. Mental wellbeing and fitness are in front. It's a small sample, mostly twenty one to twenty three year olds, so we read it as a direction, not a ranking.\n\nThat's how a long list became three. Everyday health, which none of the plans we reviewed offers, plus mental and physical wellbeing." },
@@ -790,10 +854,10 @@ const showcase2 = {
       "Bet three is the one we missed. We handed five people our first flyer and started a timer. This is that minute, sped up.\n\nNobody clicked. When we looked again, we saw why. The only button sat below the bottom of the screen.\n\nSo we rebuilt it within the week, and sent it out with nobody there to explain it. The number in the ring is how many people have finished it on their own.\n\nFive people is a small test. But what failed wasn't the idea. It was whether the idea could reach the person." },
 
     { id: 'reach', who: 'Derek', node: says('Derek', <Reach />), notes:
-      "So how does it reach Jordan? Our partners pushed us on exactly this.\n\nJordan is on a parent's plan, so Jordan isn't the one who chooses. That gives us three moments. At open enrollment, the subscriber adds it for the family. After enrollment, it's offered to households with someone eighteen to thirty. And at twenty six, the balance rolls over into their own plan.\n\nRolling over matters to Jordan too. In their words, if money isn't used here, it can roll over to the next.\n\nWe haven't tested these three moments yet." },
+      "So how does it reach Jordan? Our partners pushed us on exactly this.\n\nJordan is on a parent's plan, so Jordan isn't the one who chooses. That gives us three moments. At open enrollment, the subscriber adds it for the family, the way his mom did in our story. After enrollment, it's offered to households with someone eighteen to thirty. And at twenty six, the balance rolls over into his own plan.\n\nIn the real Jordan's words, if money isn't used here, it can roll over to the next.\n\nWe haven't tested these three moments yet." },
 
     { id: 'site', who: 'Saba', node: says('Saba', <Site />), notes:
-      "Everything you've seen today comes from one place. We built our own research site.\n\nIt runs the survey, tracks every step from the flyer to the finish, logs our interviews, and holds the market review.\n\nPoint it at a different question or a different age group, and it runs again. And it stays with our partner." },
+      "Everything you've seen today comes from one place. We built our own research site.\n\nIt runs the survey, tracks every step, logs our interviews, and holds the market review.\n\nPoint it at a different question or a different age group, and it runs again. And it stays with our partner." },
 
     { id: 'next', who: 'Saba', node: says('Saba', <Next />), notes:
       "So what could Kaiser Permanente do next? We recommend piloting a wellbeing allowance with members eighteen to thirty.\n\nFirst, one conversation. Thirty minutes with whoever runs enrollment, and we'll bring the prototype.\n\nThen pilot it at one of those three moments, and set the bar before it starts, the way we did.\n\nAnd let the pilot set the price. We chose not to test it.\n\nThis fits something Kaiser Permanente already believes in, and that's prevention. Supporting people earlier and helping them stay healthy, instead of waiting until they need medical care." },

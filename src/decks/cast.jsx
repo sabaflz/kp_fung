@@ -6,7 +6,8 @@ import { useId } from 'react'
    Ours borrow a few cues from our own photos (hair, what we were wearing) so
    the room can tell who is who. Jordan is drawn on purpose as a single-colour
    stand-in with nothing taken from the real person, because the interview is
-   anonymous.
+   anonymous. Jordan's parent, who only exists in the story we wrote, is a
+   stand-in in a second colour.
 
    Each one is a waist-up figure in a 300 by 320 box. The body runs off the
    bottom of the box, so a figure can stand on the bottom edge of a slide. */
@@ -18,7 +19,20 @@ export const CAST = {
   saba: { skin: '#F4CFB4', shade: '#E4B696', hair: '#B5562B', hairLo: '#B5562B', style: 'bob', body: '#1F2C4D', mouth: '#8A3B2E' },
   derek: { skin: '#D8A57C', shade: '#C28D63', hair: '#241C1A', hairLo: '#241C1A', style: 'curls', body: '#1D2028', mouth: '#6E3327' },
   allie: { skin: '#F1CBAE', shade: '#DFB291', hair: '#5A3824', hairLo: '#A8794F', style: 'long', body: '#202127', mouth: '#8A3B2E' },
-  jordan: { skin: '#D6EAF7', shade: '#B4D7EE', hair: '#00568F', hairLo: '#00568F', style: 'crop', body: '#0078B3', mouth: '#003B71', mono: true },
+  jordan: { skin: '#D6EAF7', shade: '#B4D7EE', hair: '#00568F', hairLo: '#00568F', style: 'crop', body: '#0078B3', mouth: '#003B71', mono: true, eye: '#003B71', cheek: '#92CCF0' },
+  // Jordan's parent in the story we wrote: a stand-in too, in the palette's purple.
+  mom: { skin: '#EAE3F5', shade: '#D3C8E9', hair: '#583985', hairLo: '#583985', style: 'bob', body: '#846EAD', mouth: '#3B2463', mono: true, eye: '#3B2463', cheek: '#BCA9E0' },
+}
+
+const MOUTH = {
+  happy: 'M135 159Q150 173 165 159',
+  worried: 'M137 164Q150 160 163 164',
+  sad: 'M136 168Q150 157 164 168',
+}
+const BROWS = {
+  happy: 'M121 116Q130 111 139 115M161 115Q170 111 179 116',
+  worried: 'M121 117Q131 113 140 111M160 111Q169 113 179 117',
+  sad: 'M121 119Q131 114 140 109M160 109Q169 114 179 119',
 }
 
 function HairBack({ c, fill }) {
@@ -78,6 +92,12 @@ function Outfit({ who, c }) {
       <circle cx="150" cy="248" r="2.6" fill={GOLD} />
     </g>
   )
+  if (who === 'mom') return (
+    <g>
+      <path fill={c.skin} d="M126 229C130 256 170 256 174 229Z" />
+      <path fill="none" stroke={c.hair} strokeWidth="5" strokeLinecap="round" d="M124 230C129 260 171 260 176 230" />
+    </g>
+  )
   return (
     <g>
       <path fill={c.skin} d="M134 229L150 252L166 229Z" />
@@ -95,7 +115,7 @@ const armStyle = (x, deg, up) => ({
 
 /* An arm that only exists while it is up: a wave reaches ear height, and a
    raised hand (`high`) goes above the head. */
-function Arm({ side, up, wave, high, c }) {
+function Arm({ side, up, wave, high, hold, c }) {
   const x = side === 'r' ? 224 : 76
   const len = high ? 126 : 84
   const deg = high ? 167 : 152
@@ -103,18 +123,26 @@ function Arm({ side, up, wave, high, c }) {
     <g style={armStyle(x, side === 'r' ? -deg : deg, up)}>
       <g className={wave && up ? `cast-wave-${side}` : undefined} style={{ transformOrigin: `${x}px 252px` }}>
         <rect x={x - 16} y="246" width="32" height={len - 4} rx="16" fill={c.body} />
+        {hold === 'weight' && (
+          <g fill="#1C2333">
+            <rect x={x - 34} y={252 + len - 7} width="68" height="10" rx="5" />
+            <rect x={x - 46} y={252 + len - 22} width="14" height="40" rx="5" />
+            <rect x={x + 32} y={252 + len - 22} width="14" height="40" rx="5" />
+          </g>
+        )}
         <circle cx={x} cy={252 + len - 2} r="15" fill={c.skin} />
       </g>
     </g>
   )
 }
 
-function Figure({ who, raise, wave, high, prop, look = 0, delay = 0 }) {
+function Figure({ who, raise, wave, high, hold, mood = 'happy', prop, look = 0, delay = 0 }) {
   const c = CAST[who] || CAST.jordan
   const gid = `cast${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const hairFill = c.hairLo !== c.hair ? `url(#${gid})` : c.hair
   const bob = { animationDelay: `${delay}s` }
-  const eye = c.mono ? '#003B71' : DARK
+  const eye = c.eye || DARK
+  const cheek = c.cheek || '#EE8672'
   return (
     <>
       {c.hairLo !== c.hair && (
@@ -125,8 +153,8 @@ function Figure({ who, raise, wave, high, prop, look = 0, delay = 0 }) {
         </defs>
       )}
       <g className="cast-bob" style={bob}><HairBack c={c} fill={hairFill} /></g>
-      <Arm side="l" up={raise === 'l'} wave={wave} high={high} c={c} />
-      <Arm side="r" up={raise === 'r'} wave={wave} high={high} c={c} />
+      <Arm side="l" up={raise === 'l'} wave={wave} high={high} hold={hold} c={c} />
+      <Arm side="r" up={raise === 'r'} wave={wave} high={high} hold={hold} c={c} />
       {who === 'jordan' && <path fill="#00639A" d="M102 238C92 196 208 196 198 238C182 254 118 254 102 238Z" />}
       <rect x="134" y="176" width="32" height="62" rx="14" fill={c.shade} />
       <path fill={c.body} d="M54 344C54 266 80 234 126 228L174 228C220 234 246 266 246 344Z" />
@@ -142,9 +170,9 @@ function Figure({ who, raise, wave, high, prop, look = 0, delay = 0 }) {
         <circle cx="203" cy="134" r="9" fill={c.shade} />
         <path fill={c.skin} d="M98 118C98 70 202 70 202 118C202 162 180 188 150 188C120 188 98 162 98 118Z" />
         <HairFront c={c} fill={c.hair} />
-        <circle cx="118" cy="151" r="9" fill={c.mono ? '#92CCF0' : '#EE8672'} opacity={c.mono ? 0.55 : 0.26} />
-        <circle cx="182" cy="151" r="9" fill={c.mono ? '#92CCF0' : '#EE8672'} opacity={c.mono ? 0.55 : 0.26} />
-        <path fill="none" stroke={c.hair} strokeWidth="3.2" strokeLinecap="round" d="M121 116Q130 111 139 115M161 115Q170 111 179 116" />
+        <circle cx="118" cy="151" r="9" fill={cheek} opacity={c.mono ? 0.55 : 0.26} />
+        <circle cx="182" cy="151" r="9" fill={cheek} opacity={c.mono ? 0.55 : 0.26} />
+        <path fill="none" stroke={c.hair} strokeWidth="3.2" strokeLinecap="round" d={BROWS[mood] || BROWS.happy} />
         <g className="cast-eye" style={{ animationDelay: `${delay + 1.2}s` }}>
           <ellipse cx={130 + look * 2.2} cy="131" rx="5" ry="6.4" fill={eye} />
           <ellipse cx={170 + look * 2.2} cy="131" rx="5" ry="6.4" fill={eye} />
@@ -156,7 +184,7 @@ function Figure({ who, raise, wave, high, prop, look = 0, delay = 0 }) {
             <path d="M139 174Q150 181 161 174Q160 187 150 188Q140 187 139 174Z" />
           </g>
         )}
-        <path fill="none" stroke={c.mouth} strokeWidth="3.4" strokeLinecap="round" d="M135 159Q150 173 165 159" />
+        <path fill="none" stroke={c.mouth} strokeWidth="3.4" strokeLinecap="round" d={MOUTH[mood] || MOUTH.happy} />
         {(who === 'saba' || who === 'derek') && (
           <g fill={who === 'saba' ? GOLD : '#EEF2F7'}><circle cx="96" cy="145" r="2.6" /><circle cx="204" cy="145" r="2.6" /></g>
         )}
@@ -174,10 +202,10 @@ function Figure({ who, raise, wave, high, prop, look = 0, delay = 0 }) {
 }
 
 /* A character from the waist up. `w` is the width in slide pixels. */
-export function Person({ who, w = 240, raise, wave = false, high = false, prop, look = 0, delay = 0, style }) {
+export function Person({ who, w = 240, raise, wave = false, high = false, hold, mood, prop, look = 0, delay = 0, style }) {
   return (
     <svg className="cast" viewBox="0 0 300 320" width={w} height={Math.round(w * 320 / 300)} aria-hidden="true" style={{ display: 'block', flex: 'none', ...style }}>
-      <Figure who={who} raise={raise} wave={wave} high={high} prop={prop} look={look} delay={delay} />
+      <Figure who={who} raise={raise} wave={wave} high={high} hold={hold} mood={mood} prop={prop} look={look} delay={delay} />
     </svg>
   )
 }
