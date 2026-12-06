@@ -209,7 +209,7 @@ const showcase = {
     { id: 'demo', who: 'Saba', node: <Demo />, notes:
       "So we built a prototype, and I'll show you live.\n\nThis is what you'd see at enrollment. There's one extra option, the wellbeing allowance. I turn it on, and continue.\n\nNow I have three hundred dollars for the year and three ways to use it. We kept it to three on purpose, because more choices don't make it easier to choose.\n\nLet's say I want a yoga class. I pick it, and pay with the allowance. Twenty two dollars comes out of my balance, and I pay nothing myself." },
 
-    { id: 'tests', who: 'Derek', node: P.S6, notes:
+    { id: 'tests', who: 'Derek', node: <P.ProofSlide t3="people were handed our first flyer and **none clicked in the first minute**. The page was the problem, so we rebuilt it within the week. The next two slides show it." />, notes:
       "But a good idea isn't evidence. So we ran three tests, and set the bar for each one first.\n\nWould people want the choice? Five out of five chose money they control over a fixed bundle.\n\nWhich benefits belong in it? That's the survey you just heard about, thirty one responses across two rounds.\n\nAnd would people actually act on it? That one taught us the most." },
 
     { id: 'flyer', who: 'Allie', node: <Flyer />, notes:

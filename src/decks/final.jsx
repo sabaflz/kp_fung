@@ -327,7 +327,10 @@ const Bet = ({ k, ico, lab, n, t, c, t4 }) => (
     <p style={{ fontSize: 18.5, lineHeight: 1.42, color: '#16233E', margin: 0 }}><T p={t4 ? `p4.t${k}` : `p.t${k}`} b="#003087">{t}</T></p>
   </div>
 )
-function ProofSlide() {
+/* The third card's wording can be set per deck. The path stays p4.t3, so text
+   saved on a deck still follows the card. */
+const T3 = 'people were handed our first flyer and **none clicked**. The page was the problem, so we rebuilt it within the week. The next two slides show it.'
+function ProofSlide({ t3 = T3 }) {
   const { r1, r2 } = useProof()
   const people = r1.n + r2.n
   return (
@@ -340,7 +343,7 @@ function ProofSlide() {
         <Bet k="2" ico="bars" lab="Bet 2 · What goes in it?" c="#003087" n={people || '–'}
           t="young adults each made **ten trade-offs** between two packages of equal value. That ranked the benefits without asking anyone what they would pay." />
         <Bet k="3" ico="fix" lab="Bet 3 · Will they act on it?" c="#B45309" n={<T p="p4.n3">5 watched</T>}
-          t4 t="people were handed our first flyer and **none clicked**. The page was the problem, so we rebuilt it within the week. The next two slides show it." />
+          t4 t={t3} />
       </div>
       <div style={{ background: '#003087', borderRadius: 12, padding: '14px 24px' }}>
         <p style={{ fontSize: 19, lineHeight: 1.4, color: '#FFFFFF', margin: 0 }}>
@@ -600,6 +603,6 @@ const final = {
 }
 
 /* Pieces the shorter mock-pitch deck reuses, so the two cannot drift apart. */
-export const PARTS = { S1, S2, S4, S6, SF2, S9, Shot, Missed, useProof, Point, Head, TRY_QR, base, card, tag, NAVY, SERIF, BAR }
+export const PARTS = { S1, S2, S4, S6, ProofSlide, SF2, S9, Shot, Missed, useProof, Point, Head, TRY_QR, base, card, tag, NAVY, SERIF, BAR }
 
 export default final
