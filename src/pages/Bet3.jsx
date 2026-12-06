@@ -474,7 +474,7 @@ export default function Bet3() {
           <li>The <b>$300</b> is the same assumed value we used in Bets #1 and #2. It is not a costed number.</li>
           <li>There is <b>no price</b> on it, on purpose. Asking people what they would pay is a leading question, and the benefits are not final yet.</li>
           <li>The <b>three benefits</b> are fixed for now: everyday health first, then mental and physical wellbeing. The survey decides what else joins them.</li>
-          <li>The <b>bullet points</b> under each benefit describe what a member would get in plain words. They still need real limits from KP.</li>
+          <li>The <b>bullet points</b> under each benefit describe what a member would get in plain words. They are placeholders, not agreed limits.</li>
         </ul>
         <div className="b3-links">
           <Link className="btn ghost sm" to="/presentations">All presentations</Link>
