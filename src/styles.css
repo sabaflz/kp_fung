@@ -1329,6 +1329,10 @@ div.pt-tile-open{cursor:default}
 /* A page shown inside a slide (?embed=1): the page only, no navigation. */
 .layout.embed .sidebar,.layout.embed .topbar2,.layout.embed .nav-scrim{display:none}
 .layout.embed .main-inner{padding-top:18px}
+/* Nothing that leads out of the page either. Inside a slide, the strip of
+   bets, the footer and any link to a deck would load the rest of the site
+   (or a deck inside a deck) in the middle of someone's presentation. */
+.layout.embed .betnav,.layout.embed footer.foot,.layout.embed a[href^="/present"]{display:none}
 
 /* The prototype driven by hand inside a slide. */
 .pt-hands{position:relative}
