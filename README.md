@@ -71,8 +71,10 @@ data without being able to change anything:
    calling `is_team()`. The SQL Editor has nobody signed in, so `auth.jwt()` is
    NULL there and `is_team()` returns false however correct the list is. The
    verification queries at the bottom of `supabase_access.sql` do this properly.
-2. **Give the viewer a clean view (app).** Add the viewer's exact sign-in email to
-   `VIEWER_EMAILS` in `src/lib/team.js` and redeploy. They will land on the Dashboard
+2. **Give the viewer a clean view (app).** Run
+   `node scripts/role-key.mjs their@email.com` with the viewer's exact sign-in email,
+   add the key it prints to `VIEWER_KEYS` in `src/lib/team.js`, and redeploy. The file
+   holds keys, never addresses, because the site's JavaScript is public. They will land on the Dashboard
    and see the Survey and Interviews as read-only, with the interviewing tools and
    edit buttons hidden.
 3. **Share the URL.** The viewer opens the Vercel link and signs in with that email.

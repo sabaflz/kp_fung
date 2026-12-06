@@ -54,7 +54,7 @@ function MeetingForm({ initial, onSave, onCancel, busy }) {
       </div>
       <div className="field">
         <label htmlFor="mt-att">Who was there</label>
-        <input id="mt-att" className="inp" placeholder="Sheila, Amy, Tamer, and the team" value={f.attendees || ''} onChange={set('attendees')} />
+        <input id="mt-att" className="inp" placeholder="The partners and the team" value={f.attendees || ''} onChange={set('attendees')} />
       </div>
       <div className="field">
         <label htmlFor="mt-sum">What was discussed</label>
