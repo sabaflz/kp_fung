@@ -6,16 +6,10 @@ import { BETS } from '../data/bets.js'
 import { R2_BY_ID, analyzeResponses } from '../data/packages.js'
 import BenefitIcon from '../components/BenefitIcon.jsx'
 
-/* The page a partner lands on. It has to say where the project is today
-   without anyone narrating, so the status is written by hand (NOW, below) and
-   only the numbers are live. The old "current best guess" was computed from
-   round 1 alone and could still show dental or vision after both were dropped. */
-
-const NOW = [
-  ['What we learned', 'Our first sessions showed the flyer read as a printed poster: people could not see there was a button to press. A layout problem, and one we could fix.', '/bets/3', 'Read Bet #3'],
-  ['What we changed', 'Dental and vision are out. The flyer leads with everyday health, fits one screen, and every benefit can be tapped.', '/offer?test=1', 'See the flyer'],
-  ['Testing now', 'A second survey round with seven benefits, and next, cards handed to people who have never met us, so we can see who finishes it alone.', '/present/nov20', 'This week\u2019s deck'],
-]
+/* The page a partner lands on. It has to say where the project landed without
+   anyone narrating, so the recommendation is written by hand, in the words of
+   the showcase deck, and only the numbers are live. Which benefit leads is
+   never written here: the chart below says it from the data. */
 
 function useRound2() {
   const [rows, setRows] = useState([])
@@ -45,17 +39,22 @@ export default function Goal() {
       </div>
 
       <div>
-        <div className="eyebrow">Where we are now</div>
-        <div className="goal-now">
-          {NOW.map(([k, text, to, label]) => (
-            <div key={k} className="goal-now-card">
-              <span className="goal-now-k">{k}</span>
-              <p>{text}</p>
-              {to.startsWith('/offer')
-                ? <a className="btn ghost sm" href={to} target="_blank" rel="noreferrer">{label}</a>
-                : <Link className="btn ghost sm" to={to}>{label}</Link>}
-            </div>
-          ))}
+        <div className="eyebrow">Where we landed</div>
+        <div className="goal-rec">
+          <span className="goal-rec-k">Our recommendation</span>
+          <h2>Pilot the wellbeing allowance with members 18 to 30.</h2>
+          <p>
+            A set amount each year, on top of the health plan, that can only be spent on health and wellbeing. We
+            tested it at $300, with three ways to spend it: everyday health, mental wellbeing and physical wellbeing.
+          </p>
+          <p>
+            Offer it at enrollment, let members use it, and learn from what they do. We leave price to the pilot,
+            because we chose not to test it.
+          </p>
+          <div className="goal-rec-links">
+            <Link className="btn sm" to="/present/showcase">See the showcase deck</Link>
+            <Link className="btn ghost sm" to="/prototype">Try the prototype</Link>
+          </div>
         </div>
       </div>
 

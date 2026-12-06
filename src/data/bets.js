@@ -27,12 +27,14 @@ export const BETS = [
     title: 'Which benefits win head-to-head',
     status: 'Collecting',
     summary:
-      'A choice survey that puts benefits head to head, so each one earns a clean win rate. Round 2, without dental and vision, is collecting now.',
+      'A choice survey that puts benefits head to head, so each one earns a clean win rate. Round 1 put dental first. Round 2, without dental and vision, ranks seven benefits.',
     live: true,
     hypothesis:
       'Across a short balanced choice survey, one or two benefits will win a majority of their head-to-head matchups consistently enough to name one strongest package.',
-    result: '',
-    learning: '',
+    result:
+      'Each person made ten trade-offs between two packages of equal value, which ranked the benefits without asking anyone what they would pay. In round 1, dental came first. Dental and vision are already offered almost everywhere, so we took them out and ran a second round with seven benefits. The round 2 ranking is live on this bet\u2019s page.',
+    learning:
+      'A supplemental benefit should add something, not repeat it. That is why dental and vision came out, even with dental leading round 1. The survey also taught us what the flyer did: the first version showed benefit names only and people asked what they meant. We added a plain description to each one, and the questions stopped.',
     links: [
       { label: 'Present Bet #2', to: '/present/bet2', primary: true },
       { label: 'Open live results', to: '/bets/2' },
@@ -45,14 +47,14 @@ export const BETS = [
     title: 'Does the flyer make people act',
     status: 'Bar not met',
     summary:
-      'Five sessions showed the first flyer read as a printed poster and hid its own button. We rebuilt it that week, and the next test measures the same step with strangers.',
+      'Five sessions showed the first flyer read as a printed poster and hid its own button. We rebuilt it that week and sent it out with nobody there to explain it.',
     hypothesis:
       'Shown the flyer with a clear next step, at least 4 of 5 bullseye users will click through to find out more within one minute, without being prompted.',
     // Learning first, the record second: the problem this bet exposed is fixed.
     learning:
-      'People read the first flyer the way you read a poster on a wall. Its one button sat below the bottom of the screen, so most never saw there was anything to press. That is a layout problem, and the sessions never really got to test the offer itself. The flyer now fits one screen, has one clear button, and every benefit can be tapped. The next test measures the same step with people who have never met us.',
+      'People read the first flyer the way you read a poster on a wall. Its one button sat below the bottom of the screen, so most never saw there was anything to press. That is a layout problem, and the sessions never really got to test the offer itself. The flyer now fits one screen, has one clear button, and every benefit can be tapped. We then sent it out with nobody there to explain it. How many went all the way through on their own is counted live on this bet\u2019s page, under What people did. Both times, in the flyer and in the survey, the idea was not the problem. The design was.',
     result:
-      'Our bar was 4 of 5 clicking through on their own within a minute, and none did. One found the button without help after about a minute and a half, two went to the page once it was pointed out, and two stayed on the flyer.',
+      'Our bar was 4 of 5 clicking through on their own within a minute, and none did. One found the button without help after about a minute and a half, two went to the page once it was pointed out, and two stayed on the flyer. The rebuilt flyer then went out with nobody there to explain it. That second track is reported separately and is not held to this bar.',
     links: [
       { label: 'Present this update', to: '/present/nov20', primary: true },
       { label: 'The plan, before it ran', to: '/present/bet3' },
