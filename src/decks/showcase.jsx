@@ -51,14 +51,14 @@ function Journey() {
       <Head eyp="j.ey" ey="How we got here" hp="j.h2" h="From a long list of benefits to three, one test at a time." />
       <div style={{ display: 'flex', gap: 12, alignItems: 'stretch', flex: 1 }}>
         <Stage k="1" big={n(counts.interviews)} lab="interviews" h="What gets in the way?" p="Cost, and not knowing what a plan already covers." />
-        <Stage k="2" big={n(r1.n)} lab="survey, round 1" h="Dental came first" p="But most plans already cover dental and vision. People did not know." />
+        <Stage k="2" big={n(r1.n)} lab="survey, round 1" h="Dental came first" p="But dental and vision are already offered almost everywhere." />
         <Stage k="3" big="2" lab="benefits removed" h="So we took them out" p="A supplemental benefit should add something, not repeat it." />
         <Stage k="4" hot big={n(r2.n)} lab="survey, round 2" h="Wellbeing led" p="Mental and physical wellbeing came out on top." />
       </div>
       <div style={{ ...card, flexDirection: 'row', alignItems: 'center', gap: 14, padding: '16px 22px', flexWrap: 'wrap' }}>
         <span style={tag('#0067A8')}><T p="j.rl">Where it landed</T></span>
         {/* Everyday health is the lead idea, so it is listed first. The keys stay as they were so saved text follows its chip. */}
-        <Chip k="3" t="Everyday health · no competitor offers it" c="#003087" bg="#E7EEF9" />
+        <Chip k="3" t="Everyday health · in no plan we reviewed" c="#003087" bg="#E7EEF9" />
         <Chip k="1" t="Mental wellbeing" c="#FFFFFF" bg="#003087" />
         <Chip k="2" t="Physical wellbeing" c="#FFFFFF" bg="#003087" />
         <Chip k="4" t="Next to add: skin care, what Jordan needed" c="#166534" bg="#E4F3E9" />
@@ -72,17 +72,17 @@ const PLANS = ['Oscar', 'UnitedHealthcare', 'Aetna', 'Anthem', 'Cigna', 'Blue Sh
 const Market = () => (
   <div style={{ ...base('#F5F4F0', '#4A5568'), gap: 16 }}>
     {BAR}
-    <Head eyp="mk.ey" ey="What is already out there" hp="mk.h2" h="Members over 65 already get an allowance. Members our age do not." />
+    <Head eyp="mk.ey" ey="What is already out there" hp="mk.h2" h="Most members over 65 already get an allowance. Members our age do not." />
     <div style={{ display: 'flex', gap: 16, flex: 1 }}>
       <div style={{ ...card, flex: 1.1, padding: '22px 24px', gap: 12 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
           <span style={{ fontFamily: SERIF, fontSize: 78, fontWeight: 600, lineHeight: 1, color: '#003087', whiteSpace: 'nowrap', flex: 'none' }}><T p="mk.n">0 of 10</T></span>
-          <span style={{ fontSize: 20, lineHeight: 1.3, color: '#16233E', fontWeight: 600 }}><T p="mk.nl">plans we reviewed build a package for 18 to 30 year olds</T></span>
+          <span style={{ fontSize: 20, lineHeight: 1.3, color: '#16233E', fontWeight: 600 }}><T p="mk.nl">offerings we reviewed are built for 18 to 30 year olds</T></span>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
           {PLANS.map((x) => (<span key={x} style={{ border: '1px solid #D5DAE3', borderRadius: 999, padding: '5px 12px', fontSize: 14.5, color: '#5B6678', fontWeight: 600 }}>{x}</span>))}
         </div>
-        <p style={{ fontSize: 16.5, lineHeight: 1.4, color: '#5B6678', margin: 'auto 0 0' }}><T p="mk.f">Five national plans and five in California. What they offer young adults is mostly discount portals and apps.</T></p>
+        <p style={{ fontSize: 16.5, lineHeight: 1.4, color: '#5B6678', margin: 'auto 0 0' }}><T p="mk.f">Five national and five in California, from eight insurers. What they offer young adults is mostly discount portals and apps.</T></p>
       </div>
       <div style={{ flex: 1, background: NAVY, borderRadius: 16, padding: '22px 26px', display: 'flex', flexDirection: 'column', gap: 14 }}>
         <span style={tag('#8FC3F2')}><T p="mk.ml">Medicare Advantage, for comparison</T></span>
@@ -94,7 +94,7 @@ const Market = () => (
           <span style={{ fontFamily: SERIF, fontSize: 64, fontWeight: 600, lineHeight: 1, color: '#8FC3F2' }}><T p="mk.m2">$300</T></span>
           <span style={{ fontSize: 18, lineHeight: 1.3, color: '#D6E4F7' }}><T p="mk.m2l">a year is the same idea, reimagined for the next generation</T></span>
         </div>
-        <span style={{ fontSize: 13.5, color: '#8FA6C6', marginTop: 'auto' }}><T p="mk.src">Our market review, October 2026. Sources are listed on our research site.</T></span>
+        <span style={{ fontSize: 13.5, color: '#8FA6C6', marginTop: 'auto' }}><T p="mk.src">KFF 2026 (66% of plans) and Milliman 2026 (about $23 a month). Full source list on our research site.</T></span>
       </div>
     </div>
   </div>
@@ -106,7 +106,7 @@ const Tool = () => (
     <div style={{ flex: 'none', width: 400, display: 'flex', flexDirection: 'column', gap: 14, justifyContent: 'center' }}>
       <span style={navyTag}><T p="tl.ey">The tool behind every number</T></span>
       <h2 style={{ fontFamily: SERIF, fontSize: 40, fontWeight: 600, lineHeight: 1.08, color: '#FFFFFF', margin: 0 }}><T p="tl.h2">We built our own research site, and it stays with our partner.</T></h2>
-      {[['Choice survey', 'Ranks any set of benefits head to head.'], ['Live results', 'Every answer and every step, as it happens.'], ['Interview log', 'Question sets, quotes and follow-ups in one place.'], ['Market review', 'What ten plans offer, side by side.']].map(([h, p], i) => (
+      {[['Choice survey', 'Ranks any set of benefits head to head.'], ['Live results', 'Every answer and every step, as it happens.'], ['Interview log', 'Question sets, quotes and follow-ups in one place.'], ['Market review', 'What ten insurer offerings include, side by side.']].map(([h, p], i) => (
         <div key={h} style={{ display: 'flex', gap: 12, alignItems: 'baseline' }}>
           <span style={{ width: 9, height: 9, borderRadius: '50%', background: '#8FC3F2', flex: 'none', transform: 'translateY(-2px)' }} />
           <p style={{ fontSize: 18.5, lineHeight: 1.36, color: '#D6E4F7', margin: 0 }}><b style={{ color: '#FFFFFF' }}><T p={`tl.h${i}`}>{h}</T></b> <T p={`tl.p${i}`}>{p}</T></p>
@@ -198,10 +198,10 @@ const showcase = {
       "And Jordan isn't alone. Four in ten adults under thirty skipped or put off care they needed last year because of cost.\n\nWhat stuck with us is that Jordan actually had insurance. Having coverage doesn't mean you feel like you can afford to use it.\n\nSo we asked: what if some money was already set aside, just for their wellbeing?" },
 
     { id: 'journey', who: 'Allie', node: <Journey />, notes:
-      "Getting to that idea took most of the semester. We started with sixteen interviews and a long list of possible benefits.\n\nOur first survey had people choose between packages, and dental came out on top. But dental and vision are things most plans already cover. People just didn't know that. So we took them out and ran a second round.\n\nThis time, mental and physical wellbeing led. We kept everyday health, because it's the one thing no competitor offers. And the next benefit people would add is skin care, which is exactly what Jordan needed." },
+      "Getting to that idea took most of the semester. We started with sixteen interviews and a long list of possible benefits.\n\nOur first survey had people choose between packages, and dental came out on top. But dental and vision are already offered almost everywhere, and they wouldn't set our idea apart. So we took them out and ran a second round.\n\nThis time, mental and physical wellbeing led. We kept everyday health, because none of the plans we reviewed offers it. And the next benefit people would add is skin care, which is exactly what Jordan needed." },
 
     { id: 'market', who: 'Derek', node: <Market />, notes:
-      "We also looked at what's already out there. We reviewed ten plans, five national and five in California. Not one builds a package for people our age.\n\nMeanwhile, members over sixty five already get something like this. Most Medicare Advantage plans include an over the counter allowance of about two hundred seventy six dollars a year.\n\nSo our idea isn't new to health plans. It's new to our generation." },
+      "We also looked at what's already out there. We reviewed ten offerings, five national and five in California. Not one is built for people our age.\n\nMeanwhile, most members over sixty five already get something like this. About two thirds of Medicare Advantage plans include an over the counter allowance, worth about two hundred seventy six dollars a year.\n\nSo our idea isn't new to health plans. It's new to our generation." },
 
     { id: 'idea', who: 'Allie', node: P.S4, notes:
       "Here's the idea. Picture the 24th of the month. Rent went out last week.\n\nToday, a doctor's visit or a gym membership comes out of the same money as rent and food, so most of the time, health loses.\n\nNow the same day with a wellbeing allowance: three hundred dollars a year, on top of your health plan, that can only be spent on your health and wellbeing. Nothing competes with it." },
@@ -213,7 +213,7 @@ const showcase = {
       "But a good idea isn't evidence. So we ran three tests, and set the bar for each one first.\n\nWould people want the choice? Five out of five chose money they control over a fixed bundle.\n\nWhich benefits belong in it? That's the survey you just heard about, thirty one responses across two rounds.\n\nAnd would people actually act on it? That one taught us the most." },
 
     { id: 'flyer', who: 'Allie', node: <Flyer />, notes:
-      "We made a flyer and showed it to five people. Nobody clicked, and when we looked again we saw why. The only button sat below the bottom of the screen.\n\nSo we rebuilt it, and sent it out with nobody there to explain it. The number in green is how many people went all the way through on their own.\n\nWe saw the same thing in our survey. Both times, the idea wasn't the problem. The design was." },
+      "We made a flyer and showed it to five people. Nobody clicked in the first minute, and when we looked again we saw why. The only button sat below the bottom of the screen.\n\nSo we rebuilt it, and sent it out with nobody there to explain it. The number in green is how many people went all the way through on their own.\n\nWe saw the same thing in our survey. Both times, the idea wasn't the problem. The design was." },
 
     { id: 'tool', who: 'Saba', node: <Tool />, notes:
       "Everything you've seen comes from one place. We built our own research site.\n\nIt runs the survey, tracks every step people take from the flyer to the finish, logs our interviews, and holds the market review. What's on the right is the real thing, updating live.\n\nAnd it's not tied to this project. Point it at a different question or a different age group, and it runs again. It stays with our partner." },
