@@ -394,6 +394,9 @@ export default function Bet3() {
     const total = { saw: sum('saw'), tapped: sum('tapped'), within60: sum('within60'), started: sum('started'), done: sum('done'), email: emailCount, last: rows.map((r) => r.last).sort().pop() || '' }
     return { rows: [...supervised, ...links], supervised, links, total }
   }, [funnel, journeys, interest, emailCount])
+  // The slides count finishes that came through a link we sent: no bare
+  // visits, no test tag, no supervised session. Same rule here.
+  const fromLinks = bySource.links.filter((r) => r.source !== 'direct' && r.source !== 'test').reduce((t, r) => t + r.done, 0)
 
   // One link the team sends: who it is for, the address, and the two buttons.
   // A list, not a table, so on a phone the address gets the full width and
@@ -525,13 +528,13 @@ export default function Bet3() {
               ['Saw the page', funnel.visits, null],
               ['Took a next step', funnel.clicked, funnel.visits],
               ['Started the survey', bySource.total.started, null],
-              ['Finished all ten picks', bySource.total.done, null],
+              ['Finished all ten picks', bySource.total.done, null, `${fromLinks} from a link we sent`],
               ['Left an email', emailCount, funnel.visits],
-            ].map(([label, n, of]) => (
+            ].map(([label, n, of, sub]) => (
               <div key={label} className="b3-step">
                 <span className="b3-step-n">{n}</span>
                 <span className="b3-step-l">{label}</span>
-                {of ? <span className="b3-step-p">{Math.round((n / of) * 100)}% of page visits</span> : <span className="b3-step-p">&nbsp;</span>}
+                {of ? <span className="b3-step-p">{Math.round((n / of) * 100)}% of page visits</span> : <span className="b3-step-p">{sub || '\u00a0'}</span>}
               </div>
             ))}
           </div>

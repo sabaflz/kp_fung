@@ -1,4 +1,4 @@
-import { T } from './content.jsx'
+import { T, useDeckContent } from './content.jsx'
 import { useFindings } from '../lib/findings.js'
 import { PARTS as P } from './final.jsx'
 import { MOCK_PARTS as M } from './mock.jsx'
@@ -57,9 +57,10 @@ function Journey() {
       </div>
       <div style={{ ...card, flexDirection: 'row', alignItems: 'center', gap: 14, padding: '16px 22px', flexWrap: 'wrap' }}>
         <span style={tag('#0067A8')}><T p="j.rl">Where it landed</T></span>
+        {/* Everyday health is the lead idea, so it is listed first. The keys stay as they were so saved text follows its chip. */}
+        <Chip k="3" t="Everyday health · no competitor offers it" c="#003087" bg="#E7EEF9" />
         <Chip k="1" t="Mental wellbeing" c="#FFFFFF" bg="#003087" />
         <Chip k="2" t="Physical wellbeing" c="#FFFFFF" bg="#003087" />
-        <Chip k="3" t="Everyday health · no competitor offers it" c="#003087" bg="#E7EEF9" />
         <Chip k="4" t="Next to add: skin care, what Jordan needed" c="#166534" bg="#E4F3E9" />
       </div>
     </div>
@@ -147,12 +148,18 @@ const Reach = () => (
 )
 
 /* 13 · The team. Stays up for questions. Names and links are editable. */
+const LINK_TO_FILL = 'linkedin.com/in/…'
 const PEOPLE = [
-  ['Saba Feilizadeh', 'Computer Science', 'linkedin.com/in/…'],
-  ['Derek Hernandez Alonso', 'Integrative Biology', 'linkedin.com/in/…'],
-  ['Alexandra Arcaro', 'Neuroscience · Public Policy minor', 'linkedin.com/in/…'],
+  ['Saba Feilizadeh', 'Computer Science', LINK_TO_FILL],
+  ['Derek Hernandez Alonso', 'Integrative Biology', LINK_TO_FILL],
+  ['Alexandra Arcaro', 'Neuroscience · Public Policy minor', LINK_TO_FILL],
 ]
-const Team = () => (
+const Team = () => {
+  // A link line shows once someone has typed a real one through Edit text.
+  // Until then it is left off the slide; it is always there while editing.
+  const { overrides, editing } = useDeckContent()
+  const hasLink = (i) => { const v = String(overrides?.[`tm.k${i}`] ?? LINK_TO_FILL).trim(); return v !== '' && v !== LINK_TO_FILL }
+  return (
   <div style={{ ...base(NAVY, '#EEF3FA'), padding: '64px 80px', gap: 0, justifyContent: 'space-between' }}>
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       <span style={navyTag}><T p="tm.ey">Thank you</T></span>
@@ -165,12 +172,13 @@ const Team = () => (
           <span style={{ width: 62, height: 62, borderRadius: '50%', background: '#1D3A6E', display: 'grid', placeItems: 'center', fontFamily: SERIF, fontSize: 26, fontWeight: 600, color: '#8FC3F2' }}>{name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
           <p style={{ fontFamily: SERIF, fontSize: 28, fontWeight: 600, lineHeight: 1.12, color: '#FFFFFF', margin: 0 }}><T p={`tm.n${i}`}>{name}</T></p>
           <p style={{ fontSize: 17.5, color: '#AEC2DD', margin: 0 }}><T p={`tm.s${i}`}>{study}</T></p>
-          <p style={{ fontSize: 16.5, color: '#8FC3F2', margin: 0, fontWeight: 600, overflowWrap: 'anywhere' }}><T p={`tm.k${i}`}>{link}</T></p>
+          {(editing || hasLink(i)) && <p style={{ fontSize: 16.5, color: '#8FC3F2', margin: 0, fontWeight: 600, overflowWrap: 'anywhere' }}><T p={`tm.k${i}`}>{link}</T></p>}
         </div>
       ))}
     </div>
   </div>
-)
+  )
+}
 
 const showcase = {
   id: 'showcase',
