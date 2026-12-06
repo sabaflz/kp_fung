@@ -5,7 +5,7 @@ import { BENEFIT_BY_ID as R1_BY_ID, R2_BY_ID, benefitsFor, rowRound, tallyRespon
 import BenefitIcon from '../components/BenefitIcon.jsx'
 import { copyText, useToast } from '../components/ui.jsx'
 import { useAuth } from '../lib/auth.jsx'
-import { isOwner } from '../lib/team.js'
+import { isOwner, isViewer } from '../lib/team.js'
 import { SURVEY_LINK } from '../lib/site.js'
 
 function fmtWhen(iso) {
@@ -30,6 +30,8 @@ export default function Bet2({ embedded = false }) {
   const toast = useToast()
   const { session } = useAuth()
   const owner = isOwner(session?.user?.email || '')
+  // True for an invited viewer and for any page shown inside a slide (?embed=1).
+  const readOnly = isViewer(session?.user?.email || '')
   // Opens on the bullseye. "Everyone" is one click away, and the toggle says so.
   const [bullseyeOnly, setBullseyeOnly] = useState(true)
   // Round 1 is the original six, with dental and vision. Round 2 (from Nov 16)
@@ -195,7 +197,11 @@ export default function Bet2({ embedded = false }) {
     }
     return [...seen]
   }, [followups])
-  const anyEmails = interestEmails.length > 0
+  // Addresses are for the team, at their own desk. A viewer never receives
+  // them from the database, and a page inside a slide is on a projector, so
+  // neither is offered the control that reveals them. This is a second lock:
+  // the database rule in supabase_access.sql is the first.
+  const anyEmails = interestEmails.length > 0 && !readOnly
 
   return (
     <div className="b2">
@@ -610,7 +616,7 @@ export default function Bet2({ embedded = false }) {
                                 <dd>{fu.enabler} <span className="b2-mask">(earlier version of the question)</span></dd>
                               </>
                             )}
-                            {fu.wants_results && fu.email && (
+                            {fu.wants_results && fu.email && anyEmails && (
                               <>
                                 <dt>Email</dt>
                                 <dd>

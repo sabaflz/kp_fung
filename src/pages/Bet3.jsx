@@ -551,7 +551,8 @@ export default function Bet3() {
             step, so someone who opens three sections is still one person who took a next step.
           </p>
 
-          {interest && interest.count > 0 && (
+          {/* Team only, and never inside a slide: this list is addresses. */}
+          {interest && interest.count > 0 && !readOnly && (
             <details className="b3-list">
               <summary>
                 Interest list: {interest.count} {interest.count === 1 ? 'email' : 'emails'}
