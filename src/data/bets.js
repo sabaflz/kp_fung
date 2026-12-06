@@ -25,7 +25,7 @@ export const BETS = [
     id: 2,
     week: 'Bet #2',
     title: 'Which benefits win head-to-head',
-    status: 'Collecting',
+    status: 'Closed',
     summary:
       'A choice survey that puts benefits head to head, so each one earns a clean win rate. Round 1 put dental first. Round 2, without dental and vision, ranks seven benefits.',
     live: true,
