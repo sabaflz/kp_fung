@@ -9,7 +9,7 @@ import { BETS_BY_ID } from '../data/bets.js'
 const BET3 = BETS_BY_ID[3]
 import { BENEFIT_BY_ID, SURVEY_BENEFITS, analyzeResponses } from '../data/packages.js'
 import BenefitIcon from '../components/BenefitIcon.jsx'
-import { PUBLIC_HOST } from '../lib/site.js'
+import { PUBLIC_HOST, SURVEY_LINK } from '../lib/site.js'
 
 /* Bet #3: a concept flyer for the package the survey is pointing at.
 
@@ -490,6 +490,28 @@ export default function Bet3() {
           <b>Copy</b> gives the real link, which records. <b>Test it</b> opens the same link as a test run, so
           you can check it works before sending it. Each person&rsquo;s sessions appear under their own name in
           the table further down.
+        </p>
+
+        <h4 className="b2-resp-h4" style={{ marginTop: 20 }}>Link straight to the survey</h4>
+        <div className="b2-ci-wrap">
+          <table className="b2-ci">
+            <thead><tr><th>Skips</th><th>Link to send</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td className="b2-ci-name">The flyer and the page</td>
+                <td><code style={{ overflowWrap: 'anywhere' }}>{SURVEY_LINK}</code></td>
+                <td style={{ whiteSpace: 'nowrap' }}>
+                  <button type="button" className="btn ghost sm" onClick={async () => toast((await copyText(SURVEY_LINK)) ? 'Link copied' : 'Copy failed')}>Copy</button>{' '}
+                  <a className="btn ghost sm" href="/packages?src=survey-link&test=1" target="_blank" rel="noreferrer">Test it</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="b2-fine">
+          This is the link the &ldquo;Copy survey link&rdquo; button gives. Survey links copied before Dec 6 had no
+          tag, and some used this site&rsquo;s other address, <code>kp-fung-saffreon.vercel.app/packages</code>.
+          Those still work. Without a tag, a visit shows as direct or under the site it came from.
         </p>
 
         <h4 className="b2-resp-h4" style={{ marginTop: 20 }}>What the survey asks now (round 2)</h4>
