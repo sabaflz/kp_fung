@@ -38,7 +38,7 @@ export const BETS = [
     links: [
       { label: 'Present Bet #2', to: '/present/bet2', primary: true },
       { label: 'Open live results', to: '/bets/2' },
-      { label: 'Public survey link', to: '/packages', external: true },
+      { label: 'See the survey as a participant does', to: '/packages?test=1', external: true },
     ],
   },
   {
