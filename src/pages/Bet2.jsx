@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase, isConfigured } from '../lib/supabase.js'
-import { BENEFIT_BY_ID as R1_BY_ID, R2_BY_ID, benefitsFor, rowRound, tallyResponses, analyzeResponses, summarize, AGREEMENT_BAR } from '../data/packages.js'
+import { BENEFIT_BY_ID as R1_BY_ID, R2_BY_ID, benefitsFor, rowRound, tallyResponses, analyzeResponses, summarize, isBullseyeAge, AGREEMENT_BAR, PACKAGE_MIN_SHOWN } from '../data/packages.js'
 import BenefitIcon from '../components/BenefitIcon.jsx'
 import { copyText, useToast } from '../components/ui.jsx'
 import { useAuth } from '../lib/auth.jsx'
@@ -70,9 +70,8 @@ export default function Bet2({ embedded = false }) {
     return () => { supabase.removeChannel(ch) }
   }, [refresh])
 
-  const { ranking, topCombos, respondents, screens } = useMemo(() => tallyResponses(rows, { round }), [rows, round])
-  const winners = ranking.slice(0, 3)
-  // Everything on the page describes one round at a time.
+  // Everything on the page describes one round at a time, and every number
+  // follows the two switches. There is no second, pooled set of results.
   const roundRows = useMemo(() => rows.filter((r) => rowRound(r) === round), [rows, round])
 
   // Deeper read of the same rows. Recomputed on every change, so it is always current.
@@ -124,7 +123,7 @@ export default function Bet2({ embedded = false }) {
       benefits: BENEFITS.map((b) => ({ id: b.id, name: b.name })),
       response_count: rows.length,
       responses: rows.map((r) => ({
-        respondent: r.respondent, created_at: r.created_at, age: r.age || null,
+        respondent: r.respondent, created_at: r.created_at, round: rowRound(r), age: r.age || null,
         choices: (r.choices || []).map((c) => ({ left: c.left, right: c.right, chosen: c.chosen })),
       })),
       followups: followups.map((f) => ({
@@ -142,7 +141,7 @@ export default function Bet2({ embedded = false }) {
   }
 
   const copySummary = async () => {
-    const head = `Bet #2 package survey, ${bullseyeOnly ? 'bullseye 18 to 30 only' : 'all respondents'}, as of ${new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}`
+    const head = `Bet #2 package survey, round ${round}, ${bullseyeOnly ? 'bullseye 18 to 30 only' : 'all respondents'}, as of ${new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}`
     const table = analysis.benefits.map((b) =>
       `${BENEFIT_BY_ID[b.id].name}: ${Math.round(b.mean * 100)}%` +
       (b.moe != null ? ` (±${Math.round(b.moe * 100)})` : '') + `, favored by ${b.favored} of ${b.n}`).join('\n')
@@ -159,24 +158,29 @@ export default function Bet2({ embedded = false }) {
 
   // Opt-in rate and what people said would make them use their top benefit.
   // No addresses here on purpose: this page gets presented on a shared screen.
+  // Counted for the same round and the same people as everything above it, by
+  // matching each closing answer to the response it came with.
   const fuStats = useMemo(() => {
-    if (!followups.length) return null
-    const optIns = followups.filter((r) => r.wants_results).length
-    const withEmail = followups.filter((r) => r.wants_results && r.email).length
+    const ids = new Set(roundRows.filter((r) => !bullseyeOnly || isBullseyeAge(r.age)).map((r) => r.respondent))
+    const mine = followups.filter((f) => ids.has(f.respondent))
+    if (!mine.length) return null
+    const optIns = mine.filter((r) => r.wants_results).length
+    const withEmail = mine.filter((r) => r.wants_results && r.email).length
     // Kept so the answers from the earlier closing question are still readable.
     const m = {}
-    for (const r of followups) { const e = (r.enabler || '').trim(); if (e) m[e] = (m[e] || 0) + 1 }
+    for (const r of mine) { const e = (r.enabler || '').trim(); if (e) m[e] = (m[e] || 0) + 1 }
     const enablers = Object.entries(m).sort((a, b) => b[1] - a[1])
     return {
-      answered: followups.length,
+      answered: mine.length,
       optIns,
       withEmail,
-      keenRate: followups.length ? optIns / followups.length : 0,
-      rate: respondents ? optIns / respondents : 0,
+      keenRate: optIns / mine.length,
       enablers,
       max: Math.max(1, ...enablers.map(([, n]) => n)),
     }
-  }, [followups, respondents])
+  }, [followups, roundRows, bullseyeOnly])
+  // A package is ranked once it has been shown often enough to rank.
+  const ranked = analysis.rankedPackages
 
   // Follow-up keyed by respondent id, so an individual response can show the
   // answer that came with it. Newest wins if somehow there are two.
@@ -210,14 +214,17 @@ export default function Bet2({ embedded = false }) {
           <h2 className="b2-title">Bet #2 &middot; Package preference</h2>
           <p className="b2-desc">
             Live results from the public choice survey. Each person makes 10 head-to-head picks between
-            two $300 packages, so every benefit is tested against every other an equal number of times.
-            A win rate above 50% means people picked packages containing that benefit more often than not.
+            two $300 packages of three benefits. A pick rate above 50% means people chose the package
+            containing that benefit more often than not.
           </p>
         </div>
-        <div className="b2-count">
-          <span className="b2-count-n">{respondents}</span>
-          <span className="b2-count-l">{respondents === 1 ? 'response' : 'responses'}</span>
-        </div>
+        {state === 'ok' && rows.length > 0 && (
+          <div className="b2-count">
+            <span className="b2-count-n">{analysis.n}</span>
+            <span className="b2-count-l">{analysis.n === 1 ? 'response' : 'responses'}</span>
+            <span className="b2-count-who">Round {round} · {bullseyeOnly ? '18 to 30' : 'everyone'}</span>
+          </div>
+        )}
       </div>
 
       {state === 'unconfigured' && (
@@ -226,7 +233,7 @@ export default function Bet2({ embedded = false }) {
       {state === 'error' && (
         <div className="b2-empty">Could not load results. Make sure the bet2_responses table exists (run supabase_bet2_survey.sql).</div>
       )}
-      {state === 'ok' && respondents === 0 && (
+      {state === 'ok' && rows.length === 0 && (
         <div className="b2-empty">No responses yet. Share the survey link and results will appear here live.</div>
       )}
 
@@ -240,21 +247,8 @@ export default function Bet2({ embedded = false }) {
         </div>
       )}
 
-      {state === 'ok' && respondents > 0 && (
+      {state === 'ok' && rows.length > 0 && (
         <>
-          <div className="b2-winner">
-            <span className="b2-winner-label">Winning package so far</span>
-            <div className="b2-winner-chips">
-              {winners.map((w) => (
-                <span key={w.id} className="b2-chip">
-                  <BenefitIcon name={BENEFIT_BY_ID[w.id].icon} size={16} />
-                  {BENEFIT_BY_ID[w.id].name}
-                </span>
-              ))}
-            </div>
-            <span className="b2-winner-note">The three benefits with the highest win rates.</span>
-          </div>
-
           <div className="b2-card">
             <div className="b2-resp-head">
               <h3 className="b2-h3">What the data says right now</h3>
@@ -275,7 +269,12 @@ export default function Bet2({ embedded = false }) {
                 </button>
               </div>
             </div>
-            <p className="b2-fine" style={{ margin: '0 0 12px' }}>Round 1 included dental and vision. Round 2 replaced them with physical therapy, rides to care and dermatology. The two are never mixed.</p>
+            <p className="b2-fine" style={{ margin: '0 0 12px' }}>
+              {round === 2
+                ? 'Round 2 replaced dental and vision with physical therapy, rides to care and dermatology. That makes seven benefits, so one rests on each screen and each appears on 8 or 9 of the ten.'
+                : 'Round 1 tested six benefits, including dental and vision. Every screen split all six, three against three.'}
+              {' '}The two rounds are never mixed.
+            </p>
 
             {analysis.n === 0 ? (
               <p className="b2-fine" style={{ marginTop: 0 }}>Nobody in this group has answered yet.</p>
@@ -342,9 +341,11 @@ export default function Bet2({ embedded = false }) {
                   &ldquo;Behind&rdquo; means behind the field, not unwanted.
                 </p>
 
-                <h4 className="b2-resp-h4" style={{ marginTop: 26 }}>All 20 possible packages, ranked</h4>
+                {ranked.length > 0 && (
+                  <>
+                <h4 className="b2-resp-h4" style={{ marginTop: 26 }}>Whole packages, ranked</h4>
                 <ul className="b2-combos">
-                  {analysis.packages.slice(0, allPackages ? 20 : 5).map((c, idx) => (
+                  {ranked.slice(0, allPackages ? ranked.length : 5).map((c, idx) => (
                     <li key={c.ids.join('+')} className="b2-combo">
                       <span className="b2-combo-chips">
                         <span className="b2-pick-n">{idx + 1}</span>
@@ -359,13 +360,18 @@ export default function Bet2({ embedded = false }) {
                     </li>
                   ))}
                 </ul>
-                <button type="button" className="btn ghost sm" style={{ marginTop: 12 }} onClick={() => setAllPackages(!allPackages)}>
-                  {allPackages ? 'Show top 5 only' : 'Show all 20'}
-                </button>
+                {ranked.length > 5 && (
+                  <button type="button" className="btn ghost sm" style={{ marginTop: 12 }} onClick={() => setAllPackages(!allPackages)}>
+                    {allPackages ? 'Show top 5 only' : `Show all ${ranked.length}`}
+                  </button>
+                )}
                 <p className="b2-fine">
-                  Every person sees each of the 20 three-benefit packages exactly once, so this is a fair
-                  ranking of whole packages, not just single benefits.
+                  {round === 2
+                    ? `Seven benefits make 35 possible packages, and each person sees 20 of them. A package is ranked once it has been shown ${PACKAGE_MIN_SHOWN} times.`
+                    : 'Every person saw each of the 20 possible packages exactly once, so this ranks whole packages, not just single benefits.'}
                 </p>
+                  </>
+                )}
 
                 {/* A group of one or two produces a percentage that looks like a
                     result and is not one, so those groups are left out rather
@@ -398,28 +404,6 @@ export default function Bet2({ embedded = false }) {
               read stays full width above; these are the supporting cuts. */}
           <div className="b2-cols">
           <div className="b2-card">
-            <h3 className="b2-h3">Benefit win rates</h3>
-            <ul className="b2-bars">
-              {ranking.map((r) => {
-                const pct = Math.round(r.rate * 100)
-                return (
-                  <li key={r.id} className="b2-bar">
-                    <span className="b2-bar-name">
-                      <BenefitIcon name={BENEFIT_BY_ID[r.id].icon} size={16} />
-                      {BENEFIT_BY_ID[r.id].name}
-                    </span>
-                    <span className="b2-bar-track">
-                      <span className="b2-bar-fill" style={{ width: `${Math.max(pct, 2)}%` }} />
-                      <span className="b2-bar-mid" />
-                    </span>
-                    <span className="b2-bar-pct">{pct}%</span>
-                  </li>
-                )
-              })}
-            </ul>
-            <p className="b2-fine">The dashed line marks 50%. {screens} total choices across {respondents} {respondents === 1 ? 'person' : 'people'}.</p>
-          </div>
-          <div className="b2-card">
             <h3 className="b2-h3">Who answered</h3>
             <ul className="b2-bars">
               {ageCounts.map(([a, n]) => (
@@ -430,38 +414,15 @@ export default function Bet2({ embedded = false }) {
                 </li>
               ))}
             </ul>
-            <p className="b2-fine">Age of the {respondents} {respondents === 1 ? 'person' : 'people'} who took the survey.</p>
+            <p className="b2-fine">Age of all {roundRows.length} {roundRows.length === 1 ? 'person' : 'people'} who took round {round}.</p>
           </div>
-          </div>
-
-          <div className="b2-cols">
-          {topCombos.length > 0 && (
-            <div className="b2-card">
-              <h3 className="b2-h3">Most-picked exact packages</h3>
-              <ul className="b2-combos">
-                {topCombos.map((c, idx) => (
-                  <li key={idx} className="b2-combo">
-                    <span className="b2-combo-chips">
-                      {c.ids.map((id) => (
-                        <span key={id} className="b2-chip b2-chip-sm">
-                          <BenefitIcon name={BENEFIT_BY_ID[id].icon} size={14} />
-                          {BENEFIT_BY_ID[id].name}
-                        </span>
-                      ))}
-                    </span>
-                    <span className="b2-combo-n">{c.n} {c.n === 1 ? 'pick' : 'picks'}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
           {fuStats && (
             <div className="b2-card">
               <h3 className="b2-h3">Closing follow-up</h3>
               <p className="b2-desc" style={{ marginBottom: 14 }}>
                 At the end of the survey people are asked whether they want to hear more about a
-                plan like this, and if so for an email. {fuStats.optIns} of {fuStats.answered}{' '}
-                {fuStats.answered === 1 ? 'person who answered' : 'people who answered'} said yes
+                plan like this, and if so for an email. In round {round}, {fuStats.optIns} of {fuStats.answered}{' '}
+                {fuStats.answered === 1 ? 'person' : 'people'}{bullseyeOnly ? ' aged 18 to 30' : ''} who answered said yes
                 ({Math.round(fuStats.keenRate * 100)}%), and {fuStats.withEmail} left an email.
               </p>
               {fuStats.enablers.length > 0 && (

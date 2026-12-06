@@ -195,6 +195,10 @@ export const isBullseyeAge = (age) => BULLSEYE_AGES.includes(age)
 // a benefit clearly outperforming the alternatives. All three bets use
 // "4 of 5" for different things, so never name this one without its bet.
 export const AGREEMENT_BAR = 0.8
+// A whole package is ranked only once it has been shown this many times. In
+// round 1 that is simply five people. In round 2 it stops a package that came
+// up once and was picked once from heading the list at 100%.
+export const PACKAGE_MIN_SHOWN = 5
 // What we predicted would lead, written down before the survey ran.
 export const PREDICTED = { anchor: 'dental', partner: ['fitness', 'everyday'] }
 
@@ -257,8 +261,10 @@ export function analyzeResponses(allRows, { bullseyeOnly = true, round = 1 } = {
     return { id, n: k, mean, moe, lo, hi, favored, favoredShare: k ? favored / k : 0, call }
   }).sort((a, b) => b.mean - a.mean)
 
-  // Package level. Every one of the 20 possible three-benefit packages is shown
-  // to each person exactly once, so each gets its own clean pick rate.
+  // Package level. In round 1 every one of the 20 possible three-benefit
+  // packages is shown to each person exactly once, so each gets its own clean
+  // pick rate. In round 2 there are 35 and a person sees 20 of them at random,
+  // so how often a package came up varies; see PACKAGE_MIN_SHOWN.
   const pk = {}
   for (const p of people) {
     for (const ch of p.row.choices || []) {
@@ -276,6 +282,7 @@ export function analyzeResponses(allRows, { bullseyeOnly = true, round = 1 } = {
   const packages = Object.values(pk)
     .map((x) => ({ ...x, rate: x.shown ? x.picked / x.shown : 0 }))
     .sort((a, b) => b.rate - a.rate || b.picked - a.picked)
+  const rankedPackages = packages.filter((x) => x.shown >= PACKAGE_MIN_SHOWN)
 
   // By age band: who leads within each group.
   const byAge = {}
@@ -334,7 +341,7 @@ export function analyzeResponses(allRows, { bullseyeOnly = true, round = 1 } = {
     round, ids,
     n, partial, totalAll: everyone.length,
     bullseyeCount: everyone.filter((r) => isBullseyeAge(r.age)).length,
-    benefits, packages, ages, agreed, ahead, leader, runnerUp, gap,
+    benefits, packages, rankedPackages, ages, agreed, ahead, leader, runnerUp, gap,
     signalAgreement, signalSeparation,
     verdict, predictedAnchorLeads, predictedPartnerInTop3,
   }
@@ -369,9 +376,10 @@ export function summarize(a, { bullseyeOnly = true } = {}) {
   if (tied.length >= 3) {
     out.push(`${tied.map((b) => nameOf(b.id)).join(', ')} are too close to separate. Second and third place are still open.`)
   }
-  const top = a.packages[0]
+  const ranked = a.rankedPackages || a.packages
+  const top = ranked[0]
   if (top) {
-    const ties = a.packages.filter((p) => p.rate === top.rate)
+    const ties = ranked.filter((p) => p.rate === top.rate)
     if (ties.length === 1) {
       out.push(`Strongest single package: ${top.ids.map(nameOf).join(' + ')}, picked ${top.picked} of the ${top.shown} times it was shown (${pctStr(top.rate)}).`)
     } else {
