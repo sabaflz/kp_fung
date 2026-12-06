@@ -52,23 +52,23 @@ const FIXED = ['everyday', 'mental', 'fitness']
    has already been spent by that point, so stepping back and forth is exact. */
 const STORY = [
   { screen: 'enroll', added: false, spent: [],
-    k: 'Meet Maya', h: 'She is 22, in her first job, choosing her own health plan for the first time.',
-    p: 'Until this year she was on a parent’s plan. Money is tight, and anything that is not rent or food is the first thing she cuts.' },
+    k: 'Meet Jordan', h: 'Jordan is 21, works, goes to school, and has had health insurance their whole life.',
+    p: 'Jordan is on a parent’s plan. Money is tight, and anything that is not rent or food is the first thing to go.' },
   { screen: 'enroll', added: true, spent: [],
-    k: 'One tap', h: 'While she enrolls, she sees one extra and adds it.',
-    p: 'No second form, no separate account. It is offered where she is already making the decision.' },
+    k: 'One tap', h: 'At enrollment there is one extra, and it is added with one tap.',
+    p: 'No second form, no separate account. It is offered where the plan is already being chosen, by whoever enrolls the household.' },
   { screen: 'home', added: true, spent: [],
-    k: 'It lives with her care', h: '$300 is set aside for her wellbeing, and only for that.',
-    p: 'It sits in the same place as her appointments and her card, so she does not have to remember it exists.' },
+    k: 'It lives with their care', h: '$300 is set aside for Jordan’s wellbeing, and only for that.',
+    p: 'It sits in the same place as appointments and the member card, so nobody has to remember it exists.' },
   { screen: 'shelf', cat: 'fitness', added: true, spent: [],
-    k: 'The 24th', h: 'Rent went out last week. The yoga class she likes is $22.',
-    p: 'Most months this is where she skips it. Not because she does not want to go, but because it has to compete with everything else.' },
+    k: 'The 24th', h: 'Rent went out last week. The yoga class Jordan likes is $22.',
+    p: 'Most months this is where Jordan skips it. Not for lack of wanting to go, but because it has to compete with everything else.' },
   { screen: 'paid', cat: 'fitness', item: 0, added: true, spent: [['fitness', 0]],
-    k: 'She goes', h: 'Nothing leaves her bank account.',
+    k: 'Jordan goes', h: 'Nothing leaves Jordan’s bank account.',
     p: 'The money was never part of the monthly fight, so the class did not have to win it.' },
   { screen: 'activity', added: true, spent: [['fitness', 0], ['everyday', 0], ['mental', 0], ['fitness', 0]],
-    k: 'A few months on', h: 'Two classes, allergy season, and an app that helps her sleep.',
-    p: 'Small things, all of them the kind she used to put off. Her summary shows where it went and what is left, and it is different for every member.' },
+    k: 'A few months on', h: 'Two classes, allergy season, and an app that helps with sleep.',
+    p: 'Small things, all of them the kind Jordan used to put off. The summary shows where it went and what is left, and it is different for every member.' },
 ]
 
 function useExtras() {
@@ -123,7 +123,7 @@ function Ring({ left }) {
 // What the phone's caption says at each step when it plays inside a slide.
 const EMBED_CAPS = ['At enrollment', 'One tap adds it', '$300 set aside', 'The 24th of the month', '$0 from pocket', 'A few months on']
 
-export default function Prototype({ embed = false, full = false, hands = false, name = 'Maya' }) {
+export default function Prototype({ embed = false, full = false, hands = false, name = 'Jordan' }) {
   const { n, extra } = useExtras()
   // On a real phone there is no story panel: it opens at enrollment, ready to tap.
   const [mode, setMode] = useState(full || hands ? 'explore' : 'story')
