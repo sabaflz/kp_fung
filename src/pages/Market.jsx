@@ -67,7 +67,7 @@ const GAPS = [
   ['No life-event onboarding', 'No insurer sells a "you just turned 26" experience, even though aging off a parent’s plan is a predictable, dated trigger.'],
   ['No cash-value flexibility', 'Medicare Advantage members get OTC and flex cards worth hundreds to over a thousand dollars a year. Young adults get discount portals, which feel like nothing.'],
   ['Mental-health speed not guaranteed', 'Insurers offer apps and "book in minutes" visits, but none promises time-to-therapist. Young adults pay $280 to $436 a month for BetterHelp or Talkspace, so they will pay for speed.'],
-  ['Dermatology and recovery uncovered', 'Only Cigna sells virtual dermatology, and it is leaving the market. Hims & Hers proves the demand at $25 to $29 a month.'],
+  ['Skin care and recovery left out of pocket', 'Virtual dermatology visits exist at Cigna, Kaiser Permanente and others, but none of the offerings we reviewed puts money toward skin care itself. Hims & Hers proves the demand at $25 to $29 a month.'],
 ]
 
 const NATIONAL = [
@@ -147,7 +147,7 @@ const DIFF = [
   ['Guaranteed fast mental health', 'A first therapy appointment within 7 days, plus a Headspace coaching window of 180 days or more.'],
   ['Young-adult wellness wallet', '$300 to $600 a year for gym, nutrition, OTC, skin care, and recovery. In line with the ~$276 MA OTC average, well below the $1,398 flex-card average.'],
   ['Daily-habit rewards', '$150 to $300 a year for steps, sleep, a first preventive visit, and connecting a device, paid into the wallet or toward premiums.'],
-  ['Virtual dermatology and skin care', 'Fill the gap Cigna leaves behind, a category young adults already pay Hims & Hers for.'],
+  ['Virtual dermatology and skin care', 'Money toward skin care, a category young adults already pay Hims & Hers for.'],
   ['Financial guidance and navigation', 'A "first plan" coach for deductibles, HSAs, and bills, plus one easy entry point to find and use benefits.'],
   ['Injury prevention and recovery', 'Turn the 20% acupuncture/chiro/massage discount into a few covered sessions a year, or fold it into the wallet.'],
 ]
@@ -155,13 +155,15 @@ const DIFF = [
 const TRIGGERS = ['Aging off a parent’s plan (25–26)', 'Leaving a student plan at graduation', 'A first job or gig work', 'Moving to a new city']
 
 const SOURCES = [
-  ['KFF, 2026 marketplace premiums and deductibles', 'https://www.kff.org/medicare/medicare-advantage-2026-spotlight-a-first-look-at-plan-premiums-and-benefits/'],
+  ['KFF, 2026 ACA marketplace enrollment, premiums and deductibles', 'https://www.kff.org/affordable-care-act/what-we-know-so-far-about-2026-aca-marketplace-enrollment-premiums-and-deductibles/'],
+  ['KFF, Medicare Advantage 2026: premiums and benefits', 'https://www.kff.org/medicare/medicare-advantage-2026-spotlight-a-first-look-at-plan-premiums-and-benefits/'],
   ['Congressional Research Service, 2026 benchmark premiums', 'https://www.congress.gov/crs-product/R48290'],
   ['Kaiser Permanente CA 2026 rate chart', 'https://business.kaiserpermanente.org/business/broker/ca/forms/2026/nongrandfathered-rate-chart-guide-ca-en-2026.pdf'],
   ['Oscar Health investor relations (2027 products)', 'https://ir.oscarhealth.com/news-events/press-releases/detail/227/oscar-introduces-a-new-wave-of-consumer-health-products'],
   ['UnitedHealthcare incentive rewards', 'https://www.uhc.com/news-articles/benefits-and-coverage/incentive-rewards'],
   ['Cigna exits ACA market in 2027 (STAT)', 'https://www.statnews.com/2026/04/30/cigna-exits-aca-market-2027-369-thousand-people-affected/'],
   ['ATI Advisory, 2026 MA supplemental benefits', 'https://atiadvisory.com/resources/cy2026-medicare-advantage-trends-supplemental-benefits/'],
+  ['Milliman, Medicare Advantage benefits and coverage, 2023 to 2026', 'https://www.milliman.com/en/insight/shaping-senior-care-trends-medicare-advantage-benefits-2026'],
   ['RAND / Vitality Apple Watch activity study', 'https://www.prnewswire.com/news-releases/the-largest-behavior-change-study-on-physical-activity---based-on-verified-data---shows-vitality-incentives-combined-with-apple-watch-lead-to-significant-and-sustained-increases-in-activity-levels-300756428.html'],
   ['UC Berkeley SHIP fees', 'https://uhs.berkeley.edu/insurance/ship-fees-enrollment'],
   ['Blue Shield of California dental and vision', 'https://www.blueshieldca.com/en/ifp/dental-and-vision-plans'],
@@ -216,7 +218,7 @@ export default function Market() {
           highlight={5}
         />
         <p className="lede" style={{ fontSize: 13, marginTop: 10 }}>
-          Oscar has the youth brand but aims its new products at chronic conditions and menopause. UnitedHealthcare has the richest extras but no youth focus. Cigna is the only one selling virtual dermatology, and it is on the way out.
+          Oscar has the youth brand but aims its new products at chronic conditions and menopause. UnitedHealthcare has the richest extras but no youth focus. Cigna includes virtual dermatology through MDLIVE, and it leaves the individual market on January 1, 2027.
         </p>
       </Section>
 
