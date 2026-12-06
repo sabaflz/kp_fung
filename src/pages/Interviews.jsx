@@ -215,6 +215,11 @@ export default function Interviews() {
   )
 }
 
+// What a new record starts with, plus the columns the database fills in. On
+// their own these describe no interview, so they do not make a record worth
+// saving: a saved record counts as an interview on every page and slide.
+const NOT_AN_ANSWER = ['id', 'created_at', 'created_by', 'interview_date', 'interviewer', 'bullseye', 'status']
+
 function InterviewForm({ record, onClose, onSaved, onError }) {
   const isEdit = Boolean(record.id)
   const [form, setForm] = useState(record)
@@ -257,7 +262,10 @@ function InterviewForm({ record, onClose, onSaved, onError }) {
   const topOptions = (form.top_benefit && !BENEFITS.includes(form.top_benefit))
     ? [form.top_benefit, ...BENEFITS] : BENEFITS
 
+  const hasAnswer = Object.entries(form).some(([k, v]) => !NOT_AN_ANSWER.includes(k) && String(v ?? '').trim() !== '')
+
   async function save() {
+    if (!hasAnswer) return
     setBusy(true)
     try {
       const { id, created_at, created_by, ...payload } = form
@@ -354,8 +362,9 @@ function InterviewForm({ record, onClose, onSaved, onError }) {
         </div>
 
         <div className="row" style={{ justifyContent: 'flex-end' }}>
+          {!hasAnswer && <span id="save-needs" style={{ marginRight: 'auto', fontSize: 13, color: 'var(--muted)' }}>Fill in at least one answer to save.</span>}
           <button className="btn ghost" onClick={onClose} disabled={busy}>Cancel</button>
-          <button className="btn" onClick={save} disabled={busy}>{busy ? 'Saving…' : isEdit ? 'Save changes' : 'Save interview'}</button>
+          <button className="btn" onClick={save} disabled={busy || !hasAnswer} aria-describedby={hasAnswer ? undefined : 'save-needs'}>{busy ? 'Saving…' : isEdit ? 'Save changes' : 'Save interview'}</button>
         </div>
       </div>
     </Modal>
