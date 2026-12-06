@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { supabase, isConfigured } from '../lib/supabase.js'
 import { copyText, useToast } from '../components/ui.jsx'
@@ -165,6 +165,7 @@ export default function Bet3() {
   // respondent emails by design.
   const [followups, setFollowups] = useState(null)
   const [loaded, setLoaded] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [params, setParams] = useSearchParams()
   // Bullseye unless someone explicitly asks for everyone, so a bare link to
   // this page shows the flyer built for the age range it is aimed at.
@@ -183,6 +184,7 @@ export default function Bet3() {
     // Forgiving: if the table is not there yet, the flyer still renders.
     const ev = await supabase.from('landing_events').select('created_at, session, source, event, label, ms')
     setEvents(ev.error ? [] : (ev.data || []))
+    setFailed(!!ev.error)
     // Emails live in bet2_followups, not in the event log: somebody who leaves
     // one at the end of the survey never fires a landing-page event, so
     // counting events alone undercounts the interest list.
@@ -202,17 +204,6 @@ export default function Bet3() {
     return () => { supabase.removeChannel(ch) }
   }, [refresh])
 
-  // Only while this page is open, printing produces the flyer alone on a letter page.
-  useEffect(() => {
-    // The decks set a 1280x720 print page for the whole app. While the flyer is
-    // open, a later rule switches printing to a letter page instead.
-    const style = document.createElement('style')
-    style.textContent = '@page{size:letter;margin:0}'
-    document.head.appendChild(style)
-    document.documentElement.classList.add('fl-print')
-    return () => { document.documentElement.classList.remove('fl-print'); style.remove() }
-  }, [])
-
   const a = useMemo(() => analyzeResponses(rows, { bullseyeOnly }), [rows, bullseyeOnly])
   const fromData = a.n > 0
   const top = FLYER_TOP
@@ -220,6 +211,32 @@ export default function Bet3() {
   const owner = isOwner(session?.user?.email || '')
   const readOnly = isViewer(session?.user?.email || '')
   const toast = useToast()
+
+  // The page in three parts, so each reader finds theirs without the rest:
+  // the bet and its flyer, what people did with it, and (team only) the links
+  // and lists used to run it. The part is kept in the address, so a link or a
+  // slide can open one directly: /bets/3?tab=results.
+  const wanted = params.get('tab')
+  const tab = wanted === 'results' ? 'results' : wanted === 'team' && !readOnly ? 'team' : 'bet'
+  const tabTo = (id) => {
+    const next = new URLSearchParams(params)
+    if (id === 'bet') next.delete('tab'); else next.set('tab', id)
+    const qs = next.toString()
+    return { search: qs ? '?' + qs : '' }
+  }
+  const TABS = [['bet', 'The bet'], ['results', 'What people did'], ...(readOnly ? [] : [['team', 'Team tools']])]
+
+  // Only while the flyer is showing, printing produces the flyer alone on a letter page.
+  useEffect(() => {
+    if (tab !== 'bet') return
+    // The decks set a 1280x720 print page for the whole app. While the flyer is
+    // open, a later rule switches printing to a letter page instead.
+    const style = document.createElement('style')
+    style.textContent = '@page{size:letter;margin:0}'
+    document.head.appendChild(style)
+    document.documentElement.classList.add('fl-print')
+    return () => { document.documentElement.classList.remove('fl-print'); style.remove() }
+  }, [tab])
 
   // The interest list: everyone who actually left an address, wherever they
   // left it. This is the authoritative count, and the funnel defers to it.
@@ -307,11 +324,11 @@ export default function Bet3() {
     const by = {}
     for (const e of events) {
       if (!e.session) continue
-      const j = (by[e.session] ||= { id: e.session, source: e.source || 'direct', at: e.created_at, flyer: false, tapped: false, page: false, opened: 0, toSurvey: false, started: false, picks: 0, done: false, email: false })
+      const j = (by[e.session] ||= { id: e.session, source: e.source || 'direct', at: e.created_at, flyer: false, tapped: false, tapMs: null, page: false, opened: 0, toSurvey: false, started: false, picks: 0, done: false, email: false })
       if (e.created_at && (!j.at || e.created_at < j.at)) j.at = e.created_at
       if (e.source && e.source !== 'direct') j.source = e.source
       if (e.event === 'flyer') j.flyer = true
-      else if (e.event === 'flyer_click') j.tapped = true
+      else if (e.event === 'flyer_click') { j.tapped = true; if (e.ms != null && (j.tapMs == null || e.ms < j.tapMs)) j.tapMs = e.ms }
       else if (e.event === 'view') j.page = true
       else if (e.event === 'cta') j.opened += 1
       else if (e.event === 'survey' || e.event === 'survey_open') j.toSurvey = true
@@ -324,8 +341,6 @@ export default function Bet3() {
     const real = list.filter((j) => j.source !== 'direct' && j.source !== 'test')
     return { list, finished: real.filter((j) => j.done).length, tagged: real.length }
   }, [events])
-
-  const srcEmail = (s) => (interest ? (interest.bySource[s.source] || 0) : s.email)
 
   const topPackageDiffers = fromData && a.packages.length > 0 &&
     a.packages[0].ids.slice().sort().join('+') !== top.slice().sort().join('+')
@@ -343,17 +358,67 @@ export default function Bet3() {
   // Full address for links the team copies and sends.
   const siteOrigin = 'https://' + PUBLIC_HOST
 
-  // What each invitation link has brought in so far, and the total.
+  // The links the team sends. What each has brought in is in the table below.
   const INVITES = [['net-saba', 'Saba'], ['net-derek', 'Derek'], ['net-allie', 'Allie'], ['discord', 'Discord'], ['telegram', 'Telegram']]
-  const linkStats = (tag) => {
-    const js = journeys.list.filter((j) => (tag ? j.source === tag : INVITES.some(([t]) => t === j.source)))
-    const last = js.map((j) => j.at).filter(Boolean).sort().pop()
-    const when = last ? new Date(last).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''
-    return { when, opened: js.filter((j) => j.flyer).length, tapped: js.filter((j) => j.tapped).length, started: js.filter((j) => j.started).length, finished: js.filter((j) => j.done).length }
-  }
+  const when = (iso) => (iso ? new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '')
+
+  /* One row per source across the whole path, so every number has one home.
+     There used to be three tables by source (the invitation links, the flyer
+     step, the page step) with overlapping columns and three different totals.
+     Each count is taken exactly as it was before: flyer counts from the flyer
+     events, page counts from the page events, survey starts and the last
+     visit from the per-visit log. "Started" is pressing Start on the survey,
+     which is what the slides call it too.
+
+     Supervised sessions are listed apart from the links we send and post:
+     Bet #3's bar is judged on those sessions only. */
+  const bySource = useMemo(() => {
+    const blank = { saw: 0, tapped: 0, within60: 0, times: [], visits: 0, next: 0, started: 0, done: 0, email: 0, last: '' }
+    if (!funnel) return { rows: [], supervised: [], links: [], total: { ...blank } }
+    const m = {}
+    const row = (src) => (m[src] ||= { source: src, ...blank, times: [] })
+    for (const f of funnel.flyer) Object.assign(row(f.source), { saw: f.saw, tapped: f.clicked, within60: f.within60, times: f.times })
+    for (const g of funnel.sources) Object.assign(row(g.source), { visits: g.visits, next: g.clicked, done: g.done || 0, email: g.email || 0 })
+    for (const j of journeys.list) {
+      const r = row(j.source)
+      if (j.started) r.started++
+      if (j.at && j.at > r.last) r.last = j.at
+    }
+    const rows = Object.values(m)
+    // Emails: the interest list when this account can read it, the event log otherwise.
+    if (interest) for (const r of rows) r.email = interest.bySource[r.source] || 0
+    const busiest = (a, b) => (b.saw + b.visits + b.started) - (a.saw + a.visits + a.started) || a.source.localeCompare(b.source)
+    const supervised = rows.filter((r) => /^interview|^supervised/.test(r.source)).sort((a, b) => a.source.localeCompare(b.source))
+    const links = rows.filter((r) => !/^interview|^supervised/.test(r.source)).sort(busiest)
+    const sum = (k) => rows.reduce((t, r) => t + r[k], 0)
+    const total = { saw: sum('saw'), tapped: sum('tapped'), within60: sum('within60'), started: sum('started'), done: sum('done'), email: emailCount, last: rows.map((r) => r.last).sort().pop() || '' }
+    return { rows: [...supervised, ...links], supervised, links, total }
+  }, [funnel, journeys, interest, emailCount])
+
+  // One link the team sends: who it is for, the address, and the two buttons.
+  // A list, not a table, so on a phone the address gets the full width and
+  // the buttons stay on screen.
+  const sendRow = (who, link, test) => (
+    <li className="b3-send-row" key={link}>
+      <span className="b3-send-who">{who}</span>
+      <code className="b3-send-url">{link}</code>
+      <span className="b3-send-acts">
+        <button type="button" className="btn ghost sm" onClick={async () => toast((await copyText(link)) ? 'Link copied' : 'Copy failed')}>Copy</button>
+        <a className="btn ghost sm" href={test} target="_blank" rel="noreferrer">Test it</a>
+      </span>
+    </li>
+  )
 
   return (
     <div className="b3">
+      <nav className="subnav b3-tabs" aria-label="Bet #3">
+        {TABS.map(([id, label]) => (
+          <Link key={id} to={tabTo(id)} className={tab === id ? 'active' : undefined} aria-current={tab === id ? 'page' : undefined}>{label}</Link>
+        ))}
+      </nav>
+
+      {tab === 'bet' && (
+      <>
       {/* What we learned and fixed leads; the bar and the count follow in plain words. */}
       <div className="b3-result">
         <div className="b3-result-body">
@@ -364,6 +429,7 @@ export default function Bet3() {
           <div className="b3-try-row" style={{ marginTop: 4 }}>
             <Link className="btn sm" to="/present/nov20">Present this update</Link>
             <a className="btn ghost sm" href="/offer?test=1" target="_blank" rel="noreferrer">See the flyer as a participant does</a>
+            <Link className="btn ghost sm" to={tabTo('results')}>See what people did</Link>
           </div>
         </div>
       </div>
@@ -408,138 +474,39 @@ export default function Bet3() {
           <li>The <b>bullet points</b> under each benefit describe what a member would get in plain words. They still need real limits from KP.</li>
         </ul>
         <div className="b3-links">
-          <Link className="btn sm" to="/present/nov20">Present the Nov 20 partner update</Link>
           <Link className="btn ghost sm" to="/presentations">All presentations</Link>
           <Link className="btn ghost sm" to="/bets/2">See the survey results behind this</Link>
         </div>
       </div>
         </aside>
       </div>
-
-      {/* Everything a participant will see, openable without recording anything. */}
-      {!readOnly && (
-      <div className="b3-notes b3-try">
-        <h3 className="b2-h3">See it and test it</h3>
-        <p className="b2-desc" style={{ marginBottom: 14 }}>
-          These open exactly what a participant sees. A test run records nothing: no click, no survey
-          response, no email. The flyer is shown below, and the survey&rsquo;s current benefits are listed here.
-        </p>
-        <div className="b3-try-row">
-          <a className="btn sm" href="/offer?test=1" target="_blank" rel="noreferrer">Test the flyer</a>
-          <a className="btn ghost sm" href="/plan?test=1" target="_blank" rel="noreferrer">Test the page behind it</a>
-          <a className="btn ghost sm" href="/packages?test=1" target="_blank" rel="noreferrer">Test the survey</a>
-        </div>
-
-        <h4 className="b2-resp-h4" style={{ marginTop: 20 }}>Links for the invitations, and what each has brought in</h4>
-        <div className="b2-ci-wrap">
-          <table className="b2-ci">
-            <thead><tr><th>Sent by</th><th>Link to send</th><th className="num">Opened</th><th className="num">Tapped</th><th className="num">Started</th><th className="num">Finished</th><th>Last visit</th><th></th></tr></thead>
-            <tbody>
-              {INVITES.map(([tag, who]) => {
-                const link = `${siteOrigin}/offer?src=${tag}`
-                const n = linkStats(tag)
-                return (
-                  <tr key={tag}>
-                    <td className="b2-ci-name">{who}</td>
-                    <td><code style={{ overflowWrap: 'anywhere' }}>{link}</code></td>
-                    <td className="num">{n.opened}</td><td className="num">{n.tapped}</td><td className="num">{n.started}</td><td className="num"><b>{n.finished}</b></td><td style={{ whiteSpace: 'nowrap' }}>{n.when}</td>
-                    <td style={{ whiteSpace: 'nowrap' }}>
-                      <button type="button" className="btn ghost sm" onClick={async () => toast((await copyText(link)) ? 'Link copied' : 'Copy failed')}>Copy</button>{' '}
-                      <a className="btn ghost sm" href={`/offer?src=${tag}&test=1`} target="_blank" rel="noreferrer">Test it</a>
-                    </td>
-                  </tr>
-                )
-              })}
-              {(() => { const n = linkStats(null); return (
-                <tr style={{ background: '#F1F3F7', fontWeight: 700 }}>
-                  <td className="b2-ci-name">Total</td><td>All five links</td>
-                  <td className="num">{n.opened}</td><td className="num">{n.tapped}</td><td className="num">{n.started}</td><td className="num">{n.finished}</td><td style={{ whiteSpace: 'nowrap' }}>{n.when}</td><td></td>
-                </tr>
-              ) })()}
-            </tbody>
-          </table>
-        </div>
-        <p className="b2-fine">
-          Opened is the flyer loading. Tapped is the button on the flyer. Started is pressing Start on the
-          survey. <b>Finished is the core task: all ten picks.</b> Counts are visits, so one person opening a
-          link twice counts twice. The time of every single visit is in &ldquo;Every visit, step by step&rdquo; further down.
-        </p>
-
-        <h4 className="b2-resp-h4" style={{ marginTop: 20 }}>Links for the supervised sessions</h4>
-        <div className="b2-ci-wrap">
-          <table className="b2-ci">
-            <thead><tr><th>Who</th><th>Link to open on the participant&rsquo;s screen</th><th></th></tr></thead>
-            <tbody>
-              {['saba', 'derek', 'allie'].map((who) => {
-                const link = `${siteOrigin}/offer?src=interview-${who}`
-                return (
-                  <tr key={who}>
-                    <td className="b2-ci-name" style={{ textTransform: 'capitalize' }}>{who}</td>
-                    <td><code style={{ overflowWrap: 'anywhere' }}>{link}</code></td>
-                    <td style={{ whiteSpace: 'nowrap' }}>
-                      <button type="button" className="btn ghost sm" onClick={async () => toast((await copyText(link)) ? 'Link copied' : 'Copy failed')}>Copy</button>{' '}
-                      <a className="btn ghost sm" href={`/offer?src=interview-${who}&test=1`} target="_blank" rel="noreferrer">Test it</a>
-                    </td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </div>
-        <p className="b2-fine">
-          <b>Copy</b> gives the real link, which records. <b>Test it</b> opens the same link as a test run, so
-          you can check it works before sending it. Each person&rsquo;s sessions appear under their own name in
-          the table further down.
-        </p>
-
-        <h4 className="b2-resp-h4" style={{ marginTop: 20 }}>Link straight to the survey</h4>
-        <div className="b2-ci-wrap">
-          <table className="b2-ci">
-            <thead><tr><th>Skips</th><th>Link to send</th><th></th></tr></thead>
-            <tbody>
-              <tr>
-                <td className="b2-ci-name">The flyer and the page</td>
-                <td><code style={{ overflowWrap: 'anywhere' }}>{SURVEY_LINK}</code></td>
-                <td style={{ whiteSpace: 'nowrap' }}>
-                  <button type="button" className="btn ghost sm" onClick={async () => toast((await copyText(SURVEY_LINK)) ? 'Link copied' : 'Copy failed')}>Copy</button>{' '}
-                  <a className="btn ghost sm" href="/packages?src=survey-link&test=1" target="_blank" rel="noreferrer">Test it</a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p className="b2-fine">
-          This is the link the &ldquo;Copy survey link&rdquo; button gives. Survey links copied before Dec 6 had no
-          tag, and some used this site&rsquo;s other address, <code>kp-fung-saffreon.vercel.app/packages</code>.
-          Those still work. Without a tag, a visit shows as direct or under the site it came from.
-        </p>
-
-        <h4 className="b2-resp-h4" style={{ marginTop: 20 }}>What the survey asks now (round 2)</h4>
-        <ul className="b3-survey-list">
-          {SURVEY_BENEFITS.map((b) => (
-            <li key={b.id}>
-              <span className="lp-list-ico"><BenefitIcon name={b.icon} size={16} /></span>
-              <span><b>{b.name}.</b> {b.blurb}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="b2-fine">Ten screens, two packages of three each time. Dental and vision are no longer offered.</p>
-      </div>
+      </>
       )}
 
-      {funnel && (
+      {tab === 'results' && !loaded && (
+        <div className="b2-empty" role="status"><span className="spin" /> Loading visits</div>
+      )}
+      {tab === 'results' && loaded && !funnel && (
+        <div className="b2-empty" role={failed ? 'alert' : undefined}>
+          {failed ? 'Could not load visits. Reload the page to try again.' : 'No visits recorded yet.'}
+        </div>
+      )}
+      {tab === 'results' && loaded && funnel && (
         <div className="b3-notes">
           <div className="b2-resp-head">
             <h3 className="b2-h3">Bet #3 funnel</h3>
             {owner && (
               <button type="button" className="btn ghost sm" onClick={async () => {
+                const t = bySource.total
                 const head = `Bet #3 funnel, as of ${new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`
                 const lines = [head,
-                  `${funnel.visits} visits, ${funnel.clicked} took a next step (${Math.round(funnel.clickRate * 100)}%)`,
-                  `${funnel.survey} started the survey, ${emailCount} left an email`,
-                  funnel.medianMs != null ? `Median time to first click: ${secs(funnel.medianMs)}` : '',
+                  `Opened the flyer: ${t.saw}, tapped through: ${t.tapped}`,
+                  `Saw the page: ${funnel.visits}, took a next step: ${funnel.clicked} (${Math.round(funnel.clickRate * 100)}%)`,
+                  `Started the survey: ${t.started}, finished all ten picks: ${t.done}`,
+                  `Left an email: ${emailCount}`,
+                  funnel.medianMs != null ? `Median time to a first click on the page: ${secs(funnel.medianMs)}` : '',
                   '', 'By source:',
-                  ...funnel.sources.map((s) => `  ${s.source}: ${s.visits} visits, ${s.clicked} clicked, ${s.survey} survey, ${srcEmail(s)} email`),
+                  ...bySource.rows.map((r) => `  ${r.source}: ${r.saw} opened, ${r.tapped} tapped, ${r.visits} saw the page, ${r.next} next step, ${r.started} started, ${r.done} finished, ${r.email} email`),
                   '', 'Most-opened:',
                   ...funnel.labels.map(([l, n]) => `  ${l}: ${n}`)].filter(Boolean).join('\n')
                 toast((await copyText(lines)) ? 'Funnel copied' : 'Copy failed')
@@ -547,160 +514,98 @@ export default function Bet3() {
             )}
           </div>
           <p className="b2-desc" style={{ marginBottom: 16 }}>
-            What people do after the flyer sends them to the landing page. A visit counts once per
+            Each step a visit can take, from the flyer to the end of the survey. A visit counts once per
             step, so someone who opens three sections is still one person who took a next step.
           </p>
 
-          {/* Team only, and never inside a slide: this list is addresses. */}
-          {interest && interest.count > 0 && !readOnly && (
-            <details className="b3-list">
-              <summary>
-                Interest list: {interest.count} {interest.count === 1 ? 'email' : 'emails'}
-                {interest.keen > interest.count && ` (${interest.keen - interest.count} said yes without leaving one)`}
-              </summary>
-              <div className="b2-ci-wrap">
-                <table className="b2-ci">
-                  <thead><tr><th>Email</th><th>Left</th><th>Their top benefit</th><th>Source</th></tr></thead>
-                  <tbody>
-                    {interest.list.map((f, i) => (
-                      <tr key={f.email + i}>
-                        <td className="b2-ci-name"><a href={`mailto:${f.email}`}>{f.email}</a></td>
-                        <td>{f.created_at ? new Date(f.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : ''}</td>
-                        <td>{f.top_benefit || ''}</td>
-                        <td>{f.source || 'unknown'}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="b2-fine">
-                These people were told a student research team would send them results. Nothing goes to
-                anyone outside the team unless the survey says so first. Rows left before Nov 17 have no
-                source recorded, so they show as unknown.
-              </p>
-            </details>
-          )}
-          {!interest && (
-            <p className="b2-fine" style={{ marginBottom: 14 }}>
-              The interest list is not readable from this account, so the email count below comes from the
-              page&rsquo;s own event log and misses anyone who left an address at the end of the survey.
-            </p>
-          )}
-
           <div className="b3-funnel">
             {[
+              ['Opened the flyer', bySource.total.saw, null],
+              ['Tapped through', bySource.total.tapped, null],
               ['Saw the page', funnel.visits, null],
               ['Took a next step', funnel.clicked, funnel.visits],
-              ['Started the survey', funnel.survey, funnel.visits],
+              ['Started the survey', bySource.total.started, null],
+              ['Finished all ten picks', bySource.total.done, null],
               ['Left an email', emailCount, funnel.visits],
             ].map(([label, n, of]) => (
               <div key={label} className="b3-step">
                 <span className="b3-step-n">{n}</span>
                 <span className="b3-step-l">{label}</span>
-                {of ? <span className="b3-step-p">{of ? Math.round((n / of) * 100) : 0}% of visits</span> : <span className="b3-step-p">&nbsp;</span>}
+                {of ? <span className="b3-step-p">{Math.round((n / of) * 100)}% of page visits</span> : <span className="b3-step-p">&nbsp;</span>}
               </div>
             ))}
           </div>
 
+          {!interest && (
+            <p className="b2-fine" style={{ marginBottom: 14 }}>
+              The interest list is not readable from this account, so the email count comes from the
+              page&rsquo;s own event log and misses anyone who left an address at the end of the survey.
+            </p>
+          )}
           <p className="b2-fine">
             {funnel.medianMs != null
-              ? <>Median time from landing to first click: <b>{secs(funnel.medianMs)}</b>. {funnel.within60} of {funnel.clicked} clicked within a minute.</>
-              : <>Nobody has clicked yet, so there is no timing to report.</>}
+              ? <>On the page, the median time to a first click was <b>{secs(funnel.medianMs)}</b>, and {funnel.within60} of the {funnel.clicked} who clicked did so within a minute.</>
+              : <>Nobody has clicked on the page yet, so there is no timing to report.</>}
           </p>
 
-          {funnel.flyer.length > 0 && (
-            <>
-              <h4 className="b2-resp-h4" style={{ marginTop: 22 }}>From the flyer to the page</h4>
-              <div className="b2-ci-wrap">
-                <table className="b2-ci">
-                  <thead><tr><th>Source</th><th className="num">Saw the flyer</th><th className="num">Clicked through</th><th className="num">Within a minute</th><th>Time to click</th></tr></thead>
-                  <tbody>
-                    {funnel.flyer.map((f) => (
-                      <tr key={f.source}>
-                        <td className="b2-ci-name">{f.source}</td>
-                        <td className="num">{f.saw}</td>
-                        <td className="num">{f.clicked}</td>
-                        <td className="num">{f.within60}</td>
-                        <td>{f.times.length ? f.times.slice().sort((x, y) => x - y).map(secs).join(', ') : 'no click'}</td>
+          <h4 className="b2-resp-h4" style={{ marginTop: 22 }}>By link</h4>
+          <div className="b2-ci-wrap">
+            <table className="b2-ci b3-by">
+              <thead><tr>
+                <th>Source</th><th className="num">Opened the flyer</th><th className="num">Tapped through</th><th className="num">Within a minute</th><th>Time to tap</th>
+                <th className="num">Saw the page</th><th className="num">Next step</th><th className="num">Started</th><th className="num">Finished</th><th className="num">Email</th><th>Last visit</th>
+              </tr></thead>
+              <tbody>
+                {[['Supervised sessions', bySource.supervised], ['Links sent and posted', bySource.links]].map(([title, list]) => list.length > 0 && (
+                  <Fragment key={title}>
+                    <tr className="b3-group"><th colSpan={11} scope="colgroup"><span>{title}</span></th></tr>
+                    {list.map((r) => (
+                      <tr key={r.source}>
+                        <td className="b2-ci-name">{r.source}</td>
+                        <td className="num">{r.saw}</td>
+                        <td className="num">{r.tapped}</td>
+                        <td className="num">{r.within60}</td>
+                        <td>{r.times.length ? r.times.slice().sort((x, y) => x - y).map(secs).join(', ') : r.saw ? 'no tap' : ''}</td>
+                        <td className="num">{r.visits}</td>
+                        <td className="num">{r.next}{r.visits ? ` (${Math.round((r.next / r.visits) * 100)}%)` : ''}</td>
+                        <td className="num">{r.started}</td>
+                        <td className="num"><b>{r.done}</b></td>
+                        <td className="num">{r.email}</td>
+                        <td style={{ whiteSpace: 'nowrap' }}>{when(r.last)}</td>
                       </tr>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="b2-fine">
-                This is the step Bet #3&rsquo;s 4-of-5 bar judges. For a supervised session, open{' '}
-                <code>/offer?src=interview-yourname</code> on the participant&rsquo;s screen and say nothing.
-                The clock starts when the flyer loads and stops when they press the button.
-              </p>
-            </>
-          )}
-
-          {funnel.sources.length > 0 && (
-            <>
-              <h4 className="b2-resp-h4" style={{ marginTop: 22 }}>Where they came from</h4>
-              <div className="b2-ci-wrap">
-                <table className="b2-ci">
-                  <thead><tr><th>Source</th><th className="num">Visits</th><th className="num">Next step</th><th className="num">Survey</th><th className="num">Finished</th><th className="num">Email</th></tr></thead>
-                  <tbody>
-                    {funnel.sources.map((s) => (
-                      <tr key={s.source}>
-                        <td className="b2-ci-name">{s.source}</td>
-                        <td className="num">{s.visits}</td>
-                        <td className="num">{s.clicked} ({s.visits ? Math.round((s.clicked / s.visits) * 100) : 0}%)</td>
-                        <td className="num">{s.survey}</td>
-                        <td className="num">{s.done || 0}</td>
-                        <td className="num">{srcEmail(s)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="b2-fine">
-                Add <code>?src=instagram</code> to the link you post, one per platform, and each gets
-                its own row. <code>supervised</code> is the one to use when you sit with someone, so
-                the five-user bet never mixes with social traffic.
-              </p>
-            </>
-          )}
-
-          {journeys.list.length > 0 && (
-            <details className="b2-more" style={{ marginTop: 22 }}>
-              <summary>
-                <b>Every visit, step by step.</b>{' '}
-                {journeys.finished} of {journeys.tagged} visits from a tagged link finished the core task.
-              </summary>
-              <p className="b2-fine">
-                The core task is finishing the ten picks. A tick means the visit reached that step.
-                From Nov 30 one row follows a person from the flyer to the end of the survey in one tab.
-                Older rows are one page each. No answers and no personal details are in this table.
-              </p>
-              <div className="b2-ci-wrap">
-                <table className="b2-ci">
-                  <thead><tr><th>When</th><th>Source</th><th className="num">Flyer</th><th className="num">Tapped</th><th className="num">Page</th><th className="num">Opened</th><th className="num">Survey</th><th className="num">Picks</th><th className="num">Finished</th><th className="num">Email</th></tr></thead>
-                  <tbody>
-                    {journeys.list.slice(0, 80).map((j) => (
-                      <tr key={j.id} style={j.done ? { background: '#EEF7F0' } : undefined}>
-                        <td>{j.at ? new Date(j.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''}</td>
-                        <td className="b2-ci-name">{j.source}</td>
-                        <td className="num">{j.flyer ? '✓' : ''}</td>
-                        <td className="num">{j.tapped ? '✓' : ''}</td>
-                        <td className="num">{j.page ? '✓' : ''}</td>
-                        <td className="num">{j.opened || ''}</td>
-                        <td className="num">{j.started ? 'started' : j.toSurvey ? 'opened' : ''}</td>
-                        <td className="num">{j.picks ? `${j.picks}/10` : ''}</td>
-                        <td className="num">{j.done ? '✓' : ''}</td>
-                        <td className="num">{j.email ? '✓' : ''}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </details>
-          )}
+                  </Fragment>
+                ))}
+                <tr className="b3-total">
+                  <td className="b2-ci-name">Total</td>
+                  <td className="num">{bySource.total.saw}</td>
+                  <td className="num">{bySource.total.tapped}</td>
+                  <td className="num">{bySource.total.within60}</td>
+                  <td></td>
+                  <td className="num">{funnel.visits}</td>
+                  <td className="num">{funnel.clicked}</td>
+                  <td className="num">{bySource.total.started}</td>
+                  <td className="num">{bySource.total.done}</td>
+                  <td className="num">{bySource.total.email}</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>{when(bySource.total.last)}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="b2-fine">
+            Opened is the flyer loading. Tapped is the button on the flyer. Next step is opening a section of
+            the page. Started is pressing Start on the survey. <b>Finished is the core task: all ten picks.</b>{' '}
+            Counts are visits, so one person opening a link twice counts twice.
+          </p>
+          <p className="b2-fine">
+            The supervised rows are the step Bet #3&rsquo;s 4-of-5 bar judges. The clock starts when the flyer
+            loads and stops when they press the button. Links sent and posted are reported beside it and are
+            not held to that bar.
+          </p>
 
           {funnel.labels.length > 0 && (
             <>
-              <h4 className="b2-resp-h4" style={{ marginTop: 22 }}>What they opened</h4>
+              <h4 className="b2-resp-h4" style={{ marginTop: 22 }}>What they opened on the page</h4>
               <ul className="b2-bars">
                 {funnel.labels.map(([l, n]) => (
                   <li key={l} className="b2-bar">
@@ -714,7 +619,142 @@ export default function Bet3() {
               </ul>
             </>
           )}
+
+          {journeys.list.length > 0 && (
+            <details className="b2-more" style={{ marginTop: 22 }}>
+              <summary>
+                <b>Every visit, step by step.</b>{' '}
+                {journeys.finished} of {journeys.tagged} visits from a tagged link finished the core task.
+              </summary>
+              <p className="b2-fine">
+                The core task is finishing the ten picks. A tick means the visit reached that step, and a
+                time under Tapped is how long after the flyer loaded.
+                From Nov 30 one row follows a person from the flyer to the end of the survey in one tab.
+                Older rows are one page each. No answers and no personal details are in this table.
+              </p>
+              <div className="b2-ci-wrap">
+                <table className="b2-ci">
+                  <thead><tr><th>When</th><th>Source</th><th className="num">Flyer</th><th className="num">Tapped</th><th className="num">Page</th><th className="num">Opened</th><th className="num">Survey</th><th className="num">Picks</th><th className="num">Finished</th><th className="num">Email</th></tr></thead>
+                  <tbody>
+                    {journeys.list.slice(0, 80).map((j) => (
+                      <tr key={j.id} className={j.done ? 'b3-done' : undefined}>
+                        <td>{when(j.at)}</td>
+                        <td className="b2-ci-name">{j.source}</td>
+                        <td className="num">{j.flyer ? '✓' : ''}</td>
+                        <td className="num">{j.tapped ? (j.tapMs != null ? secs(j.tapMs) : '✓') : ''}</td>
+                        <td className="num">{j.page ? '✓' : ''}</td>
+                        <td className="num">{j.opened || ''}</td>
+                        <td className="num">{j.started ? 'started' : j.toSurvey ? 'opened' : ''}</td>
+                        <td className="num">{j.picks ? `${j.picks}/10` : ''}</td>
+                        <td className="num">{j.done ? '✓' : ''}</td>
+                        <td className="num">{j.email ? '✓' : ''}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </details>
+          )}
         </div>
+      )}
+
+      {/* Team only. Everything used to run the test, none of which a partner needs. */}
+      {tab === 'team' && (
+      <>
+      <div className="b3-notes b3-try">
+        <h3 className="b2-h3">See it and test it</h3>
+        <p className="b2-desc" style={{ marginBottom: 14 }}>
+          These open exactly what a participant sees. A test run records nothing: no click, no survey
+          response, no email.
+        </p>
+        <div className="b3-try-row">
+          <a className="btn sm" href="/offer?test=1" target="_blank" rel="noreferrer">Test the flyer</a>
+          <a className="btn ghost sm" href="/plan?test=1" target="_blank" rel="noreferrer">Test the page behind it</a>
+          <a className="btn ghost sm" href="/packages?test=1" target="_blank" rel="noreferrer">Test the survey</a>
+        </div>
+      </div>
+
+      <div className="b3-notes">
+        <h3 className="b2-h3">Links to send</h3>
+        <p className="b2-desc" style={{ marginBottom: 6 }}>
+          <b>Copy</b> gives the real link, which records. <b>Test it</b> opens the same link as a test run, so
+          you can check it works before sending it. What each link has brought in is under{' '}
+          <Link to={tabTo('results')}>What people did</Link>.
+        </p>
+
+        <h4 className="b2-resp-h4" style={{ marginTop: 20 }}>For the invitations</h4>
+        <ul className="b3-send">
+          {INVITES.map(([tag, who]) => sendRow(who, `${siteOrigin}/offer?src=${tag}`, `/offer?src=${tag}&test=1`))}
+        </ul>
+        <p className="b2-fine">
+          For a new place, add <code>?src=instagram</code> to the flyer link, one tag per platform, and it
+          gets its own row in What people did.
+        </p>
+
+        <h4 className="b2-resp-h4" style={{ marginTop: 20 }}>For the supervised sessions</h4>
+        <ul className="b3-send">
+          {['saba', 'derek', 'allie'].map((who) => sendRow(who[0].toUpperCase() + who.slice(1), `${siteOrigin}/offer?src=interview-${who}`, `/offer?src=interview-${who}&test=1`))}
+        </ul>
+        <p className="b2-fine">
+          Open your own link on the participant&rsquo;s screen and say nothing. Your sessions appear under
+          your name, so the five-user bet never mixes with the links we post.
+        </p>
+
+        <h4 className="b2-resp-h4" style={{ marginTop: 20 }}>Straight to the survey</h4>
+        <ul className="b3-send">
+          {sendRow('Survey only', SURVEY_LINK, '/packages?src=survey-link&test=1')}
+        </ul>
+        <p className="b2-fine">
+          This skips the flyer and the page, and it is the link the &ldquo;Copy survey link&rdquo; button gives.
+          Survey links copied before Dec 6 had no tag, and some used this site&rsquo;s other address,{' '}
+          <code>kp-fung-saffreon.vercel.app/packages</code>. Those still work. Without a tag, a visit shows as
+          direct or under the site it came from.
+        </p>
+      </div>
+
+      <div className="b3-notes">
+        <h3 className="b2-h3">What the survey asks now (round 2)</h3>
+        <ul className="b3-survey-list">
+          {SURVEY_BENEFITS.map((b) => (
+            <li key={b.id}>
+              <span className="lp-list-ico"><BenefitIcon name={b.icon} size={16} /></span>
+              <span><b>{b.name}.</b> {b.blurb}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="b2-fine">Ten screens, two packages of three each time. Dental and vision are no longer offered.</p>
+      </div>
+
+      {/* Addresses. Closed until opened, so the tab is safe to have on a shared screen. */}
+      {interest && interest.count > 0 && (
+        <details className="b3-list">
+          <summary>
+            Interest list: {interest.count} {interest.count === 1 ? 'email' : 'emails'}
+            {interest.keen > interest.count && ` (${interest.keen - interest.count} said yes without leaving one)`}
+          </summary>
+          <div className="b2-ci-wrap">
+            <table className="b2-ci">
+              <thead><tr><th>Email</th><th>Left</th><th>Their top benefit</th><th>Source</th></tr></thead>
+              <tbody>
+                {interest.list.map((f, i) => (
+                  <tr key={f.email + i}>
+                    <td className="b2-ci-name"><a href={`mailto:${f.email}`}>{f.email}</a></td>
+                    <td>{f.created_at ? new Date(f.created_at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : ''}</td>
+                    <td>{f.top_benefit || ''}</td>
+                    <td>{f.source || 'unknown'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="b2-fine">
+            These people were told a student research team would send them results. Nothing goes to
+            anyone outside the team unless the survey says so first. Rows left before Nov 17 have no
+            source recorded, so they show as unknown.
+          </p>
+        </details>
+      )}
+      </>
       )}
     </div>
   )

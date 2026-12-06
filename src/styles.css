@@ -923,7 +923,36 @@ footer.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);co
 .b3-step-n{font-family:var(--serif); font-size:30px; font-weight:600; color:var(--brand); line-height:1.05; font-variant-numeric:tabular-nums}
 .b3-step-l{font-size:13px; font-weight:600}
 .b3-step-p{font-size:12px; color:var(--muted)}
-@media (max-width:680px){ .b3-funnel{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* Bet #3 in three parts: the tabs, the one table by link, and the links to send. */
+.b3-tabs{margin-bottom:0}
+.b3-funnel{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media (max-width:1240px){ .b3-funnel{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.b3-by{min-width:900px; border-collapse:separate; border-spacing:0}
+.b3-by th,.b3-by td{border-bottom:0}
+.b3-by th.num{white-space:normal; text-align:right}
+.b3-by thead th:not(:last-child){box-shadow:1px 0 0 var(--surface-2)}
+.b3-by td.b2-ci-name{display:table-cell}
+.b3-by thead th:first-child,.b3-by td:first-child{position:sticky; left:0; z-index:1}
+.b3-by td:first-child{background:var(--surface)}
+.b3-group th span{position:sticky; left:0}
+.b3-by .b3-total td:first-child{background:var(--surface-2)}
+.b3-group th{background:transparent; padding:14px 0 6px; font-size:12px; letter-spacing:.06em; color:var(--brand); border-top:0}
+.b3-total td{background:var(--surface-2); font-weight:700}
+.b3-done td{background:color-mix(in srgb, var(--good) 13%, transparent)}
+.b3-send{list-style:none; margin:0; padding:0}
+.b3-send-row{display:grid; grid-template-columns:minmax(84px,130px) minmax(0,1fr) auto; gap:6px 14px; align-items:center; padding:9px 0; border-top:1px solid var(--line)}
+.b3-send-who{font-weight:600; font-size:13.5px}
+.b3-send-url{font-size:12.5px; overflow-wrap:anywhere}
+.b3-send-acts{display:flex; gap:6px}
+.b3-send-acts a.btn{text-decoration:none}
+@media (max-width:620px){
+  .b3-send-row{grid-template-columns:minmax(0,1fr) auto}
+  .b3-send-url{grid-column:1 / -1; grid-row:2}
+}
+@media (max-width:680px){
+  .b3-funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .b3-funnel > :last-child:nth-child(odd){grid-column:1 / -1}
+}
 
 /* Public flyer page (/offer) */
 .offer-wrap{min-height:100vh; background:#eef1f6; padding:24px 16px 132px; display:flex; justify-content:center; align-items:flex-start}
