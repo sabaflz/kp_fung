@@ -6,9 +6,12 @@ import final from './final.jsx'
 import mock from './mock.jsx'
 import update from './update.jsx'
 import showcase from './showcase.jsx'
+import showcase2 from './showcase2.jsx'
 
 // Each deck lives here, keyed by the id used in /present/<id>.
-export const DECKS = { bet1, bet2, bet3, nov20, mock, update, final, showcase }
+// showcase2 is reachable at /present/showcase2 but is not in DECK_LIST yet, so
+// the Presentations page does not show it until the team makes it current.
+export const DECKS = { bet1, bet2, bet3, nov20, mock, update, final, showcase, showcase2 }
 
 /* The order and labels the Presentations page shows, oldest first. `stage`
    says where in the project the deck sits, since the file names alone do not
