@@ -76,6 +76,20 @@ export default function Deck({ deckId = 'bet1' }) {
 
   useEffect(() => { load() }, [load])
 
+  // Default presenter notes also live in the deck_notes table, which only the
+  // team can read. A slide's own notes are used while it has them; a slide
+  // without any takes them from the table. If the table cannot be read, the
+  // deck works exactly as before.
+  const [dbNotes, setDbNotes] = useState(null)
+  useEffect(() => {
+    if (!team) return
+    let on = true
+    supabase.from('deck_notes').select('notes').eq('deck_id', deckId).maybeSingle()
+      .then(({ data, error }) => { if (on && !error && data?.notes) setDbNotes(data.notes) }, () => {})
+    return () => { on = false }
+  }, [team, deckId])
+  const defaultNote = (s) => s.notes || dbNotes?.[`${s.nk || s.id}.notes`] || ''
+
   // The deck used to read the saved text once and never again, so two people
   // with it open never saw each other's work and it looked as if saving did
   // nothing. Refetch whenever the tab comes back to the front, which is what
@@ -171,7 +185,7 @@ export default function Deck({ deckId = 'bet1' }) {
   const downloadNotes = () => {
     const lines = [deck.title, 'Presenter notes', '']
     deck.slides.forEach((s, k) => {
-      const text = overrides[`${s.nk || s.id}.notes`] ?? s.notes ?? ''
+      const text = overrides[`${s.nk || s.id}.notes`] ?? defaultNote(s)
       lines.push('----------------------------------------', `Slide ${k + 1} of ${deck.slides.length}${s.who ? ` · ${s.who}` : ''}`, '', String(text).trim() || '(no notes)', '')
     })
     const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' })
@@ -216,7 +230,7 @@ export default function Deck({ deckId = 'bet1' }) {
               <p className="script-note">This shows the notes as they are saved right now. Reload the tab after anyone edits.</p>
               {deck.slides.map((s, k) => {
                 const [line, bg] = tint(s.who)
-                const text = String(overrides[`${s.nk || s.id}.notes`] ?? s.notes ?? '').trim()
+                const text = String(overrides[`${s.nk || s.id}.notes`] ?? defaultNote(s)).trim()
                 return (
                   <section key={s.id} className="script-slide" style={{ borderLeftColor: line, background: bg }}>
                     <header><b style={{ color: line }}>{s.who || 'Unassigned'}</b><span>Slide {k + 1} of {deck.slides.length}</span></header>
@@ -257,7 +271,7 @@ export default function Deck({ deckId = 'bet1' }) {
           {team && notes && (
             <div className="deck-notes">
               <span className="deck-notes-k">Presenter notes · slide {i + 1}{slide.who ? ` · ${slide.who} speaks` : ''}</span>
-              <p><T p={`${slide.nk || slide.id}.notes`}>{slide.notes}</T></p>
+              <p><T p={`${slide.nk || slide.id}.notes`}>{defaultNote(slide)}</T></p>
             </div>
           )}
         </div>

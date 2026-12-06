@@ -116,7 +116,7 @@ declare
   intake text[] := array['bet2_responses', 'bet2_followups', 'landing_events'];
   workspace text[] := array[
     'interviews', 'question_sets', 'questions', 'shares', 'settings',
-    'meeting_notes', 'needs_questions', 'deck_content'
+    'meeting_notes', 'needs_questions', 'deck_content', 'deck_notes'
   ];
   t text;
   p record;
@@ -158,7 +158,8 @@ begin
       continue;
     end if;
 
-    -- Reading: team and viewers, except the interest list.
+    -- Reading: team and viewers, except the interest list and the
+    -- presenter notes.
     --
     -- bet2_followups holds the email addresses people left. The survey
     -- tells them a student research team is keeping their address to
@@ -166,7 +167,10 @@ begin
     -- list to a health insurer. So the partners do not get it by
     -- default. If the team decides to share it and says so in the
     -- survey, add bet2_followups to viewer_readable below and re-run.
-    if t = 'bet2_followups' then
+    --
+    -- deck_notes holds the presenter notes: what the team says out loud
+    -- with each slide. The team reads them and the partners do not.
+    if t in ('bet2_followups', 'deck_notes') then
       execute format(
         'create policy "team can read" on public.%I for select
            to authenticated using (public.is_team())', t);
@@ -230,6 +234,15 @@ select tablename, cmd, policyname
 from pg_policies
 where schemaname = 'public'
 order by tablename, cmd, policyname;
+
+-- Two rows to look for in that list. The interest list and the
+-- presenter notes must each show "team can read" for SELECT, and
+-- neither may show "team or viewer can read":
+select tablename, policyname
+from pg_policies
+where schemaname = 'public' and cmd = 'SELECT'
+  and tablename in ('bet2_followups', 'deck_notes')
+order by tablename;
 
 -- ============================================================
 -- IF YOU LOCK YOURSELF OUT
