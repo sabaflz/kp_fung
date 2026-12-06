@@ -1402,13 +1402,33 @@ div.pt-tile-open{cursor:default}
 /* The second showcase deck ("Jordan isn't sick") has its own colours, so its
    slide sweep is lime, and its pieces rise in when a slide opens. Print and
    reduced motion show everything at rest. */
-.sld-in:has(.s2)::after{background:linear-gradient(90deg, rgba(201,242,107,0) 0%, #C9F26B 55%, #FFFFFF 100%)}
+.sld-in:has(.s2)::after{background:linear-gradient(90deg, rgba(146,204,240,0) 0%, #92CCF0 55%, #FFFFFF 100%)}
 .s2-rise{animation:s2Rise .7s cubic-bezier(.2,.7,.2,1) both}
 .s2-d1{animation-delay:.1s}.s2-d2{animation-delay:.2s}.s2-d3{animation-delay:.32s}.s2-d4{animation-delay:.44s}
 @keyframes s2Rise{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
 .s2-ring-fg{transition:stroke-dashoffset .5s cubic-bezier(.3,.6,.2,1), stroke .4s ease}
-@media (prefers-reduced-motion: reduce){.s2-rise{animation:none}}
-@media print{.s2-rise{animation:none !important; opacity:1 !important; transform:none !important}}
+/* The drawn cast (src/decks/cast.jsx): a slow nod, a blink, a wave. */
+.s2-up{animation:s2Up .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes s2Up{from{transform:translateY(64%)}to{transform:none}}
+.s2-from-r{animation:s2FromR .85s cubic-bezier(.2,.7,.2,1) .15s both}
+@keyframes s2FromR{from{opacity:0; transform:translateX(120px)}to{opacity:1; transform:none}}
+.s2-float{animation:s2Float 4.2s ease-in-out infinite}
+@keyframes s2Float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.cast-bob{animation:castBob 5s ease-in-out infinite}
+@keyframes castBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+.cast-eye{transform-box:fill-box; transform-origin:center; animation:castBlink 4.8s infinite}
+@keyframes castBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.cast-wave-r{animation:castWaveR .85s ease-in-out .5s 4}
+.cast-wave-l{animation:castWaveL .85s ease-in-out .5s 4}
+@keyframes castWaveR{0%,100%{transform:rotate(0)}50%{transform:rotate(17deg)}}
+@keyframes castWaveL{0%,100%{transform:rotate(0)}50%{transform:rotate(-17deg)}}
+.cast-still .cast-bob,.cast-still .cast-eye{animation:none}
+@media (prefers-reduced-motion: reduce){.s2-rise,.s2-up,.s2-from-r,.s2-float,.cast-bob,.cast-eye,.cast-wave-r,.cast-wave-l{animation:none}}
+@media print{
+  .s2-rise,.s2-up,.s2-from-r,.s2-float{animation:none !important; opacity:1 !important; transform:none !important}
+  .cast-bob,.cast-eye,.cast-wave-r,.cast-wave-l{animation:none !important}
+  .s2-who{display:none !important}
+}
 
 /* The full script in its own tab. */
 .script-page{min-height:100vh; background:#FBFAF7; color:#16233E; padding:36px 16px 80px; overflow-y:auto; position:fixed; inset:0}
