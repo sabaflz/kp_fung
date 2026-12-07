@@ -5,7 +5,7 @@ import { BENEFIT_BY_ID, R2_BY_ID } from '../data/packages.js'
 import Prototype from '../pages/Prototype.jsx'
 import { PARTS as P } from './final.jsx'
 import { MOCK_PARTS as M } from './mock.jsx'
-import { Person, Face, Peep } from './cast.jsx'
+import { Person, Face, Peep, Bust } from './cast.jsx'
 import sabaPhoto from './team/saba.jpg'
 import derekPhoto from './team/derek.jpg'
 import alliePhoto from './team/allie.jpg'
@@ -103,30 +103,31 @@ const Top = ({ ey, eyp, h, hp, size = 42, c = TEXT, ec = BLUE }) => (
   </div>
 )
 
-/* The three of us. Names, fields and links are shared by the team slide and
-   the close, so an edit to one shows on both. */
+/* The three of us: names, fields and links, for the closing slide. A link
+   shows once there is a real one. */
 const LINK_TO_FILL = 'linkedin.com/in/…'
 const PEOPLE = [
   { id: 'saba', first: 'Saba', name: 'Saba Feilizadeh', study: 'Computer Science', photo: sabaPhoto, link: 'linkedin.com/in/saba-feilizadeh' },
   { id: 'derek', first: 'Derek', name: 'Derek Hernandez Alonso', study: 'Integrative Biology', photo: derekPhoto, link: 'linkedin.com/in/derek-hdz-alonso' },
-  { id: 'allie', first: 'Allie', name: 'Alexandra Arcaro', study: 'Neuroscience · Public Policy minor', photo: alliePhoto, link: 'linkedin.com/in/\nalexandra-arcaro-5457a4352' },
+  { id: 'allie', first: 'Allie', name: 'Alexandra Arcaro', study: 'Neuroscience · Public Policy', photo: alliePhoto, link: 'linkedin.com/in/\nalexandra-arcaro-5457a4352' },
 ]
 const Photo = ({ src, name, size = 200, ring = KPB, gap = CARD }) => (
   <img src={src} alt={name} width={size} height={size} style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', display: 'block', flex: 'none', boxShadow: `0 0 0 ${Math.max(3, size / 40)}px ${gap}, 0 0 0 ${Math.max(6, size / 18)}px ${ring}` }} />
 )
 
-/* Who is speaking: a tiny version of the speaker's own character, holding a
-   mic, with their first name under it. Bottom left on every slide. It is for
-   the three of us on the day, so it is left out of edit mode and print. */
+/* Who is speaking: a small head-and-shoulders of the speaker's own character,
+   holding a mic, with their first name under it. Bottom left on every slide.
+   It is for the three of us on the day, so it is left out of edit mode and
+   print. */
 function Who({ n }) {
   const { editing } = useDeckContent()
   if (editing) return null
   return (
     <span className="s2-who" aria-hidden="true" style={{ position: 'absolute', left: 6, bottom: 7, zIndex: 5, width: 62, display: 'flex', flexDirection: 'column', alignItems: 'center', pointerEvents: 'none' }}>
-      <span style={{ width: 62, height: 94, borderRadius: 31, background: 'rgba(255,255,255,.96)', boxShadow: '0 0 0 1px rgba(0,59,113,.16), 0 6px 16px rgba(0,30,70,.22)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-        <Person who={n.toLowerCase()} h={118} hold="mic" shadow={false} style={{ marginBottom: 5 }} />
+      <span style={{ width: 62, height: 90, borderRadius: 26, overflow: 'hidden', background: 'rgba(255,255,255,.96)', boxShadow: '0 0 0 1px rgba(0,59,113,.16), 0 6px 16px rgba(0,30,70,.22)', display: 'block' }}>
+        <Bust who={n.toLowerCase()} w={62} />
       </span>
-      <span style={{ marginTop: -9, position: 'relative', background: NAVY, color: '#FFFFFF', borderRadius: 999, padding: '2px 10px 3px', fontFamily: SANS, fontSize: 13, fontWeight: 700, lineHeight: 1.3, boxShadow: '0 0 0 2px rgba(255,255,255,.92)' }}>{n}</span>
+      <span style={{ marginTop: -6, position: 'relative', background: NAVY, color: '#FFFFFF', borderRadius: 999, padding: '2px 10px 3px', fontFamily: SANS, fontSize: 13, fontWeight: 700, lineHeight: 1.3, boxShadow: '0 0 0 2px rgba(255,255,255,.92)' }}>{n}</span>
     </span>
   )
 }
@@ -212,26 +213,6 @@ function Challenge({ at = 1 }) {
     </div>
   )
 }
-
-/* 5 · Who asked. Our photos, each with the small character that stands in
-   for us through the rest of the talk. */
-const Team = () => (
-  <div className="s2" style={page(TINT, TEXT, { padding: '44px 72px 48px', gap: 24, justifyContent: 'center' })}>
-    <Top eyp="tw.ey" ey="Who asked" hp="tw.h" h="Three students. One question." size={50} c={NAVY} />
-    <div style={{ display: 'flex', gap: 20, alignItems: 'stretch' }}>
-      {PEOPLE.map((p, i) => (
-        <div key={p.id} className={`s2-rise s2-d${i + 2}`} style={{ flex: 1, background: CARD, borderRadius: 26, padding: '30px 24px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', boxShadow: '0 14px 40px rgba(0,59,113,.10)' }}>
-          <div style={{ position: 'relative' }}>
-            <Photo src={p.photo} name={p.name} size={236} />
-            <div style={{ position: 'absolute', right: -50, bottom: -12 }}><Person who={p.id} h={124} raise="r" wave delay={i * 0.7} /></div>
-          </div>
-          <p style={{ ...big(27, NAVY), lineHeight: 1.14, marginTop: 26 }}><T p={`tm.n${i}`}>{p.name}</T></p>
-          <p style={{ fontSize: 17.5, lineHeight: 1.35, color: MUTE, margin: '6px 0 0', fontWeight: 500 }}><T p={`tm.s${i}`}>{p.study}</T></p>
-        </div>
-      ))}
-    </div>
-  </div>
-)
 
 /* 1 · Jordan walks on. The interview is real and the name is changed; the
    drawing is made up. He comes in from the left wearing a name tag, puts on
@@ -468,7 +449,7 @@ function Room({ at = 1, live = false }) {
   )
 }
 
-/* 8 · The word "equivalent", answered with two people and two rings. Figures
+/* 5 · The word "equivalent", answered with two people and two rings. Figures
    are from the team's market review; the source says two thirds of plans, so
    the slide says plans. */
 const Equivalent = () => (
@@ -568,7 +549,7 @@ const Onward = ({ bg = MIST }) => (
   </span>
 )
 
-/* 9 · Step one: do people want it at all? Two choices, and where the five
+/* 8 · Step one: do people want it at all? Two choices, and where the five
    people stood. */
 const First = () => (
   <div className="s2" style={page(MIST, TEXT, { gap: 20, padding: '44px 72px 60px', justifyContent: 'center' })}>
@@ -611,7 +592,7 @@ const First = () => (
   </div>
 )
 
-/* 10 · Step two: what goes in it? Two live charts. Round 1 and round 2 sit
+/* 9 · Step two: what goes in it? Two live charts. Round 1 and round 2 sit
    side by side and are never added together. Dental and vision are crossed
    out where they stood: wanted, and usually sold as plans of their own. */
 const TAKEN_OUT = ['dental', 'vision']
@@ -669,7 +650,7 @@ function Picks() {
   )
 }
 
-/* 11 · Step three: could people find it on their own? Somebody with a
+/* 10 · Step three: could people find it on their own? Somebody with a
    magnifying glass looks all over our first flyer and cannot find the button,
    because it sat below the bottom of the screen. One click: the rebuilt flyer,
    and she finds it. The count is everyone who has finished it since, alone,
@@ -699,11 +680,19 @@ function Flyer({ at = 1 }) {
           <span style={{ fontSize: 17, fontWeight: 700, color: '#FFD9C2' }}><T p="fl.below">The button was down here, below the screen</T></span>
           <span aria-hidden="true" style={{ background: '#1B3A8C', color: '#FFFFFF', borderRadius: 999, padding: '7px 16px', fontSize: 13, fontWeight: 700, whiteSpace: 'nowrap', opacity: 0.8 }}>See what is included →</span>
         </div>
-        {/* the person looking for it */}
-        <div aria-hidden="true" style={{ position: 'absolute', left: fixed ? 372 : 8, top: fixed ? 309 : 262, transition: 'left 1.1s cubic-bezier(.3,.8,.3,1), top 1.1s cubic-bezier(.3,.8,.3,1)' }}>
+        {/* where the button is on the rebuilt flyer, ringed, and the same button drawn large so the room can read it */}
+        <span aria-hidden="true" className={fixed ? 's2-ping' : undefined} style={{ position: 'absolute', left: 455, top: 345, width: 110, height: 33, boxSizing: 'border-box', borderRadius: 999, border: '3px solid #FEC941', opacity: fixed ? 1 : 0, transition: 'opacity .4s ease .9s' }} />
+        <Pop on={fixed} delay={fixed ? 1.1 : 0} style={{ position: 'absolute', left: 262, top: 262, transformOrigin: '76% 100%' }}>
+          <div aria-hidden="true" style={{ position: 'relative', background: '#1B3A8C', color: '#FFFFFF', borderRadius: 999, padding: '13px 30px 14px', fontSize: 24, fontWeight: 800, whiteSpace: 'nowrap', boxShadow: '0 0 0 4px #FEC941, 0 14px 34px rgba(0,0,0,.4)' }}>
+            <span style={{ position: 'absolute', left: 238, bottom: -12, width: 22, height: 22, background: '#1B3A8C', transform: 'rotate(45deg)', boxShadow: '4px 4px 0 0 #FEC941' }} />
+            <span style={{ position: 'relative' }}>See what is included →</span>
+          </div>
+        </Pop>
+        {/* the person looking for it: she ends up beside the button, not on it */}
+        <div aria-hidden="true" style={{ position: 'absolute', left: fixed ? 562 : 70, top: fixed ? 310 : 262, transition: 'left 1.1s cubic-bezier(.3,.8,.3,1), top 1.1s cubic-bezier(.3,.8,.3,1)' }}>
           <div className={fixed ? undefined : 's2-search'} style={{ position: 'relative' }}>
-            <Person who="tester" h={190} hold="glass" r={100} raise={fixed ? 'l' : undefined} wave mood={fixed ? 'happy' : 'worried'} walking={!fixed} look={fixed ? 1 : 0} />
-            <span style={{ position: 'absolute', left: 14, top: -22, width: 44, height: 44, borderRadius: '50%', background: fixed ? SKY : '#FFFFFF', color: fixed ? NAVY : FLAME_D, display: 'grid', placeItems: 'center', fontSize: 28, fontWeight: 800, boxShadow: '0 6px 16px rgba(0,0,0,.3)', transition: 'background .4s ease' }}>
+            <Person who="tester" h={190} holdL="glass" l={100} raise={fixed ? 'r' : undefined} wave mood={fixed ? 'happy' : 'worried'} walking={!fixed} look={fixed ? -1 : 0} />
+            <span style={{ position: 'absolute', left: 104, top: -24, width: 44, height: 44, borderRadius: '50%', background: fixed ? SKY : '#FFFFFF', color: fixed ? NAVY : FLAME_D, display: 'grid', placeItems: 'center', fontSize: 28, fontWeight: 800, boxShadow: '0 6px 16px rgba(0,0,0,.3)', transition: 'background .4s ease' }}>
               {fixed ? <svg width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke={NAVY} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" d="M5 12.6l4.4 4.4L19 7.4" /></svg> : '?'}
             </span>
           </div>
@@ -730,7 +719,7 @@ function Flyer({ at = 1 }) {
   )
 }
 
-/* 12 · Step four, and the one not yet tested: how it reaches Jordan. Three
+/* 11 · Step four, and the one not yet tested: how it reaches Jordan. Three
    moments on one line, each drawn as the thing a person would actually see:
    a form, a message, a birthday. Shaped by what our partners said on Dec 3.
    The quote is the real interview's. */
@@ -913,7 +902,7 @@ function Site({ at = 0 }) {
   )
 }
 
-/* 13 · Back to Jordan: how he is doing a few weeks on, and the friend who
+/* 12 · Back to Jordan: how he is doing a few weeks on, and the friend who
    shows him where the allowance is in his plan. Still our story, and it says
    so. It is where the talk turns from what we learned to what we built. */
 const ROSE = '#B83A5E'
@@ -990,7 +979,7 @@ function Back({ at = 2, live = false }) {
   )
 }
 
-/* 14 · The prototype, driven by hand, and on the room's own phones. The phone
+/* 13 · The prototype, driven by hand, and on the room's own phones. The phone
    is the same component the public /try page shows; it records nothing. The
    picture beside it follows the phone: the friend points at the switch, the
    ring fills when the allowance is on, and Jordan is lifting once the gym is
@@ -1067,7 +1056,7 @@ function Demo() {
   )
 }
 
-/* 15 · What our partner could do next. A recommendation, marked as one. */
+/* 14 · What our partner could do next. A recommendation, marked as one. */
 function Next() {
   const n = M.useFinished()
   const Do = ({ k, h, s }) => (
@@ -1112,7 +1101,7 @@ function Next() {
   )
 }
 
-/* 16 · The close, and the team. Jordan walks back into the gym with what is
+/* 15 · The close, and the team. Jordan walks back into the gym with what is
    left of the allowance, and the room is asked what it would do with the
    rest. The slide stays up for questions, so the three of us are the
    picture: large photos, names and links, with the prototype one scan away.
@@ -1187,37 +1176,34 @@ const showcase2 = {
       "This next part is our story, not our data. It's a Tuesday night, and Jordan's about to join a gym. He's saved up the sixty five dollars.\n\nThen his phone lights up. His dad's been in an accident. The bills are coming, and Jordan wants to help.\n\nSo he closes the tab, and the money goes to his family. The first thing to go was the thing that keeps him well." },
 
     { id: 'hands', who: 'Derek', node: says('Derek', <Room />), steps: 2, build: (at) => says('Derek', <Room at={at} live />), notes:
-      "Quick show of hands. Who here has ever done what Jordan just did? Given up a gym membership, a class, or an app to save money?\n\nLook around. That's this room, not our data. But our interviews said the same thing. Cost gets in the way, even for small things. Saba." },
+      "Quick show of hands. Who here has ever done what Jordan just did? Given up a gym membership, a class, or an app to save money?\n\nLook around. That's this room, not our data. But our interviews said the same thing. Cost gets in the way, even for small things. Allie." },
 
-    { id: 'brief', who: 'Saba', node: says('Saba', <Challenge />), steps: 2, build: (at) => says('Saba', <Challenge at={at} />), notes:
-      "People like Jordan are why we're here. In September, Kaiser Permanente gave us a challenge. Many health plans give members over sixty five extra benefits. And one line in our brief stayed with us. Nobody has seriously asked what the equivalent might be for an eighteen to thirty year old.\n\nSo we asked." },
-
-    { id: 'us', who: 'Saba', node: says('Saba', <Team />), notes:
-      "I'm Saba, you've just met Derek, and this is Allie. We're the three students who asked." },
-
-    { id: 'whatif', who: 'Saba', node: says('Saba', <WhatIf />), steps: 2, build: (at) => says('Saba', <WhatIf at={at} />), notes:
-      "And here's where it led us. Go back to Jordan, the night he closed the tab. Nothing was set aside for him.\n\nWhat if something was? Three hundred dollars a year, on top of the health plan, that can only go to health and wellbeing. We call it a wellbeing allowance. It's our idea, not an existing benefit." },
-
-    { id: 'tool', who: 'Saba', node: says('Saba', <Site />), steps: 3, build: (at) => says('Saba', <Site at={at} />), notes:
-      "But an idea isn't evidence. So to test it, we built our own research site. It's behind every number of ours you'll see today, and it's live. This page lines up every benefit across our interviews, our survey, and our choice tests.\n\nThis is where our interviews start. We build a different set of questions for each kind of conversation.\n\nAnd this is our market review. The site stays with our partner. Point it at another question, or another age group, and it runs again. Allie." },
+    { id: 'brief', who: 'Allie', node: says('Allie', <Challenge />), steps: 2, build: (at) => says('Allie', <Challenge at={at} />), notes:
+      "People like Jordan are why we're here. In September, Kaiser Permanente gave us a challenge. Many health plans give members over sixty five extra benefits. And one line in our brief stayed with us. Nobody has seriously asked what the equivalent might be for an eighteen to thirty year old.\n\nSo we asked. I'm Allie, you've just met Derek, and this is Saba." },
 
     { id: 'market', who: 'Allie', node: says('Allie', <Equivalent />), notes:
-      "Remember that word from our brief? The equivalent. Here it is. About two thirds of Medicare Advantage plans include an over the counter allowance, worth about two hundred seventy six dollars a year.\n\nFor people our age, we reviewed ten offerings. Not one is built for eighteen to thirty year olds.\n\nSo an allowance isn't new to health plans. It's new to our generation." },
+      "So, the equivalent of what? Of this. About two thirds of Medicare Advantage plans include an over the counter allowance, worth about two hundred seventy six dollars a year.\n\nFor people our age, we reviewed ten offerings. Not one is built for eighteen to thirty year olds.\n\nSo an allowance isn't new to health plans. It's new to our generation. Saba." },
 
-    { id: 'first', who: 'Allie', node: says('Allie', <First />), notes:
-      "So we tested it, one step at a time. First, would people our age even want it? We asked five people to choose. A bundle someone picked for them, or money they control. All five chose the money.\n\nFive people is a small test, but a clear answer. So we kept the allowance. Next, what goes in it? Derek." },
+    { id: 'whatif', who: 'Saba', node: says('Saba', <WhatIf />), steps: 2, build: (at) => says('Saba', <WhatIf at={at} />), notes:
+      "So go back to Jordan, the night he closed the tab. Nothing was set aside for him.\n\nWhat if something was? Three hundred dollars a year, on top of the health plan, that can only go to health and wellbeing. We call it a wellbeing allowance. It's our idea, not an existing benefit." },
+
+    { id: 'tool', who: 'Saba', node: says('Saba', <Site />), steps: 3, build: (at) => says('Saba', <Site at={at} />), notes:
+      "But an idea isn't evidence. So to test it, we built our own research site. It's behind every number of ours you'll see today, and it's live. This page lines up every benefit across our interviews, our survey, and our choice tests.\n\nThis is where our interviews start. We build a different set of questions for each kind of conversation.\n\nAnd this is the market review Allie just showed you. The site stays with our partner. Point it at another question, or another age group, and it runs again. Derek." },
+
+    { id: 'first', who: 'Derek', node: says('Derek', <First />), notes:
+      "So we tested it, one step at a time. First, would people our age even want it? We asked five people to choose. A bundle someone picked for them, or money they control. All five chose the money.\n\nFive people is a small test, but a clear answer. So we kept the allowance." },
 
     { id: 'picks', who: 'Derek', node: says('Derek', <Picks />), notes:
-      "To find out, we gave people options. Ten times each, they picked between two packages.\n\nIn round one, dental came out on top. But dental and vision usually come as their own plans, and we couldn't find a piece small enough to add and still worth having. So we took both out, and ran it again.\n\nRound two is on the right, live. It's a small sample, mostly twenty one to twenty three year olds, so it's a direction, not a ranking.\n\nThat's how we landed on three. Everyday health, mental wellbeing, and physical wellbeing." },
+      "Next, what goes in it? We gave people options. Ten times each, they picked between two packages.\n\nIn round one, dental came out on top. But dental and vision usually come as their own plans, and we couldn't find a piece small enough to add and still worth having. So we took both out, and ran it again.\n\nRound two is on the right, live. It's a small sample, mostly twenty one to twenty three year olds, so it's a direction, not a ranking.\n\nThat's how we landed on three. Everyday health, mental wellbeing, and physical wellbeing. Allie." },
 
-    { id: 'flyer', who: 'Derek', node: says('Derek', <Flyer />), steps: 2, build: (at) => says('Derek', <Flyer at={at} />), notes:
+    { id: 'flyer', who: 'Allie', node: says('Allie', <Flyer />), steps: 2, build: (at) => says('Allie', <Flyer at={at} />), notes:
       "Then, could people find it on their own? We handed our first flyer to five people, and none of them clicked through in the first minute. The button sat below the bottom of the screen.\n\nSo within the week we rebuilt it, with the button on the first screen, and sent it out with nobody there to explain it. The number in the ring is how many people have finished it on their own since." },
 
-    { id: 'moments', who: 'Derek', node: says('Derek', <Moments />), notes:
-      "So how does it reach Jordan? Our partners pushed us on exactly this.\n\nHe's on a parent's plan, so we see three moments. At open enrollment, the subscriber adds it for the family. After enrollment, it's offered to households with someone eighteen to thirty. And at twenty six, the balance rolls over into his own plan.\n\nIn Jordan's own words, if money isn't used here, it can roll over to the next.\n\nWe haven't tested these yet. They're what we'd try next. Saba." },
+    { id: 'moments', who: 'Allie', node: says('Allie', <Moments />), notes:
+      "So how does it reach Jordan? Our partners pushed us on exactly this.\n\nHe's on a parent's plan, so we see three moments. At open enrollment, the subscriber adds it for the family. After enrollment, it's offered to households with someone eighteen to thirty. And at twenty six, the balance rolls over into his own plan.\n\nIn Jordan's own words, if money isn't used here, it can roll over to the next.\n\nWe haven't tested these yet. They're what we'd try next." },
 
-    { id: 'back', who: 'Saba', node: says('Saba', <Back />), steps: 3, build: (at) => says('Saba', <Back at={at} live />), notes:
-      "So, back to Jordan. A few weeks on, he's tired, he's stressed, and his gym bag hasn't moved.\n\nThen a friend shows him something. Hey, have you turned this on? It's in your plan.\n\nIt's the wellbeing allowance. Three hundred dollars a year, already set aside for him. Let's watch him use it." },
+    { id: 'back', who: 'Allie', node: says('Allie', <Back />), steps: 3, build: (at) => says('Allie', <Back at={at} live />), notes:
+      "So, back to Jordan. A few weeks on, he's tired, he's stressed, and his gym bag hasn't moved.\n\nThen a friend shows him something. Hey, have you turned this on? It's in your plan.\n\nIt's the wellbeing allowance. Three hundred dollars a year, already set aside for him. Saba will show you." },
 
     { id: 'try', who: 'Saba', node: says('Saba', <Demo />), notes:
       "This is a working prototype, and you can try it on your own phone.\n\nHere's what his friend showed him. One switch in the plan. Jordan turns it on.\n\nNow he has three hundred dollars for the year. He's at the gym, so he opens physical wellbeing, and picks the membership.\n\nPaid. Sixty five dollars comes off the balance, nothing comes out of his pocket, and he has two hundred thirty five left.\n\nTo be clear, this is our concept for how a pilot could work. It isn't an existing benefit, and the prices are examples." },
