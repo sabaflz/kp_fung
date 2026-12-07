@@ -47,6 +47,12 @@ export const OWNER_KEYS = ['o3xxay8fc3', 't5kahcxr5e', 'njs4icbsqa']
 // up on a projector.
 export const EMBED = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('embed')
 
+// A page opened with ?frame=1 is inside a slide too, but it is one of the
+// team's own pages (the interview question sets), which the read-only view
+// does not have. It only loses the sidebar and the top bar: what the signed-in
+// person can see and do is unchanged, and a partner is sent on as usual.
+export const FRAME = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('frame')
+
 export function isOwner(email) {
   return !EMBED && !!email && OWNER_KEYS.includes(roleKey(email))
 }

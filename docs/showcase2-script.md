@@ -1,176 +1,170 @@
-# Jordan isn’t sick · Showcase, Dec 8: what to say
+# Keeping Jordan well · Showcase, Dec 8: what to say
 
-Every word below is said out loud. This is the same text as the presenter notes at /present/showcase2. The name in each heading is who speaks and is never read out.
+Every word below is said out loud. This is the same text as the presenter notes at /present/showcase2. The name in each heading is who speaks and is never read out. A new paragraph is a beat, and on a slide that builds it is a click.
 
-About 7 minutes 24 seconds of speech, plus the show of hands, the live demo taps and the six second timer.
+About 7 minutes 26 seconds of speech at 140 words a minute (Derek 3:10, Saba 3:24, Allie 0:52), plus the show of hands and the taps on the live demo.
 
 ---
 
-## 1. Saba
+## 1. Derek
 
-*Starts at about 0:00. About 22 seconds.*
+*Starts at about 0:00. About 29 seconds.*
 
-In September, Kaiser Permanente gave us a challenge. Many health plans give members over sixty five extra benefits on top of their plan. And one line in our brief stayed with us. Nobody has seriously asked what the equivalent might be for an eighteen to thirty year old.
+This is Jordan. That's not his real name, but he's real. We interviewed him in October.
 
-So we asked.
+He's twenty one. He works, he goes to school, and he's had health insurance his whole life.
 
-## 2. Saba
-
-*Starts at about 0:22. About 6 seconds.*
-
-I'm Saba, and this is Derek and Allie. We're the three students who asked.
-
-## 3. Derek
-
-*Starts at about 0:28. About 29 seconds.*
-
-One of the people we asked was Jordan. I sat down with him in October. Jordan's twenty one. He works, he goes to school, and he's had health insurance his whole life.
-
-And Jordan isn't sick. He doesn't need to see a doctor.
-
-But Jordan wants to sleep better, manage stress, and stay active.
+And Jordan's healthy. What he wants is to sleep better, manage stress, and stay active.
 
 None of that is a doctor's visit. So Jordan pays for it himself.
 
-## 4. Derek
+And one night, he's ready to start.
 
-*Starts at about 0:57. About 31 seconds.*
+## 2. Derek
 
-Now picture Jordan's next three months. This part is our story, not our data.
+*Starts at about 0:29. About 30 seconds.*
 
-He's saved up for one thing. He picks the gym, and lets the sleep program go.
+This next part is our story, not our data. It's a Tuesday night, and Jordan's about to join a gym. He's saved up the sixty five dollars.
 
-Then his dad's in an accident. The bills pile up, and the gym's the first thing Jordan drops.
+Then his phone lights up. His dad's been in an accident. The bills are coming, and Jordan wants to help.
 
-Next month, his sister breaks her hand. No gym again.
+So he closes the tab, and the money goes to his family. The first thing to go was the thing that keeps him well.
 
-Jordan still isn't sick. But the first thing to go was what keeps him well.
+## 3. Derek
 
-## 5. Derek
+*Starts at about 0:59. About 22 seconds.*
 
-*Starts at about 1:28. About 20 seconds.*
+Quick show of hands. Who here has ever done what Jordan just did? Given up a gym membership, a class, or an app to save money?
 
-Quick show of hands. Who here has ever cancelled a gym membership, a class, or an app to save money?
+Look around. That's this room, not our data. But our interviews said the same thing. Cost gets in the way, even for small things. Saba.
 
-Look around. That's just this room. It isn't our data.
+## 4. Saba
 
-But it's what our interviews told us. Cost gets in the way, even for small things.
+*Starts at about 1:21. About 23 seconds.*
 
-## 6. Allie
+People like Jordan are why we're here. In September, Kaiser Permanente gave us a challenge. Many health plans give members over sixty five extra benefits. And one line in our brief stayed with us. Nobody has seriously asked what the equivalent might be for an eighteen to thirty year old.
 
-*Starts at about 1:48. About 36 seconds.*
+So we asked.
 
-So back to that word from our brief. The equivalent of what?
+## 5. Saba
 
-Of this. About two thirds of Medicare Advantage plans include an over the counter allowance, worth about two hundred seventy six dollars a year.
+*Starts at about 1:44. About 7 seconds.*
 
-Then we looked at what's out there for people our age. We reviewed ten offerings from eight insurers, and not one is built for eighteen to thirty year olds. It's mostly discount portals and apps.
+I'm Saba, you've just met Derek, and this is Allie. We're the three students who asked.
+
+## 6. Saba
+
+*Starts at about 1:51. About 25 seconds.*
+
+And here's where it led us. Go back to Jordan, the night he closed the tab. Nothing was set aside for him.
+
+What if something was? Three hundred dollars a year, on top of the health plan, that can only go to health and wellbeing. We call it a wellbeing allowance. It's our idea, not an existing benefit.
+
+## 7. Saba
+
+*Starts at about 2:16. About 37 seconds.*
+
+But an idea isn't evidence. So to test it, we built our own research site. It's behind every number of ours you'll see today, and it's live. This page lines up every benefit across our interviews, our survey, and our choice tests.
+
+This is where our interviews start. We build a different set of questions for each kind of conversation.
+
+And this is our market review. The site stays with our partner. Point it at another question, or another age group, and it runs again. Allie.
+
+## 8. Allie
+
+*Starts at about 2:53. About 27 seconds.*
+
+Remember that word from our brief? The equivalent. Here it is. About two thirds of Medicare Advantage plans include an over the counter allowance, worth about two hundred seventy six dollars a year.
+
+For people our age, we reviewed ten offerings. Not one is built for eighteen to thirty year olds.
 
 So an allowance isn't new to health plans. It's new to our generation.
 
-## 7. Allie
-
-*Starts at about 2:24. About 26 seconds.*
-
-So what if Jordan had one? Picture those same three months again.
-
-The accident still happens. The bills still come. But Jordan doesn't drop the gym, and he doesn't have to choose.
-
-That's our idea. A wellbeing allowance. Three hundred dollars a year, on top of the health plan, that can only go to health and wellbeing.
-
-Saba will show you.
-
-## 8. Saba
-
-*Starts at about 2:50. About 43 seconds.*
-
-In our story, Jordan's mom adds it when she enrolls the family.
-
-This is a working prototype, and you can try it too.
-
-One extra option at enrollment, the wellbeing allowance. She turns it on, and continues.
-
-Now Jordan has three hundred dollars for the year, and three ways to use it. He opens physical wellbeing, and picks the gym.
-
-Paid. It comes off the balance, and nothing comes out of his pocket. And the sleep program he gave up? There's room for that too.
-
-To be clear, this is our concept, not an existing benefit, and the prices are examples.
-
 ## 9. Allie
 
-*Starts at about 3:33. About 33 seconds.*
+*Starts at about 3:20. About 25 seconds.*
 
-But a good demo isn't evidence. So we made three bets, and we set the bar for each one before we ran it.
+So we tested it, one step at a time. First, would people our age even want it? We asked five people to choose. A bundle someone picked for them, or money they control. All five chose the money.
 
-Bet one. Would people want the choice at all? Five out of five chose money they control over a bundle someone picked for them.
-
-Bet two asked what belongs in it. And bet three asked whether people would act on it. We missed that one, and it taught us the most. Derek has both.
+Five people is a small test, but a clear answer. So we kept the allowance. Next, what goes in it? Derek.
 
 ## 10. Derek
 
-*Starts at about 4:06. About 44 seconds.*
+*Starts at about 3:45. About 41 seconds.*
 
-For bet two, we didn't ask people what they'd like. We made them choose between two packages of equal value.
+To find out, we gave people options. Ten times each, they picked between two packages.
 
-In round one, dental came first. But dental and vision already come with most plans, so we took both out and ran it again.
+In round one, dental came out on top. But dental and vision usually come as their own plans, and we couldn't find a piece small enough to add and still worth having. So we took both out, and ran it again.
 
-Round two is on the right, live. Mental wellbeing and fitness are in front. It's a small sample, mostly twenty one to twenty three year olds, so we read it as a direction, not a ranking.
+Round two is on the right, live. It's a small sample, mostly twenty one to twenty three year olds, so it's a direction, not a ranking.
 
-That's how a long list became three. Everyday health, which none of the plans we reviewed offers, plus mental and physical wellbeing.
+That's how we landed on three. Everyday health, mental wellbeing, and physical wellbeing.
 
 ## 11. Derek
 
-*Starts at about 4:50. About 41 seconds.*
+*Starts at about 4:26. About 32 seconds.*
 
-Bet three is the one we missed. We handed five people our first flyer and started a timer. This is that minute, sped up.
+Then, could people find it on their own? We handed our first flyer to five people, and none of them clicked through in the first minute. The button sat below the bottom of the screen.
 
-Nobody clicked. When we looked again, we saw why. The only button sat below the bottom of the screen.
-
-So we rebuilt it within the week, and sent it out with nobody there to explain it. The number in the ring is how many people have finished it on their own.
-
-Five people is a small test. But what failed wasn't the idea. It was whether the idea could reach the person.
+So within the week we rebuilt it, with the button on the first screen, and sent it out with nobody there to explain it. The number in the ring is how many people have finished it on their own since.
 
 ## 12. Derek
 
-*Starts at about 5:31. About 41 seconds.*
+*Starts at about 4:58. About 36 seconds.*
 
 So how does it reach Jordan? Our partners pushed us on exactly this.
 
-Jordan is on a parent's plan, so Jordan isn't the one who chooses. That gives us three moments. At open enrollment, the subscriber adds it for the family, the way his mom did in our story. After enrollment, it's offered to households with someone eighteen to thirty. And at twenty six, the balance rolls over into his own plan.
+He's on a parent's plan, so we see three moments. At open enrollment, the subscriber adds it for the family. After enrollment, it's offered to households with someone eighteen to thirty. And at twenty six, the balance rolls over into his own plan.
 
-In the real Jordan's words, if money isn't used here, it can roll over to the next.
+In Jordan's own words, if money isn't used here, it can roll over to the next.
 
-We haven't tested these three moments yet.
+We haven't tested these yet. They're what we'd try next. Saba.
 
 ## 13. Saba
 
-*Starts at about 6:12. About 21 seconds.*
+*Starts at about 5:34. About 23 seconds.*
 
-Everything you've seen today comes from one place. We built our own research site.
+So, back to Jordan. A few weeks on, he's tired, he's stressed, and his gym bag hasn't moved.
 
-It runs the survey, tracks every step, logs our interviews, and holds the market review.
+Then a friend shows him something. Hey, have you turned this on? It's in your plan.
 
-Point it at a different question or a different age group, and it runs again. And it stays with our partner.
+It's the wellbeing allowance. Three hundred dollars a year, already set aside for him. Let's watch him use it.
 
 ## 14. Saba
 
-*Starts at about 6:33. About 39 seconds.*
+*Starts at about 5:57. About 41 seconds.*
 
-So what could Kaiser Permanente do next? We recommend piloting a wellbeing allowance with members eighteen to thirty.
+This is a working prototype, and you can try it on your own phone.
 
-First, one conversation. Thirty minutes with whoever runs enrollment, and we'll bring the prototype.
+Here's what his friend showed him. One switch in the plan. Jordan turns it on.
 
-Then pilot it at one of those three moments, and set the bar before it starts, the way we did.
+Now he has three hundred dollars for the year. He's at the gym, so he opens physical wellbeing, and picks the membership.
 
-And let the pilot set the price. We chose not to test it.
+Paid. Sixty five dollars comes off the balance, nothing comes out of his pocket, and he has two hundred thirty five left.
 
-This fits something Kaiser Permanente already believes in, and that's prevention. Supporting people earlier and helping them stay healthy, instead of waiting until they need medical care.
+To be clear, this is our concept for how a pilot could work. It isn't an existing benefit, and the prices are examples.
 
 ## 15. Saba
 
-*Starts at about 7:12. About 12 seconds.*
+*Starts at about 6:38. About 33 seconds.*
 
-Jordan isn't sick. Let's keep it that way.
+So what could Kaiser Permanente do next? We recommend piloting a wellbeing allowance with members eighteen to thirty.
 
-Thank you. The prototype is on the screen if you want to try it, and we'd love your questions.
+First, one conversation. Thirty minutes with whoever runs enrollment.
+
+Then pilot it at one of those three moments, and set the bar before it starts.
+
+And let the pilot set the price. We chose not to test it.
+
+It fits something Kaiser Permanente already believes in, and that's prevention. Helping people stay healthy, before they need medical care.
+
+## 16. Saba
+
+*Starts at about 7:11. About 15 seconds.*
+
+So picture Jordan, walking back into the gym, with two hundred thirty five dollars left.
+
+What would you use the rest for?
+
+Thank you. The prototype's on the screen, and we'd love your questions.
 

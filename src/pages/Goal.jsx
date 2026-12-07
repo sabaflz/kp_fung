@@ -52,7 +52,7 @@ export default function Goal() {
             because we chose not to test it.
           </p>
           <div className="goal-rec-links">
-            <Link className="btn sm" to="/present/showcase">See the showcase deck</Link>
+            <Link className="btn sm" to="/present/showcase2">See the showcase deck</Link>
             <Link className="btn ghost sm" to="/prototype">Try the prototype</Link>
           </div>
         </div>
