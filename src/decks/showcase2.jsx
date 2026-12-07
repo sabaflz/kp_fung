@@ -5,7 +5,7 @@ import { BENEFIT_BY_ID, R2_BY_ID } from '../data/packages.js'
 import Prototype from '../pages/Prototype.jsx'
 import { PARTS as P } from './final.jsx'
 import { MOCK_PARTS as M } from './mock.jsx'
-import { Person, Face, Peep } from './cast.jsx'
+import { Person, Face, Peep, Bust } from './cast.jsx'
 import sabaPhoto from './team/saba.jpg'
 import derekPhoto from './team/derek.jpg'
 import alliePhoto from './team/allie.jpg'
@@ -115,18 +115,19 @@ const Photo = ({ src, name, size = 200, ring = KPB, gap = CARD }) => (
   <img src={src} alt={name} width={size} height={size} style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', display: 'block', flex: 'none', boxShadow: `0 0 0 ${Math.max(3, size / 40)}px ${gap}, 0 0 0 ${Math.max(6, size / 18)}px ${ring}` }} />
 )
 
-/* Who is speaking: a tiny version of the speaker's own character, holding a
-   mic, with their first name under it. Bottom left on every slide. It is for
-   the three of us on the day, so it is left out of edit mode and print. */
+/* Who is speaking: a small head-and-shoulders of the speaker's own character,
+   holding a mic, with their first name under it. Bottom left on every slide.
+   It is for the three of us on the day, so it is left out of edit mode and
+   print. */
 function Who({ n }) {
   const { editing } = useDeckContent()
   if (editing) return null
   return (
     <span className="s2-who" aria-hidden="true" style={{ position: 'absolute', left: 6, bottom: 7, zIndex: 5, width: 62, display: 'flex', flexDirection: 'column', alignItems: 'center', pointerEvents: 'none' }}>
-      <span style={{ width: 62, height: 94, borderRadius: 31, background: 'rgba(255,255,255,.96)', boxShadow: '0 0 0 1px rgba(0,59,113,.16), 0 6px 16px rgba(0,30,70,.22)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
-        <Person who={n.toLowerCase()} h={118} hold="mic" shadow={false} style={{ marginBottom: 5 }} />
+      <span style={{ width: 62, height: 90, borderRadius: 26, overflow: 'hidden', background: 'rgba(255,255,255,.96)', boxShadow: '0 0 0 1px rgba(0,59,113,.16), 0 6px 16px rgba(0,30,70,.22)', display: 'block' }}>
+        <Bust who={n.toLowerCase()} w={62} />
       </span>
-      <span style={{ marginTop: -9, position: 'relative', background: NAVY, color: '#FFFFFF', borderRadius: 999, padding: '2px 10px 3px', fontFamily: SANS, fontSize: 13, fontWeight: 700, lineHeight: 1.3, boxShadow: '0 0 0 2px rgba(255,255,255,.92)' }}>{n}</span>
+      <span style={{ marginTop: -6, position: 'relative', background: NAVY, color: '#FFFFFF', borderRadius: 999, padding: '2px 10px 3px', fontFamily: SANS, fontSize: 13, fontWeight: 700, lineHeight: 1.3, boxShadow: '0 0 0 2px rgba(255,255,255,.92)' }}>{n}</span>
     </span>
   )
 }
@@ -679,11 +680,19 @@ function Flyer({ at = 1 }) {
           <span style={{ fontSize: 17, fontWeight: 700, color: '#FFD9C2' }}><T p="fl.below">The button was down here, below the screen</T></span>
           <span aria-hidden="true" style={{ background: '#1B3A8C', color: '#FFFFFF', borderRadius: 999, padding: '7px 16px', fontSize: 13, fontWeight: 700, whiteSpace: 'nowrap', opacity: 0.8 }}>See what is included →</span>
         </div>
-        {/* the person looking for it */}
-        <div aria-hidden="true" style={{ position: 'absolute', left: fixed ? 372 : 8, top: fixed ? 309 : 262, transition: 'left 1.1s cubic-bezier(.3,.8,.3,1), top 1.1s cubic-bezier(.3,.8,.3,1)' }}>
+        {/* where the button is on the rebuilt flyer, ringed, and the same button drawn large so the room can read it */}
+        <span aria-hidden="true" className={fixed ? 's2-ping' : undefined} style={{ position: 'absolute', left: 455, top: 345, width: 110, height: 33, boxSizing: 'border-box', borderRadius: 999, border: '3px solid #FEC941', opacity: fixed ? 1 : 0, transition: 'opacity .4s ease .9s' }} />
+        <Pop on={fixed} delay={fixed ? 1.1 : 0} style={{ position: 'absolute', left: 262, top: 262, transformOrigin: '76% 100%' }}>
+          <div aria-hidden="true" style={{ position: 'relative', background: '#1B3A8C', color: '#FFFFFF', borderRadius: 999, padding: '13px 30px 14px', fontSize: 24, fontWeight: 800, whiteSpace: 'nowrap', boxShadow: '0 0 0 4px #FEC941, 0 14px 34px rgba(0,0,0,.4)' }}>
+            <span style={{ position: 'absolute', left: 238, bottom: -12, width: 22, height: 22, background: '#1B3A8C', transform: 'rotate(45deg)', boxShadow: '4px 4px 0 0 #FEC941' }} />
+            <span style={{ position: 'relative' }}>See what is included →</span>
+          </div>
+        </Pop>
+        {/* the person looking for it: she ends up beside the button, not on it */}
+        <div aria-hidden="true" style={{ position: 'absolute', left: fixed ? 562 : 70, top: fixed ? 310 : 262, transition: 'left 1.1s cubic-bezier(.3,.8,.3,1), top 1.1s cubic-bezier(.3,.8,.3,1)' }}>
           <div className={fixed ? undefined : 's2-search'} style={{ position: 'relative' }}>
-            <Person who="tester" h={190} hold="glass" r={100} raise={fixed ? 'l' : undefined} wave mood={fixed ? 'happy' : 'worried'} walking={!fixed} look={fixed ? 1 : 0} />
-            <span style={{ position: 'absolute', left: 14, top: -22, width: 44, height: 44, borderRadius: '50%', background: fixed ? SKY : '#FFFFFF', color: fixed ? NAVY : FLAME_D, display: 'grid', placeItems: 'center', fontSize: 28, fontWeight: 800, boxShadow: '0 6px 16px rgba(0,0,0,.3)', transition: 'background .4s ease' }}>
+            <Person who="tester" h={190} holdL="glass" l={100} raise={fixed ? 'r' : undefined} wave mood={fixed ? 'happy' : 'worried'} walking={!fixed} look={fixed ? -1 : 0} />
+            <span style={{ position: 'absolute', left: 104, top: -24, width: 44, height: 44, borderRadius: '50%', background: fixed ? SKY : '#FFFFFF', color: fixed ? NAVY : FLAME_D, display: 'grid', placeItems: 'center', fontSize: 28, fontWeight: 800, boxShadow: '0 6px 16px rgba(0,0,0,.3)', transition: 'background .4s ease' }}>
               {fixed ? <svg width="24" height="24" viewBox="0 0 24 24"><path fill="none" stroke={NAVY} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" d="M5 12.6l4.4 4.4L19 7.4" /></svg> : '?'}
             </span>
           </div>

@@ -145,12 +145,12 @@ const HELD = {
       <rect x={x - 11} y={y - 42} width="22" height="40" rx="3" fill="#92CCF0" />
     </g>
   ),
-  // Drawn large on purpose: the speaker in the corner is small.
+  // For the speaker in the corner, held up in front of the chest.
   mic: (x, y) => (
     <g>
-      <rect x={x - 11} y={y - 56} width="22" height="66" rx="10" fill="#FEC941" stroke={DARK} strokeWidth="4.5" />
-      <circle cx={x} cy={y - 76} r="27" fill="#F4F6FA" stroke={DARK} strokeWidth="6" />
-      <path fill="none" stroke="#7C8698" strokeWidth="4.4" strokeLinecap="round" d={`M${x - 13} ${y - 84}H${x + 13}M${x - 16} ${y - 74}H${x + 16}M${x - 12} ${y - 64}H${x + 12}`} />
+      <rect x={x - 7} y={y - 44} width="14" height="52" rx="6.5" fill="#FEC941" stroke={DARK} strokeWidth="3.6" />
+      <circle cx={x} cy={y - 56} r="17" fill="#F4F6FA" stroke={DARK} strokeWidth="4.6" />
+      <path fill="none" stroke="#7C8698" strokeWidth="3.4" strokeLinecap="round" d={`M${x - 8} ${y - 61}H${x + 8}M${x - 8} ${y - 52}H${x + 8}`} />
     </g>
   ),
   book: (x, y) => (
@@ -187,7 +187,7 @@ const HELD = {
   ),
 }
 /* Where a hand rests when it carries something. */
-const REST = { weight: 7, bag: 9, mic: -32 }
+const REST = { weight: 7, bag: 9, mic: -50 }
 
 /* Things that can be put on and taken off again. `gear` is 0 before they are
    on, 1 while they are on, 2 once they have been taken off: they slide on
@@ -343,7 +343,18 @@ export function Person({ who, h = 260, style, ...pose }) {
   )
 }
 
-/* Just the head, in a circle: for name tags and the speaker label. */
+/* Head and shoulders with a microphone: whoever is speaking, in the corner
+   of a slide. `w` is the width in slide pixels. */
+const BUST = [70, 46, 160, 244]
+export function Bust({ who, w = 62, style }) {
+  return (
+    <svg className="cast" viewBox={BUST.join(' ')} width={w} height={Math.round(w * BUST[3] / BUST[2])} aria-hidden="true" style={{ display: 'block', flex: 'none', overflow: 'hidden', ...style }}>
+      <Figure who={who} hold="mic" shadow={false} />
+    </svg>
+  )
+}
+
+/* Just the head, in a circle: for name tags. */
 export function Face({ who, size = 44, bg = '#E6F2F7', ring, mood, style }) {
   return (
     <span aria-hidden="true" style={{ width: size, height: size, borderRadius: '50%', overflow: 'hidden', background: bg, display: 'block', flex: 'none', boxShadow: ring ? `0 0 0 ${Math.max(2, size / 22)}px ${ring}` : undefined, ...style }}>
