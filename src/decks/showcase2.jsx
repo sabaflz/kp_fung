@@ -103,13 +103,13 @@ const Top = ({ ey, eyp, h, hp, size = 42, c = TEXT, ec = BLUE }) => (
   </div>
 )
 
-/* The three of us. Names, fields and links are shared by the team slide and
-   the close, so an edit to one shows on both. */
+/* The three of us: names, fields and links, for the closing slide. A link
+   shows once there is a real one. */
 const LINK_TO_FILL = 'linkedin.com/in/…'
 const PEOPLE = [
   { id: 'saba', first: 'Saba', name: 'Saba Feilizadeh', study: 'Computer Science', photo: sabaPhoto, link: 'linkedin.com/in/saba-feilizadeh' },
   { id: 'derek', first: 'Derek', name: 'Derek Hernandez Alonso', study: 'Integrative Biology', photo: derekPhoto, link: 'linkedin.com/in/derek-hdz-alonso' },
-  { id: 'allie', first: 'Allie', name: 'Alexandra Arcaro', study: 'Neuroscience · Public Policy minor', photo: alliePhoto, link: 'linkedin.com/in/\nalexandra-arcaro-5457a4352' },
+  { id: 'allie', first: 'Allie', name: 'Alexandra Arcaro', study: 'Neuroscience · Public Policy', photo: alliePhoto, link: 'linkedin.com/in/\nalexandra-arcaro-5457a4352' },
 ]
 const Photo = ({ src, name, size = 200, ring = KPB, gap = CARD }) => (
   <img src={src} alt={name} width={size} height={size} style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', display: 'block', flex: 'none', boxShadow: `0 0 0 ${Math.max(3, size / 40)}px ${gap}, 0 0 0 ${Math.max(6, size / 18)}px ${ring}` }} />
@@ -212,26 +212,6 @@ function Challenge({ at = 1 }) {
     </div>
   )
 }
-
-/* 5 · Who asked. Our photos, each with the small character that stands in
-   for us through the rest of the talk. */
-const Team = () => (
-  <div className="s2" style={page(TINT, TEXT, { padding: '44px 72px 48px', gap: 24, justifyContent: 'center' })}>
-    <Top eyp="tw.ey" ey="Who asked" hp="tw.h" h="Three students. One question." size={50} c={NAVY} />
-    <div style={{ display: 'flex', gap: 20, alignItems: 'stretch' }}>
-      {PEOPLE.map((p, i) => (
-        <div key={p.id} className={`s2-rise s2-d${i + 2}`} style={{ flex: 1, background: CARD, borderRadius: 26, padding: '30px 24px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', boxShadow: '0 14px 40px rgba(0,59,113,.10)' }}>
-          <div style={{ position: 'relative' }}>
-            <Photo src={p.photo} name={p.name} size={236} />
-            <div style={{ position: 'absolute', right: -50, bottom: -12 }}><Person who={p.id} h={124} raise="r" wave delay={i * 0.7} /></div>
-          </div>
-          <p style={{ ...big(27, NAVY), lineHeight: 1.14, marginTop: 26 }}><T p={`tm.n${i}`}>{p.name}</T></p>
-          <p style={{ fontSize: 17.5, lineHeight: 1.35, color: MUTE, margin: '6px 0 0', fontWeight: 500 }}><T p={`tm.s${i}`}>{p.study}</T></p>
-        </div>
-      ))}
-    </div>
-  </div>
-)
 
 /* 1 · Jordan walks on. The interview is real and the name is changed; the
    drawing is made up. He comes in from the left wearing a name tag, puts on
@@ -468,7 +448,7 @@ function Room({ at = 1, live = false }) {
   )
 }
 
-/* 8 · The word "equivalent", answered with two people and two rings. Figures
+/* 5 · The word "equivalent", answered with two people and two rings. Figures
    are from the team's market review; the source says two thirds of plans, so
    the slide says plans. */
 const Equivalent = () => (
@@ -568,7 +548,7 @@ const Onward = ({ bg = MIST }) => (
   </span>
 )
 
-/* 9 · Step one: do people want it at all? Two choices, and where the five
+/* 8 · Step one: do people want it at all? Two choices, and where the five
    people stood. */
 const First = () => (
   <div className="s2" style={page(MIST, TEXT, { gap: 20, padding: '44px 72px 60px', justifyContent: 'center' })}>
@@ -611,7 +591,7 @@ const First = () => (
   </div>
 )
 
-/* 10 · Step two: what goes in it? Two live charts. Round 1 and round 2 sit
+/* 9 · Step two: what goes in it? Two live charts. Round 1 and round 2 sit
    side by side and are never added together. Dental and vision are crossed
    out where they stood: wanted, and usually sold as plans of their own. */
 const TAKEN_OUT = ['dental', 'vision']
@@ -669,7 +649,7 @@ function Picks() {
   )
 }
 
-/* 11 · Step three: could people find it on their own? Somebody with a
+/* 10 · Step three: could people find it on their own? Somebody with a
    magnifying glass looks all over our first flyer and cannot find the button,
    because it sat below the bottom of the screen. One click: the rebuilt flyer,
    and she finds it. The count is everyone who has finished it since, alone,
@@ -730,7 +710,7 @@ function Flyer({ at = 1 }) {
   )
 }
 
-/* 12 · Step four, and the one not yet tested: how it reaches Jordan. Three
+/* 11 · Step four, and the one not yet tested: how it reaches Jordan. Three
    moments on one line, each drawn as the thing a person would actually see:
    a form, a message, a birthday. Shaped by what our partners said on Dec 3.
    The quote is the real interview's. */
@@ -913,7 +893,7 @@ function Site({ at = 0 }) {
   )
 }
 
-/* 13 · Back to Jordan: how he is doing a few weeks on, and the friend who
+/* 12 · Back to Jordan: how he is doing a few weeks on, and the friend who
    shows him where the allowance is in his plan. Still our story, and it says
    so. It is where the talk turns from what we learned to what we built. */
 const ROSE = '#B83A5E'
@@ -990,7 +970,7 @@ function Back({ at = 2, live = false }) {
   )
 }
 
-/* 14 · The prototype, driven by hand, and on the room's own phones. The phone
+/* 13 · The prototype, driven by hand, and on the room's own phones. The phone
    is the same component the public /try page shows; it records nothing. The
    picture beside it follows the phone: the friend points at the switch, the
    ring fills when the allowance is on, and Jordan is lifting once the gym is
@@ -1067,7 +1047,7 @@ function Demo() {
   )
 }
 
-/* 15 · What our partner could do next. A recommendation, marked as one. */
+/* 14 · What our partner could do next. A recommendation, marked as one. */
 function Next() {
   const n = M.useFinished()
   const Do = ({ k, h, s }) => (
@@ -1112,7 +1092,7 @@ function Next() {
   )
 }
 
-/* 16 · The close, and the team. Jordan walks back into the gym with what is
+/* 15 · The close, and the team. Jordan walks back into the gym with what is
    left of the allowance, and the room is asked what it would do with the
    rest. The slide stays up for questions, so the three of us are the
    picture: large photos, names and links, with the prototype one scan away.
@@ -1187,37 +1167,34 @@ const showcase2 = {
       "This next part is our story, not our data. It's a Tuesday night, and Jordan's about to join a gym. He's saved up the sixty five dollars.\n\nThen his phone lights up. His dad's been in an accident. The bills are coming, and Jordan wants to help.\n\nSo he closes the tab, and the money goes to his family. The first thing to go was the thing that keeps him well." },
 
     { id: 'hands', who: 'Derek', node: says('Derek', <Room />), steps: 2, build: (at) => says('Derek', <Room at={at} live />), notes:
-      "Quick show of hands. Who here has ever done what Jordan just did? Given up a gym membership, a class, or an app to save money?\n\nLook around. That's this room, not our data. But our interviews said the same thing. Cost gets in the way, even for small things. Saba." },
+      "Quick show of hands. Who here has ever done what Jordan just did? Given up a gym membership, a class, or an app to save money?\n\nLook around. That's this room, not our data. But our interviews said the same thing. Cost gets in the way, even for small things. Allie." },
 
-    { id: 'brief', who: 'Saba', node: says('Saba', <Challenge />), steps: 2, build: (at) => says('Saba', <Challenge at={at} />), notes:
-      "People like Jordan are why we're here. In September, Kaiser Permanente gave us a challenge. Many health plans give members over sixty five extra benefits. And one line in our brief stayed with us. Nobody has seriously asked what the equivalent might be for an eighteen to thirty year old.\n\nSo we asked." },
-
-    { id: 'us', who: 'Saba', node: says('Saba', <Team />), notes:
-      "I'm Saba, you've just met Derek, and this is Allie. We're the three students who asked." },
-
-    { id: 'whatif', who: 'Saba', node: says('Saba', <WhatIf />), steps: 2, build: (at) => says('Saba', <WhatIf at={at} />), notes:
-      "And here's where it led us. Go back to Jordan, the night he closed the tab. Nothing was set aside for him.\n\nWhat if something was? Three hundred dollars a year, on top of the health plan, that can only go to health and wellbeing. We call it a wellbeing allowance. It's our idea, not an existing benefit." },
-
-    { id: 'tool', who: 'Saba', node: says('Saba', <Site />), steps: 3, build: (at) => says('Saba', <Site at={at} />), notes:
-      "But an idea isn't evidence. So to test it, we built our own research site. It's behind every number of ours you'll see today, and it's live. This page lines up every benefit across our interviews, our survey, and our choice tests.\n\nThis is where our interviews start. We build a different set of questions for each kind of conversation.\n\nAnd this is our market review. The site stays with our partner. Point it at another question, or another age group, and it runs again. Allie." },
+    { id: 'brief', who: 'Allie', node: says('Allie', <Challenge />), steps: 2, build: (at) => says('Allie', <Challenge at={at} />), notes:
+      "People like Jordan are why we're here. In September, Kaiser Permanente gave us a challenge. Many health plans give members over sixty five extra benefits. And one line in our brief stayed with us. Nobody has seriously asked what the equivalent might be for an eighteen to thirty year old.\n\nSo we asked. I'm Allie, you've just met Derek, and this is Saba." },
 
     { id: 'market', who: 'Allie', node: says('Allie', <Equivalent />), notes:
-      "Remember that word from our brief? The equivalent. Here it is. About two thirds of Medicare Advantage plans include an over the counter allowance, worth about two hundred seventy six dollars a year.\n\nFor people our age, we reviewed ten offerings. Not one is built for eighteen to thirty year olds.\n\nSo an allowance isn't new to health plans. It's new to our generation." },
+      "So, the equivalent of what? Of this. About two thirds of Medicare Advantage plans include an over the counter allowance, worth about two hundred seventy six dollars a year.\n\nFor people our age, we reviewed ten offerings. Not one is built for eighteen to thirty year olds.\n\nSo an allowance isn't new to health plans. It's new to our generation. Saba." },
 
-    { id: 'first', who: 'Allie', node: says('Allie', <First />), notes:
-      "So we tested it, one step at a time. First, would people our age even want it? We asked five people to choose. A bundle someone picked for them, or money they control. All five chose the money.\n\nFive people is a small test, but a clear answer. So we kept the allowance. Next, what goes in it? Derek." },
+    { id: 'whatif', who: 'Saba', node: says('Saba', <WhatIf />), steps: 2, build: (at) => says('Saba', <WhatIf at={at} />), notes:
+      "So go back to Jordan, the night he closed the tab. Nothing was set aside for him.\n\nWhat if something was? Three hundred dollars a year, on top of the health plan, that can only go to health and wellbeing. We call it a wellbeing allowance. It's our idea, not an existing benefit." },
+
+    { id: 'tool', who: 'Saba', node: says('Saba', <Site />), steps: 3, build: (at) => says('Saba', <Site at={at} />), notes:
+      "But an idea isn't evidence. So to test it, we built our own research site. It's behind every number of ours you'll see today, and it's live. This page lines up every benefit across our interviews, our survey, and our choice tests.\n\nThis is where our interviews start. We build a different set of questions for each kind of conversation.\n\nAnd this is the market review Allie just showed you. The site stays with our partner. Point it at another question, or another age group, and it runs again. Derek." },
+
+    { id: 'first', who: 'Derek', node: says('Derek', <First />), notes:
+      "So we tested it, one step at a time. First, would people our age even want it? We asked five people to choose. A bundle someone picked for them, or money they control. All five chose the money.\n\nFive people is a small test, but a clear answer. So we kept the allowance." },
 
     { id: 'picks', who: 'Derek', node: says('Derek', <Picks />), notes:
-      "To find out, we gave people options. Ten times each, they picked between two packages.\n\nIn round one, dental came out on top. But dental and vision usually come as their own plans, and we couldn't find a piece small enough to add and still worth having. So we took both out, and ran it again.\n\nRound two is on the right, live. It's a small sample, mostly twenty one to twenty three year olds, so it's a direction, not a ranking.\n\nThat's how we landed on three. Everyday health, mental wellbeing, and physical wellbeing." },
+      "Next, what goes in it? We gave people options. Ten times each, they picked between two packages.\n\nIn round one, dental came out on top. But dental and vision usually come as their own plans, and we couldn't find a piece small enough to add and still worth having. So we took both out, and ran it again.\n\nRound two is on the right, live. It's a small sample, mostly twenty one to twenty three year olds, so it's a direction, not a ranking.\n\nThat's how we landed on three. Everyday health, mental wellbeing, and physical wellbeing. Allie." },
 
-    { id: 'flyer', who: 'Derek', node: says('Derek', <Flyer />), steps: 2, build: (at) => says('Derek', <Flyer at={at} />), notes:
+    { id: 'flyer', who: 'Allie', node: says('Allie', <Flyer />), steps: 2, build: (at) => says('Allie', <Flyer at={at} />), notes:
       "Then, could people find it on their own? We handed our first flyer to five people, and none of them clicked through in the first minute. The button sat below the bottom of the screen.\n\nSo within the week we rebuilt it, with the button on the first screen, and sent it out with nobody there to explain it. The number in the ring is how many people have finished it on their own since." },
 
-    { id: 'moments', who: 'Derek', node: says('Derek', <Moments />), notes:
-      "So how does it reach Jordan? Our partners pushed us on exactly this.\n\nHe's on a parent's plan, so we see three moments. At open enrollment, the subscriber adds it for the family. After enrollment, it's offered to households with someone eighteen to thirty. And at twenty six, the balance rolls over into his own plan.\n\nIn Jordan's own words, if money isn't used here, it can roll over to the next.\n\nWe haven't tested these yet. They're what we'd try next. Saba." },
+    { id: 'moments', who: 'Allie', node: says('Allie', <Moments />), notes:
+      "So how does it reach Jordan? Our partners pushed us on exactly this.\n\nHe's on a parent's plan, so we see three moments. At open enrollment, the subscriber adds it for the family. After enrollment, it's offered to households with someone eighteen to thirty. And at twenty six, the balance rolls over into his own plan.\n\nIn Jordan's own words, if money isn't used here, it can roll over to the next.\n\nWe haven't tested these yet. They're what we'd try next." },
 
-    { id: 'back', who: 'Saba', node: says('Saba', <Back />), steps: 3, build: (at) => says('Saba', <Back at={at} live />), notes:
-      "So, back to Jordan. A few weeks on, he's tired, he's stressed, and his gym bag hasn't moved.\n\nThen a friend shows him something. Hey, have you turned this on? It's in your plan.\n\nIt's the wellbeing allowance. Three hundred dollars a year, already set aside for him. Let's watch him use it." },
+    { id: 'back', who: 'Allie', node: says('Allie', <Back />), steps: 3, build: (at) => says('Allie', <Back at={at} live />), notes:
+      "So, back to Jordan. A few weeks on, he's tired, he's stressed, and his gym bag hasn't moved.\n\nThen a friend shows him something. Hey, have you turned this on? It's in your plan.\n\nIt's the wellbeing allowance. Three hundred dollars a year, already set aside for him. Saba will show you." },
 
     { id: 'try', who: 'Saba', node: says('Saba', <Demo />), notes:
       "This is a working prototype, and you can try it on your own phone.\n\nHere's what his friend showed him. One switch in the plan. Jordan turns it on.\n\nNow he has three hundred dollars for the year. He's at the gym, so he opens physical wellbeing, and picks the membership.\n\nPaid. Sixty five dollars comes off the balance, nothing comes out of his pocket, and he has two hundred thirty five left.\n\nTo be clear, this is our concept for how a pilot could work. It isn't an existing benefit, and the prices are examples." },
