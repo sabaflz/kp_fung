@@ -111,7 +111,7 @@ const LINK_TO_FILL = 'linkedin.com/in/…'
 const PEOPLE = [
   { id: 'saba', first: 'Saba', name: 'Saba Feilizadeh', study: 'Computer Science', photo: sabaPhoto, link: 'linkedin.com/in/saba-feilizadeh' },
   { id: 'derek', first: 'Derek', name: 'Derek Hernandez Alonso', study: 'Integrative Biology', photo: derekPhoto, link: 'linkedin.com/in/derek-hdz-alonso' },
-  { id: 'allie', first: 'Allie', name: 'Alexandra Arcaro', study: 'Neuroscience · Public Policy minor', photo: alliePhoto, link: LINK_TO_FILL },
+  { id: 'allie', first: 'Allie', name: 'Alexandra Arcaro', study: 'Neuroscience · Public Policy minor', photo: alliePhoto, link: 'linkedin.com/in/\nalexandra-arcaro-5457a4352' },
 ]
 const Photo = ({ src, name, size = 200, ring = KPB, gap = CARD }) => (
   <img src={src} alt={name} width={size} height={size} style={{ width: size, height: size, borderRadius: '50%', objectFit: 'cover', display: 'block', flex: 'none', boxShadow: `0 0 0 ${Math.max(3, size / 40)}px ${gap}, 0 0 0 ${Math.max(6, size / 18)}px ${ring}` }} />
