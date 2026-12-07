@@ -1399,8 +1399,8 @@ div.pt-tile-open{cursor:default}
 @keyframes sldSweep{0%{transform:scaleX(0); opacity:1} 70%{transform:scaleX(1); opacity:1} 100%{transform:scaleX(1); opacity:0}}
 @media (prefers-reduced-motion: reduce){.sld-in::after{animation:none; display:none}}
 
-/* The second showcase deck ("Jordan isn't sick") has its own colours, so its
-   slide sweep is lime, and its pieces rise in when a slide opens. Print and
+/* The second showcase deck (Jordan's story) has its own colours, so its
+   slide sweep is sky blue, and its pieces rise in when a slide opens. Print and
    reduced motion show everything at rest. */
 .sld-in:has(.s2)::after{background:linear-gradient(90deg, rgba(146,204,240,0) 0%, #92CCF0 55%, #FFFFFF 100%)}
 .s2-rise{animation:s2Rise .7s cubic-bezier(.2,.7,.2,1) both}
@@ -1423,10 +1423,26 @@ div.pt-tile-open{cursor:default}
 @keyframes castWaveR{0%,100%{transform:rotate(0)}50%{transform:rotate(17deg)}}
 @keyframes castWaveL{0%,100%{transform:rotate(0)}50%{transform:rotate(-17deg)}}
 .cast-still .cast-bob,.cast-still .cast-eye{animation:none}
-@media (prefers-reduced-motion: reduce){.s2-rise,.s2-up,.s2-from-r,.s2-float,.cast-bob,.cast-eye,.cast-wave-r,.cast-wave-l{animation:none}}
+/* Walking: the body bounces, each foot lifts in turn, the arms swing. */
+.cast-walk{animation:castWalk .42s ease-in-out infinite}
+@keyframes castWalk{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.cast-step-a{animation:castStep .84s ease-in-out infinite}
+.cast-step-b{animation:castStep .84s ease-in-out -.42s infinite}
+@keyframes castStep{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.8)}}
+.cast-swing-l{animation:castSwing .84s ease-in-out infinite}
+.cast-swing-r{animation:castSwing .84s ease-in-out -.42s infinite}
+@keyframes castSwing{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+/* The tester looks over the first flyer and does not find the button. */
+.s2-search{animation:s2Search 9s ease-in-out infinite}
+@keyframes s2Search{0%,100%{transform:translate(0,0)}22%{transform:translate(210px,-74px)}46%{transform:translate(404px,-8px)}70%{transform:translate(170px,22px)}}
+.s2-drop{animation:s2Drop 1.5s linear infinite}
+@keyframes s2Drop{0%{transform:translateY(0); opacity:0}20%{opacity:1}100%{transform:translateY(26px); opacity:0}}
+.s2-buzz{animation:s2Buzz .5s ease-in-out 3}
+@keyframes s2Buzz{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.2deg)}75%{transform:rotate(2.2deg)}}
+@media (prefers-reduced-motion: reduce){.s2-rise,.s2-up,.s2-from-r,.s2-float,.s2-search,.s2-drop,.s2-buzz,.cast-bob,.cast-eye,.cast-wave-r,.cast-wave-l,.cast-walk,.cast-step-a,.cast-step-b,.cast-swing-l,.cast-swing-r{animation:none}}
 @media print{
-  .s2-rise,.s2-up,.s2-from-r,.s2-float{animation:none !important; opacity:1 !important; transform:none !important}
-  .cast-bob,.cast-eye,.cast-wave-r,.cast-wave-l{animation:none !important}
+  .s2-rise,.s2-up,.s2-from-r,.s2-float,.s2-search,.s2-buzz{animation:none !important; opacity:1 !important; transform:none !important}
+  .cast-bob,.cast-eye,.cast-wave-r,.cast-wave-l,.cast-walk,.cast-step-a,.cast-step-b,.cast-swing-l,.cast-swing-r,.s2-drop{animation:none !important}
   .s2-who{display:none !important}
 }
 

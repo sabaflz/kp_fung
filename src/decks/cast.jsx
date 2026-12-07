@@ -7,7 +7,8 @@ import { useId } from 'react'
    wearing) so the room can tell who is who. Jordan, Jordan's parent and the
    older member are made up: nothing about them is taken from a real person.
    Jordan is a real interview with the name changed, and the drawing is not
-   what he looks like.
+   what he looks like. Jordan's friend is made up too. The tester is
+   nobody: a stand-in for anyone who was handed our flyer.
 
    Each figure is drawn in a 300 by 362 box and stands on its bottom edge. */
 
@@ -21,6 +22,8 @@ export const CAST = {
   allie: { skin: '#F1CBAE', shade: '#DFB291', hair: '#5A3824', hairLo: '#A8794F', style: 'long', body: '#202127', legs: '#3B4A66', shoe: '#14161D', mouth: '#8A3B2E' },
   jordan: { skin: '#E9BA92', shade: '#D5A077', hair: '#3A2A22', hairLo: '#3A2A22', style: 'crop', body: '#0078B3', legs: '#55617A', shoe: '#FFFFFF', mouth: '#7A3B2E' },
   mom: { skin: '#E4B38C', shade: '#CD9A70', hair: '#3A2A22', hairLo: '#3A2A22', style: 'bob', body: '#846EAD', legs: '#3F3A52', shoe: '#14161D', mouth: '#7A3B2E' },
+  friend: { skin: '#B97A4E', shade: '#A26840', hair: '#1F1614', hairLo: '#1F1614', style: 'long', body: '#D9486E', legs: '#3B4A66', shoe: '#FFFFFF', mouth: '#6E2F27' },
+  tester: { skin: '#C98F62', shade: '#B27A4E', hair: '#2B1D17', hairLo: '#2B1D17', style: 'bun', body: '#FEC941', legs: '#3F3A52', shoe: '#14161D', mouth: '#7A3B2E' },
   elder: { skin: '#F0CFB6', shade: '#DDB69A', hair: '#C3C8D1', hairLo: '#C3C8D1', style: 'crop', body: '#A63A62', legs: '#8E96A5', shoe: '#14161D', mouth: '#8A3B2E', brow: '#9AA2B0' },
 }
 
@@ -40,6 +43,7 @@ const BROWS = {
 function HairBack({ c, fill }) {
   if (c.style === 'bob') return <path fill={fill} d="M92 122C86 52 214 52 208 122C210 160 218 190 216 214C214 232 196 236 186 226L114 226C104 236 86 232 84 214C82 190 90 160 92 122Z" />
   if (c.style === 'long') return <path fill={fill} d="M90 122C84 50 216 50 210 122C212 170 230 206 226 262C222 284 198 284 192 264L108 264C102 284 78 284 74 262C70 206 88 170 90 122Z" />
+  if (c.style === 'bun') return <circle cx="150" cy="58" r="25" fill={fill} />
   return null
 }
 
@@ -100,6 +104,7 @@ function Outfit({ who, c }) {
       <path fill={c.skin} d="M139 200C141 214 159 214 161 200Z" />
     </g>
   )
+  if (who === 'tester' || who === 'friend') return <path fill={c.skin} d="M137 200C140 215 160 215 163 200Z" />
   if (who === 'elder') return (
     <g>
       <path fill="#FFFFFF" d="M139 200L161 200L164 300L136 300Z" />
@@ -140,18 +145,71 @@ const HELD = {
       <rect x={x - 11} y={y - 42} width="22" height="40" rx="3" fill="#92CCF0" />
     </g>
   ),
+  // Drawn large on purpose: the speaker in the corner is small.
+  mic: (x, y) => (
+    <g>
+      <rect x={x - 11} y={y - 56} width="22" height="66" rx="10" fill="#FEC941" stroke={DARK} strokeWidth="4.5" />
+      <circle cx={x} cy={y - 76} r="27" fill="#F4F6FA" stroke={DARK} strokeWidth="6" />
+      <path fill="none" stroke="#7C8698" strokeWidth="4.4" strokeLinecap="round" d={`M${x - 13} ${y - 84}H${x + 13}M${x - 16} ${y - 74}H${x + 16}M${x - 12} ${y - 64}H${x + 12}`} />
+    </g>
+  ),
+  book: (x, y) => (
+    <g>
+      <rect x={x - 25} y={y - 58} width="50" height="64" rx="5" fill="#583985" />
+      <rect x={x - 25} y={y - 58} width="10" height="64" rx="4" fill="#3E2763" />
+      <rect x={x - 8} y={y - 46} width="26" height="15" rx="3" fill="#FFFFFF" opacity=".92" />
+    </g>
+  ),
+  // A health plan card with no plan's name on it.
+  card: (x, y) => (
+    <g>
+      <rect x={x - 36} y={y - 46} width="72" height="50" rx="8" fill="#FFFFFF" stroke="#B9C0CC" strokeWidth="1.8" />
+      <path fill="#0078B3" d={`M${x - 36} ${y - 38}a8 8 0 0 1 8-8h56a8 8 0 0 1 8 8v6h-72z`} />
+      <path fill="#0078B3" d={`M${x - 25} ${y - 17}h6v-6h6v6h6v6h-6v6h-6v-6h-6z`} />
+      <path fill="none" stroke="#B9C0CC" strokeWidth="4" strokeLinecap="round" d={`M${x + 2} ${y - 20}H${x + 26}M${x + 2} ${y - 9}H${x + 18}`} />
+    </g>
+  ),
+  // A magnifying glass, held up beside the head.
+  glass: (x, y) => (
+    <g>
+      <path fill="none" stroke={DARK} strokeWidth="12" strokeLinecap="round" d={`M${x} ${y}V${y - 26}`} />
+      <circle cx={x} cy={y - 66} r="41" fill="rgba(255,255,255,.5)" stroke={DARK} strokeWidth="9" />
+      <path fill="none" stroke="#FFFFFF" strokeWidth="5.5" strokeLinecap="round" d={`M${x - 24} ${y - 72}a26 26 0 0 1 14-18`} />
+    </g>
+  ),
+  // A gym bag, hanging from the hand.
+  bag: (x, y) => (
+    <g>
+      <path fill="none" stroke={DARK} strokeWidth="5.5" strokeLinecap="round" d={`M${x - 22} ${y + 30}Q${x} ${y - 20} ${x + 22} ${y + 30}`} />
+      <rect x={x - 44} y={y + 22} width="88" height="48" rx="22" fill="#FEC941" stroke="rgba(0,10,30,.2)" strokeWidth="1.4" />
+      <rect x={x - 44} y={y + 40} width="88" height="9" fill="#D9A21B" />
+    </g>
+  ),
 }
+/* Where a hand rests when it carries something. */
+const REST = { weight: 7, bag: 9, mic: -32 }
+
+/* Things that can be put on and taken off again. `gear` is 0 before they are
+   on, 1 while they are on, 2 once they have been taken off: they slide on
+   from above and drop away below. */
+const gearStyle = (gear, delay = 0) => ({
+  opacity: gear === 1 ? 1 : 0,
+  transform: gear === 1 ? 'none' : gear === 2 ? 'translateY(90px) rotate(7deg)' : 'translateY(-30px)',
+  transformBox: 'fill-box',
+  transformOrigin: 'center',
+  transition: `opacity .4s ease ${delay}s, transform .6s cubic-bezier(.4,.1,.5,1) ${delay}s`,
+})
 
 /* An arm, turned from the shoulder. `deg` is how far it is lifted away from
    the body: 0 hangs straight down, 150 is a wave, and a negative angle
    brings the hand across the front. */
-function Arm({ side, deg, len = ARM, wave, hold, c }) {
+function Arm({ side, deg, len = ARM, wave, swing, hold, gear, c }) {
   const x = side === 'r' ? 190 : 110
   const rot = side === 'r' ? -deg : deg
   const hy = SH_Y + len
   return (
     <g style={{ transformOrigin: `${x}px ${SH_Y}px`, transform: `rotate(${rot}deg)`, transition: 'transform .7s cubic-bezier(.3,1.25,.5,1)' }}>
-      <g className={wave ? `cast-wave-${side}` : undefined} style={{ transformOrigin: `${x}px ${SH_Y}px` }}>
+      <g className={wave ? `cast-wave-${side}` : swing ? `cast-swing-${side}` : undefined} style={{ transformOrigin: `${x}px ${SH_Y}px` }}>
         <rect x={x - 12} y={SH_Y - 11} width="24" height={len + 6} rx="12" fill={c.body} stroke="rgba(0,10,30,.2)" strokeWidth="1.4" />
         {hold === 'weight' && (
           <g fill={DARK}>
@@ -160,14 +218,14 @@ function Arm({ side, deg, len = ARM, wave, hold, c }) {
             <rect x={x + 23} y={hy - 16} width="12" height="32" rx="5" />
           </g>
         )}
-        {hold && HELD[hold] && <g transform={`rotate(${-rot} ${x} ${hy})`}>{HELD[hold](x, hy)}</g>}
+        {hold && HELD[hold] && <g transform={`rotate(${-rot} ${x} ${hy})`}><g style={gear == null ? undefined : gearStyle(gear, side === 'r' ? 0.22 : 0.1)}>{HELD[hold](x, hy)}</g></g>}
         <circle cx={x} cy={hy} r="12.5" fill={c.skin} />
       </g>
     </g>
   )
 }
 
-function Figure({ who, raise, wave, high, hold, holdL, mood = 'happy', tilt = 0, look = 0, delay = 0, l, r, shadow = true }) {
+function Figure({ who, raise, wave, high, hold, holdL, mood = 'happy', tilt = 0, look = 0, delay = 0, l, r, shadow = true, tag, age, kit, gear = 0, walking }) {
   const c = CAST[who] || CAST.jordan
   const gid = `cast${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const hairFill = c.hairLo !== c.hair ? `url(#${gid})` : c.hair
@@ -175,7 +233,8 @@ function Figure({ who, raise, wave, high, hold, holdL, mood = 'happy', tilt = 0,
   const isUp = (s) => raise === s || raise === 'both'
   const upDeg = (h) => (h === 'weight' ? 140 : high ? 160 : 150)
   const upLen = high ? 108 : ARM
-  const rest = (h) => (h && h !== 'weight' ? -24 : 7)
+  const rest = (h) => (!h || kit ? 7 : REST[h] ?? -24)
+  const held = kit ? gear : undefined
   const aL = l ?? (isUp('l') ? upDeg(holdL) : rest(holdL))
   const aR = r ?? (isUp('r') ? upDeg(hold) : rest(hold))
   const lean = tilt ? `rotate(${tilt} 150 196)` : undefined
@@ -189,15 +248,44 @@ function Figure({ who, raise, wave, high, hold, holdL, mood = 'happy', tilt = 0,
         </defs>
       )}
       {shadow && <ellipse cx="150" cy="392" rx="62" ry="6" fill="#00223F" opacity=".14" />}
+      <g className={walking ? 'cast-walk' : undefined}>
       <g transform={lean}><g className="cast-bob" style={bob}><HairBack c={c} fill={hairFill} /></g></g>
-      <rect x="121" y="288" width="27" height="92" rx="10" fill={c.legs} />
-      <rect x="152" y="288" width="27" height="92" rx="10" fill={c.legs} />
-      <path fill={c.shoe} stroke="rgba(0,10,30,.22)" strokeWidth="1.2" d="M112 386C112 377 119 372 128 372L149 372L149 392L118 392C114 392 112 389 112 386Z" />
-      <path fill={c.shoe} stroke="rgba(0,10,30,.22)" strokeWidth="1.2" d="M188 386C188 377 181 372 172 372L151 372L151 392L182 392C186 392 188 389 188 386Z" />
+      <g className={walking ? 'cast-step-a' : undefined} style={{ transformOrigin: '134px 292px' }}>
+        <rect x="121" y="288" width="27" height="92" rx="10" fill={c.legs} />
+        <path fill={c.shoe} stroke="rgba(0,10,30,.22)" strokeWidth="1.2" d="M112 386C112 377 119 372 128 372L149 372L149 392L118 392C114 392 112 389 112 386Z" />
+      </g>
+      <g className={walking ? 'cast-step-b' : undefined} style={{ transformOrigin: '165px 292px' }}>
+        <rect x="152" y="288" width="27" height="92" rx="10" fill={c.legs} />
+        <path fill={c.shoe} stroke="rgba(0,10,30,.22)" strokeWidth="1.2" d="M188 386C188 377 181 372 172 372L151 372L151 392L182 392C186 392 188 389 188 386Z" />
+      </g>
+      {kit && (
+        <g style={gearStyle(gear, 0.16)}>
+          <rect x="92" y="194" width="116" height="108" rx="28" fill="#FEC941" stroke="rgba(0,10,30,.2)" strokeWidth="1.4" />
+          <path fill="none" stroke="#D9A21B" strokeWidth="7" strokeLinecap="round" d="M136 196C136 178 164 178 164 196" />
+        </g>
+      )}
       {who === 'jordan' && <path fill="#00639A" d="M119 211C112 186 188 186 181 211C171 221 129 221 119 211Z" />}
       <rect x="138" y="178" width="24" height="32" rx="10" fill={c.shade} />
       <path fill={c.body} d="M106 224C106 208 118 200 134 200L166 200C182 200 194 208 194 224L190 286C190 295 184 300 176 300L124 300C116 300 110 295 110 286Z" />
       <Outfit who={who} c={c} />
+      {kit && (
+        <>
+          <g style={gearStyle(gear, 0.16)}><path fill="none" stroke="#D9A21B" strokeWidth="12" strokeLinecap="round" d="M119 208L116 268M181 208L184 268" /></g>
+          <g style={gearStyle(gear, 0)}>
+            <path fill="none" stroke="#14213D" strokeWidth="5.5" d="M133 228C133 194 167 194 167 228" />
+            <path fill="#1F2C4D" d="M129 222H171L174 252L195 260L191 328C191 333 187 336 182 336H118C113 336 109 333 109 328L105 260L126 252Z" />
+            <rect x="131" y="286" width="38" height="27" rx="6" fill="#32457A" />
+          </g>
+        </>
+      )}
+      {tag && (
+        <g transform="rotate(-4 150 238)">
+          <rect x="116" y="213" width="68" height="48" rx="7" fill="#FFFFFF" stroke="rgba(0,10,30,.3)" strokeWidth="1.3" />
+          <path fill="#003B71" d="M116 220a7 7 0 0 1 7-7h54a7 7 0 0 1 7 7v10h-68z" />
+          <text x="150" y="226" textAnchor="middle" fontFamily="'Inter', system-ui, sans-serif" fontSize="9.5" fontWeight="800" letterSpacing="1.6" fill="#FFFFFF">HELLO</text>
+          <text x="150" y="252" textAnchor="middle" fontFamily="'Newsreader', Georgia, serif" fontStyle="italic" fontSize="20" fontWeight="600" fill="#003B71">{tag}</text>
+        </g>
+      )}
       <g transform={lean}>
         <g className="cast-bob" style={bob}>
           <circle cx="97" cy="134" r="9" fill={c.shade} />
@@ -225,17 +313,28 @@ function Figure({ who, raise, wave, high, hold, holdL, mood = 'happy', tilt = 0,
           )}
         </g>
       </g>
-      <Arm side="l" deg={aL} len={isUp('l') ? upLen : ARM} wave={wave && isUp('l')} hold={holdL} c={c} />
-      <Arm side="r" deg={aR} len={isUp('r') ? upLen : ARM} wave={wave && isUp('r')} hold={hold} c={c} />
+      <Arm side="l" deg={aL} len={isUp('l') ? upLen : ARM} wave={wave && isUp('l')} swing={walking} hold={holdL} gear={held} c={c} />
+      <Arm side="r" deg={aR} len={isUp('r') ? upLen : ARM} wave={wave && isUp('r')} swing={walking} hold={hold} gear={held} c={c} />
+      {/* the age is pinned on last, so no arm covers it */}
+      {tag && age && (
+        <g transform="rotate(-4 150 238)">
+          <circle cx="182" cy="210" r="14.5" fill="#FEC941" stroke="#FFFFFF" strokeWidth="2.6" />
+          <text x="182" y="215.2" textAnchor="middle" fontFamily="'Inter', system-ui, sans-serif" fontSize="14.5" fontWeight="800" fill={DARK}>{age}</text>
+        </g>
+      )}
+      </g>
     </>
   )
 }
 
 /* A whole character. `h` is the height in slide pixels.
    Poses: raise ('l', 'r' or 'both'), wave, high, hold and holdL ('weight',
-   'bill', 'note', 'phone'), mood ('happy', 'calm', 'worried', 'sad'), tilt (degrees
-   the head leans), look (-1 left, 1 right), and l / r to set an arm's angle
-   by hand. */
+   'bill', 'note', 'phone', 'mic', 'book', 'card', 'glass', 'bag'), mood
+   ('happy', 'calm', 'worried', 'sad'), tilt (degrees the head leans), look
+   (-1 left, 1 right), l / r to set an arm's angle by hand, and walking.
+   Extras: tag (a name sticker), age (a number pinned to it), and kit with
+   gear (an apron and a backpack, plus whatever the hands hold, that go on
+   and come off together). */
 export function Person({ who, h = 260, style, ...pose }) {
   return (
     <svg className="cast" viewBox={`0 38 300 ${VIEW_H}`} width={Math.round(h * 300 / VIEW_H)} height={h} aria-hidden="true" style={{ display: 'block', flex: 'none', overflow: 'visible', ...style }}>
