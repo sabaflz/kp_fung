@@ -75,7 +75,7 @@ $$;
 -- ============================================================
 -- 2) THE VIEWERS: read everything, change nothing.
 --
--- The KP partners. Remove an address here and re-run to revoke access.
+-- The KP partners and the course staff. Remove an address here and re-run to revoke access.
 -- ============================================================
 create or replace function public.is_viewer()
 returns boolean
@@ -87,7 +87,9 @@ as $$
   select lower(coalesce(auth.jwt() ->> 'email', '')) in (
     'sheila.x.baxter@kp.org',
     'amy.l.benisch@kp.org',
-    'tamer.m.barakat@kp.org'
+    'tamer.m.barakat@kp.org',
+    'haddadda@berkeley.edu',
+    'pgirl@berkeley.edu'
   )
 $$;
 

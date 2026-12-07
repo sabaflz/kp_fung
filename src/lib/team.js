@@ -34,8 +34,8 @@ export function roleKey(email) {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36)
 }
 
-// The invited partners: three accounts, view only.
-export const VIEWER_KEYS = ['xorshmbd0x', 'o145lkmjts', '1bckszwo6fq']
+// View only: the three invited partners, then the two course staff.
+export const VIEWER_KEYS = ['xorshmbd0x', 'o145lkmjts', '1bckszwo6fq', '1armhs5qee7', '1an8lb36491']
 
 // Saffron's own three accounts. Owner-only tools (the test survey, meeting
 // notes) check this list. They are never viewers, and all three are in
