@@ -433,7 +433,7 @@ function Room({ at = 1, live = false }) {
       <span className="s2-rise" style={mono('#FFFFFF', 15)}><T p="rm.ey2">Your turn</T></span>
       <p className="s2-rise s2-d1" style={{ ...big(136, '#FFFFFF'), lineHeight: 0.98, marginTop: 14 }}><T p="rm.q3">Hands up</T></p>
       <p className="s2-rise s2-d2" style={{ fontSize: 42, fontWeight: 500, lineHeight: 1.16, letterSpacing: '-0.015em', color: '#D3EAF7', margin: '20px 0 0', maxWidth: 640 }}>
-        <T p="rm.q4" b="#FFFFFF">{'if you ever gave up **a gym, a class or an app** to save money.'}</T>
+        <T p="rm.q5" b="#FFFFFF">{'if you ever gave up\n**a gym membership**\n**or a subscription**\nto save money?'}</T>
       </p>
       <div style={{ position: 'absolute', left: 706, bottom: 0 }} className="s2-up s2-d2"><Person who="derek" h={360} raise={up ? 'l' : undefined} high delay={0.5} /></div>
       <div style={{ position: 'absolute', left: 1030, bottom: 0 }} className="s2-up s2-d3"><Person who="allie" h={360} raise={up ? 'r' : undefined} high delay={1.3} /></div>
