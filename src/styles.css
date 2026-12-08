@@ -1383,6 +1383,12 @@ div.pt-tile-open{cursor:default}
 
 /* The prototype driven by hand inside a slide. */
 .pt-hands{position:relative}
+/* Stepped from the clicker: nothing on it is pressed by hand, and each press
+   it makes for itself is shown as a finger-sized ring on the control. */
+.pt-driven button{pointer-events:none}
+.pt-tap{position:relative; z-index:3}
+.pt-tap::after{content:''; position:absolute; left:50%; top:50%; width:54px; height:54px; margin:-27px 0 0 -27px; border-radius:50%; background:rgba(242,184,75,.45); box-shadow:0 0 0 3px #F2B84B; animation:ptTap .7s ease-out infinite; pointer-events:none}
+@keyframes ptTap{0%{transform:scale(.45); opacity:1}70%{transform:scale(1.05); opacity:.9}100%{transform:scale(1.2); opacity:0}}
 .pt-hands-reset{position:absolute; right:12px; top:50px; z-index:2; border:0; background:rgba(20,27,43,.08); color:#3B4558; font:inherit; font-size:11.5px; font-weight:700; border-radius:999px; padding:5px 11px; cursor:pointer}
 
 /* Who is speaking, shown on the slide while presenting. Never printed. */
@@ -1423,6 +1429,10 @@ div.pt-tile-open{cursor:default}
 @keyframes castWaveR{0%,100%{transform:rotate(0)}50%{transform:rotate(17deg)}}
 @keyframes castWaveL{0%,100%{transform:rotate(0)}50%{transform:rotate(-17deg)}}
 .cast-still .cast-bob,.cast-still .cast-eye{animation:none}
+/* The speaker in the corner is talking: the mouth opens and closes unevenly. */
+.cast-talk{transform-box:fill-box; transform-origin:center; animation:castTalk 1.9s ease-in-out infinite}
+@keyframes castTalk{0%,100%{transform:scale(.9,.25)}12%{transform:scale(1,1)}24%{transform:scale(.85,.4)}38%{transform:scale(1,.9)}52%{transform:scale(.9,.2)}66%{transform:scale(1,.8)}80%{transform:scale(.85,.35)}90%{transform:scale(1,1)}}
+@media (prefers-reduced-motion: reduce){.cast-talk{animation:none}}
 /* Walking: the body bounces, each foot lifts in turn, the arms swing. */
 .cast-walk{animation:castWalk .42s ease-in-out infinite}
 @keyframes castWalk{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}

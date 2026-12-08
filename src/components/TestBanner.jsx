@@ -1,9 +1,9 @@
-import { isTestRun } from '../lib/track.js'
+import { isTestRun, isQuiet } from '../lib/track.js'
 
 /* Shown on the public pages during a test run (?test=1), so nobody mistakes
    a test for the real thing or wonders why their click is not in the numbers. */
 export default function TestBanner() {
-  if (!isTestRun()) return null
+  if (!isTestRun() || isQuiet()) return null
   return (
     <>
       <div className="pk-testbar" role="status">

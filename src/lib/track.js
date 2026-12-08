@@ -23,7 +23,12 @@ const SOURCES = [
 export function isTestRun() {
   try { return new URLSearchParams(window.location.search).get('test') === '1' } catch { return false }
 }
-export const withTest = (url) => (isTestRun() ? url + (url.includes('?') ? '&' : '?') + 'test=1' : url)
+/* A test run shown inside a slide (?test=1&quiet=1): still records nothing,
+   and leaves out the banner that says so, because the slide already does. */
+export function isQuiet() {
+  try { return new URLSearchParams(window.location.search).get('quiet') === '1' } catch { return false }
+}
+export const withTest = (url) => (isTestRun() ? url + (url.includes('?') ? '&' : '?') + 'test=1' + (isQuiet() ? '&quiet=1' : '') : url)
 
 let session = null
 let startedAt = 0

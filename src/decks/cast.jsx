@@ -145,6 +145,14 @@ const HELD = {
       <rect x={x - 11} y={y - 42} width="22" height="40" rx="3" fill="#92CCF0" />
     </g>
   ),
+  // The same phone from behind: what you see when someone is reading theirs.
+  phoneb: (x, y) => (
+    <g>
+      <rect x={x - 14} y={y - 46} width="28" height="50" rx="6" fill="#14161D" />
+      <rect x={x - 10.5} y={y - 42.5} width="10" height="10" rx="3" fill="#2B303B" />
+      <circle cx={x - 5.5} cy={y - 37.5} r="2.6" fill="#5A6373" />
+    </g>
+  ),
   // For the speaker in the corner, held up in front of the chest.
   mic: (x, y) => (
     <g>
@@ -225,7 +233,7 @@ function Arm({ side, deg, len = ARM, wave, swing, hold, gear, c }) {
   )
 }
 
-function Figure({ who, raise, wave, high, hold, holdL, mood = 'happy', tilt = 0, look = 0, delay = 0, l, r, shadow = true, tag, age, kit, gear = 0, walking }) {
+function Figure({ who, raise, wave, high, hold, holdL, talk, mood = 'happy', tilt = 0, look = 0, delay = 0, l, r, shadow = true, tag, age, kit, gear = 0, walking }) {
   const c = CAST[who] || CAST.jordan
   const gid = `cast${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const hairFill = c.hairLo !== c.hair ? `url(#${gid})` : c.hair
@@ -307,7 +315,9 @@ function Figure({ who, raise, wave, high, hold, holdL, mood = 'happy', tilt = 0,
               <path d="M139 174Q150 181 161 174Q160 187 150 188Q140 187 139 174Z" />
             </g>
           )}
-          <path fill="none" stroke={c.mouth} strokeWidth="3.4" strokeLinecap="round" d={MOUTH[mood] || MOUTH.happy} />
+          {talk
+            ? <ellipse className="cast-talk" cx="150" cy="164" rx="9.5" ry="7" fill={c.mouth} />
+            : <path fill="none" stroke={c.mouth} strokeWidth="3.4" strokeLinecap="round" d={MOUTH[mood] || MOUTH.happy} />}
           {(who === 'saba' || who === 'derek') && (
             <g fill={who === 'saba' ? GOLD : '#EEF2F7'}><circle cx="96" cy="145" r="2.6" /><circle cx="204" cy="145" r="2.6" /></g>
           )}
@@ -349,7 +359,7 @@ const BUST = [70, 46, 160, 244]
 export function Bust({ who, w = 62, style }) {
   return (
     <svg className="cast" viewBox={BUST.join(' ')} width={w} height={Math.round(w * BUST[3] / BUST[2])} aria-hidden="true" style={{ display: 'block', flex: 'none', overflow: 'hidden', ...style }}>
-      <Figure who={who} hold="mic" shadow={false} />
+      <Figure who={who} hold="mic" shadow={false} talk />
     </svg>
   )
 }

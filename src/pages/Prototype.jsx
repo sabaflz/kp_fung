@@ -123,8 +123,51 @@ function Ring({ left }) {
 // What the phone's caption says at each step when it plays inside a slide.
 const EMBED_CAPS = ['At enrollment', 'One tap adds it', '$300 set aside', 'The 24th of the month', '$0 from pocket', 'A few months on']
 
-export default function Prototype({ embed = false, full = false, hands = false, name = 'Jordan' }) {
+/* Driven from a clicker inside a slide: one press of Next per step, so the
+   phone never runs ahead of the person talking. Each step ends on a known
+   screen; the press that starts it shows the tap first, then the result.
+   1: the switch goes on, then the home screen. 2: physical wellbeing opens.
+   3: the gym membership is paid for. */
+const DRIVE_END = [
+  { screen: 'enroll', cat: 'fitness', item: 1, added: false, spent: [] },
+  { screen: 'home', cat: 'fitness', item: 1, added: true, spent: [] },
+  { screen: 'shelf', cat: 'fitness', item: 1, added: true, spent: [] },
+  { screen: 'paid', cat: 'fitness', item: 1, added: true, spent: [['fitness', 1]] },
+]
+function useDrive(drive) {
+  const on = drive != null
+  const end = (k) => DRIVE_END[Math.max(0, Math.min(DRIVE_END.length - 1, k))]
+  const [st, setSt] = useState(() => ({ ...end(drive || 0), tap: null }))
+  const first = useRef(true)
+  useEffect(() => {
+    if (!on) return undefined
+    // The first paint, or a step back, lands on the finished screen at once.
+    if (first.current) { first.current = false; setSt({ ...end(drive), tap: drive === 2 ? 'use' : null }); return undefined }
+    const timers = []
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms))
+    const from = end(drive - 1)
+    if (drive === 1) {
+      setSt({ ...from, tap: 'switch' })
+      at(650, () => setSt({ ...from, added: true, tap: null }))
+      at(1500, () => setSt({ ...from, added: true, tap: 'continue' }))
+      at(2150, () => setSt({ ...end(1), tap: null }))
+    } else if (drive === 2) {
+      setSt({ ...from, tap: 'tile' })
+      at(750, () => setSt({ ...end(2), tap: null }))
+      at(1500, () => setSt({ ...end(2), tap: 'use' }))
+    } else if (drive === 3) {
+      setSt({ ...from, tap: 'use' })
+      at(600, () => setSt({ ...end(3), tap: null }))
+    } else setSt({ ...end(drive), tap: null })
+    return () => timers.forEach(clearTimeout)
+  }, [on, drive])
+  return on ? st : null
+}
+
+export default function Prototype({ embed = false, full = false, hands = false, name = 'Jordan', drive }) {
   const { n, extra } = useExtras()
+  const driven = useDrive(drive)
+  const tapOn = (k) => (driven?.tap === k ? ' pt-tap' : '')
   // On a real phone there is no story panel: it opens at enrollment, ready to tap.
   const [mode, setMode] = useState(full || hands ? 'explore' : 'story')
   const [step, setStep] = useState(0)
@@ -133,7 +176,7 @@ export default function Prototype({ embed = false, full = false, hands = false, 
     ? { screen: 'enroll', cat: 'fitness', item: 0, added: false, spent: [] }
     : { screen: 'home', cat: 'fitness', item: 0, added: true, spent: [] })
 
-  const s = mode === 'story' ? STORY[step] : free
+  const s = driven || (mode === 'story' ? STORY[step] : free)
   const spentTotal = s.spent.reduce((t, [c, i]) => t + SHELF[c][i][1], 0)
   const left = START - spentTotal
   const story = mode === 'story'
@@ -169,7 +212,7 @@ export default function Prototype({ embed = false, full = false, hands = false, 
   }, [story])
 
   const Tile = ({ id }) => (
-    <button type="button" className="pt-tile" onClick={() => go({ screen: 'shelf', cat: id })}>
+    <button type="button" className={'pt-tile' + (id === 'fitness' ? tapOn('tile') : '')} onClick={() => go({ screen: 'shelf', cat: id })}>
       <span className="pt-tile-ico"><BenefitIcon name={R2_BY_ID[id].icon} size={20} /></span>
       <span>{LABEL[id]}</span>
     </button>
@@ -186,7 +229,7 @@ export default function Prototype({ embed = false, full = false, hands = false, 
               <div className="pt-offer-name">Wellbeing allowance</div>
               <div className="pt-offer-sub">$300 a year. Spend it your way.</div>
             </div>
-            <button type="button" className={'pt-switch' + (s.added ? ' on' : '')} role="switch" aria-checked={s.added}
+            <button type="button" className={'pt-switch' + (s.added ? ' on' : '') + tapOn('switch')} role="switch" aria-checked={s.added}
               aria-label="Add the wellbeing allowance" onClick={() => go({ added: !s.added })}><span /></button>
           </div>
           <div className="pt-chips">{FIXED.map((id) => <span key={id}><BenefitIcon name={R2_BY_ID[id].icon} size={13} />{LABEL[id]}</span>)}</div>
@@ -196,7 +239,7 @@ export default function Prototype({ embed = false, full = false, hands = false, 
           <div className="pt-offer-name">Other extras</div>
           <div className="pt-offer-sub">Shown here as they are today.</div>
         </div>
-        <button type="button" className="pt-btn" onClick={() => go({ screen: 'home' })}>
+        <button type="button" className={'pt-btn' + tapOn('continue')} onClick={() => go({ screen: 'home' })}>
           {s.added ? 'Continue with the allowance' : 'Continue'}
         </button>
       </div>
@@ -225,9 +268,9 @@ export default function Prototype({ embed = false, full = false, hands = false, 
         <div className="pt-left"><Money value={left} /> left</div>
         <ul className="pt-list">
           {SHELF[s.cat].map(([name, price], i) => (
-            <li key={name} className={story && i === 0 && s.cat === 'fitness' ? 'hot' : ''}>
+            <li key={name} className={(driven ? i === 1 : story && i === 0) && s.cat === 'fitness' ? 'hot' : ''}>
               <div><b>{name}</b><span>${price} · example price</span></div>
-              <button type="button" className="pt-use" onClick={() => buy(s.cat, i)} disabled={price > left}>Use allowance</button>
+              <button type="button" className={'pt-use' + (i === 1 ? tapOn('use') : '')} onClick={() => buy(s.cat, i)} disabled={price > left}>Use allowance</button>
             </li>
           ))}
         </ul>
@@ -317,6 +360,12 @@ export default function Prototype({ embed = false, full = false, hands = false, 
 
   // Inside a slide, but driven by hand: the presenter taps it live. Nothing
   // plays by itself, and Start over puts it back at enrollment.
+  if (driven) return (
+    <div className="pt-phone pt-hands pt-driven" role="group" aria-label="The prototype, stepping through one purchase">
+      <div className="pt-bar"><span className="pt-logo" aria-hidden="true" /> Your health plan<span className="pt-tag">concept</span></div>
+      {screen}
+    </div>
+  )
   if (hands) return (
     <div className="pt-phone pt-hands" role="group" aria-label="The prototype, live">
       <div className="pt-bar"><span className="pt-logo" aria-hidden="true" /> Your health plan<span className="pt-tag">concept</span></div>
