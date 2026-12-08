@@ -24,6 +24,10 @@ export const CAST = {
   mom: { skin: '#E4B38C', shade: '#CD9A70', hair: '#3A2A22', hairLo: '#3A2A22', style: 'bob', body: '#846EAD', legs: '#3F3A52', shoe: '#14161D', mouth: '#7A3B2E' },
   friend: { skin: '#B97A4E', shade: '#A26840', hair: '#1F1614', hairLo: '#1F1614', style: 'long', body: '#D9486E', legs: '#3B4A66', shoe: '#FFFFFF', mouth: '#6E2F27' },
   tester: { skin: '#C98F62', shade: '#B27A4E', hair: '#2B1D17', hairLo: '#2B1D17', style: 'bun', body: '#FEC941', legs: '#3F3A52', shoe: '#14161D', mouth: '#7A3B2E' },
+  // People in a crowd.
+  p1: { skin: '#E0AC84', shade: '#C9946B', hair: '#2A1E18', hairLo: '#2A1E18', style: 'crop', body: '#2E8B6E', legs: '#3B4A66', shoe: '#FFFFFF', mouth: '#7A3B2E' },
+  p2: { skin: '#8E5B3A', shade: '#774A2D', hair: '#17110F', hairLo: '#17110F', style: 'curls', body: '#E07B39', legs: '#2A2F3F', shoe: '#14161D', mouth: '#5E2A22' },
+  p3: { skin: '#F3D2B8', shade: '#DFB899', hair: '#C9A24A', hairLo: '#C9A24A', style: 'bob', body: '#5B6FD6', legs: '#3F3A52', shoe: '#14161D', mouth: '#8A3B2E' },
   elder: { skin: '#F0CFB6', shade: '#DDB69A', hair: '#C3C8D1', hairLo: '#C3C8D1', style: 'crop', body: '#A63A62', legs: '#8E96A5', shoe: '#14161D', mouth: '#8A3B2E', brow: '#9AA2B0' },
 }
 
@@ -107,7 +111,7 @@ function Outfit({ who, c }) {
       <path fill={c.skin} d="M139 200C141 214 159 214 161 200Z" />
     </g>
   )
-  if (who === 'tester' || who === 'friend') return <path fill={c.skin} d="M137 200C140 215 160 215 163 200Z" />
+  if (who === 'tester' || who === 'friend' || /^p\d$/.test(who)) return <path fill={c.skin} d="M137 200C140 215 160 215 163 200Z" />
   if (who === 'elder') return (
     <g>
       <path fill="#FFFFFF" d="M139 200L161 200L164 300L136 300Z" />

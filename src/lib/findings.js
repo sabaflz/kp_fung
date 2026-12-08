@@ -1,3 +1,4 @@
+import { rowRound } from '../data/packages.js'
 import { useEffect, useMemo, useState } from 'react'
 import { supabase, isConfigured } from './supabase.js'
 import { useInterviews, useSettings } from './data.js'
@@ -63,6 +64,7 @@ export function useFindings() {
     // survey, and every choice-test response in both rounds. Someone who did
     // two of these counts twice, so it is a count of responses, not of people.
     const nAll = (bet2Rows || []).length
-    return { benefits, bestPackage, counts: { interviews: nI, survey: nS, bet: nB, choice: nAll, total: nI + nS + nAll }, hasAny }
+    const nR2 = (bet2Rows || []).filter((r) => rowRound(r) === 2).length
+    return { benefits, bestPackage, counts: { interviews: nI, survey: nS, bet: nB, choice: nAll, round1: nAll - nR2, round2: nR2, total: nI + nS + nAll }, hasAny }
   }, [interviews, survey.responses, survey.want, bet2Rows])
 }
