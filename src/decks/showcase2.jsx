@@ -316,11 +316,11 @@ const tick = <path fill="none" stroke="#FFFFFF" strokeWidth="3.6" strokeLinecap=
 const cross = <path fill="none" stroke="#FFFFFF" strokeWidth="3.6" strokeLinecap="round" d="M6 6l12 12M18 6L6 18" />
 // Where each label sits around Jordan, who stands in the middle of the slide.
 const FACTS = [
-  ['Works', 'work', { right: 716, top: 590 }],
-  ['Goes to school', 'school', { right: 812, top: 456 }],
-  ['Insured his whole life', 'plan', { left: 828, top: 462 }],
+  ['Works', 'work', { right: 716, top: 548 }],
+  ['Goes to school', 'school', { right: 812, top: 414 }],
+  ['Insured his whole life', 'plan', { left: 828, top: 420 }],
 ]
-const WANT_AT = [{ left: 150, top: 240 }, { left: 806, top: 292 }, { left: 112, top: 396 }]
+const WANT_AT = [{ left: 150, top: 200 }, { left: 806, top: 252 }, { left: 112, top: 356 }]
 function Meet({ at = 3, live = false }) {
   const { overrides } = useDeckContent()
   const [here, setHere] = useState(!live)
@@ -344,7 +344,7 @@ function Meet({ at = 3, live = false }) {
     <div className="s2" style={page(TINT, TEXT, { padding: '48px 72px' })}>
       <span className="s2-rise" style={mono(BLUE)}><T p="jd.ey3">One of our interviews · In October</T></span>
 
-      <div aria-hidden="true" style={{ position: 'absolute', left: 424, bottom: 0, transform: `translateX(${x}px) rotate(${moving ? 2.5 : 0}deg)`, transformOrigin: '50% 100%', transition: gone ? 'transform 1.5s cubic-bezier(.5,0,.8,.6)' : 'transform 1.8s cubic-bezier(.2,.5,.3,1)' }}>
+      <div aria-hidden="true" style={{ position: 'absolute', left: 424, bottom: 42, transform: `translateX(${x}px) rotate(${moving ? 2.5 : 0}deg)`, transformOrigin: '50% 100%', transition: gone ? 'transform 1.5s cubic-bezier(.5,0,.8,.6)' : 'transform 1.8s cubic-bezier(.2,.5,.3,1)' }}>
         <Person who="jordan" h={520} tag="Jordan" age="21" kit gear={at <= 0 ? 0 : at === 1 ? 1 : 2} hold="card" holdL="book" {...pose} />
       </div>
 
@@ -354,7 +354,7 @@ function Meet({ at = 3, live = false }) {
         </Pop>
       ))}
 
-      <Pop on={told} delay={told ? 0.5 : 0} style={{ position: 'absolute', left: 742, top: 186 }}>
+      <Pop on={told} delay={told ? 0.5 : 0} style={{ position: 'absolute', left: 742, top: 146 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 11, background: KPB, borderRadius: 999, padding: '8px 24px 8px 9px', transform: 'rotate(-4deg)', boxShadow: `0 0 0 5px ${TINT}, 0 8px 20px rgba(0,59,113,.25)` }}>
           <span style={{ width: 42, height: 42, borderRadius: '50%', background: '#FFFFFF', display: 'grid', placeItems: 'center', flex: 'none' }}>
             <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke={KPB} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" d="M5 12.6l4.4 4.4L19 7.4" /></svg>
@@ -371,7 +371,7 @@ function Meet({ at = 3, live = false }) {
           </div>
         </Pop>
       ))}
-      <Rev on={at === 3} style={{ position: 'absolute', left: 806, top: 458, width: 396 }}>
+      <Rev on={at === 3} style={{ position: 'absolute', left: 806, top: 418, width: 396 }}>
         <div style={{ background: NAVY, borderRadius: 22, padding: '22px 26px 24px', boxShadow: '0 16px 40px rgba(0,59,113,.25)' }}>
           <p style={{ fontSize: 26, fontWeight: 600, lineHeight: 1.26, color: FOG, margin: 0 }}>
             <T p="jd.q2" b="#FFFFFF">{'Not a doctor’s visit.\n**So Jordan pays himself.**'}</T>
@@ -444,10 +444,11 @@ function NightScene({ at = 2, kept = false, intro = 3 }) {
           </div>
           <div style={{ position: 'relative', marginTop: 8 }}>
             <span style={{ display: 'block', background: KPB, color: '#FFFFFF', borderRadius: 999, padding: '13px 54px', fontSize: 27, fontWeight: 800, whiteSpace: 'nowrap', boxShadow: intro >= 2 && at === 0 ? `0 0 0 6px ${SKY}` : '0 0 0 0 transparent', transition: 'box-shadow .4s ease 1s' }}><T p="nt.btn">Sign up</T></span>
-            <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" style={{ position: 'absolute', right: -8, bottom: -24, transform: intro >= 2 ? 'none' : 'translate(-230px, 96px)', opacity: intro >= 1 ? 1 : 0, transition: 'transform 1.1s cubic-bezier(.3,.1,.2,1), opacity .3s ease' }}><path fill="#0D1C3D" stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" d="M5 3l14 8.5-6 1.6 3.4 6.6-2.7 1.4-3.4-6.6L5 19z" /></svg>
           </div>
         </div>
-        <Pop on={closed} delay={closed ? 0.15 : 0} style={{ position: 'absolute', left: 0, right: 0, top: 176, display: 'flex', justifyContent: 'center' }}>
+        {/* the pointer: it comes in to the button, and goes up to the x when he gives up */}
+        <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, zIndex: 2, transform: closed ? 'translate(254px, 16px)' : intro >= 2 ? 'translate(380px, 318px)' : 'translate(150px, 430px)', opacity: intro >= 1 ? 1 : 0, transition: 'transform 1s cubic-bezier(.3,.1,.2,1), opacity .3s ease' }}><path fill="#0D1C3D" stroke="#FFFFFF" strokeWidth="1.6" strokeLinejoin="round" d="M5 3l14 8.5-6 1.6 3.4 6.6-2.7 1.4-3.4-6.6L5 19z" /></svg>
+        <Pop on={closed} delay={closed ? 0.75 : 0} style={{ position: 'absolute', left: 0, right: 0, top: 176, display: 'flex', justifyContent: 'center' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 12, background: FLAME_D, color: '#FFFFFF', borderRadius: 999, padding: '11px 28px 11px 12px', fontSize: 30, fontWeight: 800, whiteSpace: 'nowrap', boxShadow: '0 12px 30px rgba(209,72,12,.35)' }}>
             <span style={{ width: 40, height: 40, borderRadius: '50%', background: 'rgba(255,255,255,.22)', display: 'grid', placeItems: 'center', flex: 'none' }}><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">{cross}</svg></span>
             <T p="nt.closed">Tab closed</T>
@@ -1916,7 +1917,6 @@ const showcase2 = {
 
     { id: 'both', dummy: true, node: <Both />, build: () => <Both live />, notes: '' },
 
-    { id: 'ad', dummy: true, node: <Ad />, build: () => <Ad live />, notes: '' },
   ],
 }
 
