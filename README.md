@@ -1,113 +1,109 @@
-# Benefits Interview Kit
+# Supplemental Benefits Research
 
-A shared, live-synced web app for the Fung x KP Benefits research team. Run interviews from a vetted question library, log every conversation in one place, pull the fields out of a transcript with AI, and watch the synthesis update for the whole team in real time.
+A research site and a clickable prototype for one question: what would a supplemental benefit for health plan members aged 18 to 30 look like?
 
-Built with React + Vite, backed by Supabase (free), hosted on Vercel (free).
+It was built in fall 2026 by a UC Berkeley Fung Fellowship team (Saba Feilizadeh, Derek Hernandez Alonso and Alexandra Arcaro) working with partners at Kaiser Permanente. The concept it tests is a **wellbeing allowance**: a set amount each year, on top of the health plan, that a member spends on everyday health, mental wellbeing and physical wellbeing. It is a student concept. It is not an existing benefit, and no price has been set.
 
----
+![The flyer participants saw](docs/screenshot.png)
 
-## What it does
+## Try it
 
-- **Run** picks a question set and walks you through it live, with a progress tracker and a one-tap copy of the whole script.
-- **Interviews** is the shared log. Paste a transcript, copy the extract prompt into any AI, paste the answer back, and the fields fill themselves. Everything one teammate saves shows up for everyone, instantly.
-- **Question sets** is the 25-question pool. Pick questions, name a set, save it for the team.
-- **Dashboard** tallies top benefits, what people want, segments and plans as the data comes in, with a quote wall and one-click export to CSV or straight into Google Sheets.
+These pages open without signing in:
 
-Sign-in is a magic link to your email. No passwords. Add a teammate by having them sign in with their email, no admin step needed.
+| Page | Link |
+|---|---|
+| The prototype (spend the allowance on a phone) | https://supplemental-benefits-research.vercel.app/try |
+| The flyer participants were sent | https://supplemental-benefits-research.vercel.app/offer?test=1 |
+| The choice survey (two packages, ten times) | https://supplemental-benefits-research.vercel.app/packages?test=1 |
 
----
+`?test=1` marks a visit as a test, so nothing you click is recorded.
 
-## One-time setup (about 15 minutes, all free)
+Everything else (interview log, results, market review, presentations) is behind a sign-in at https://supplemental-benefits-research.vercel.app and is limited to the team and the people the team has invited.
 
-You do this once. After that everyone else just opens the link and signs in.
+## What is in it
 
-### 1. Create the database (Supabase)
+- **Interviews**: question sets for each kind of conversation, and a shared log of what was heard.
+- **Flyer and choice survey**: the public pages above. Each survey screen offers two packages of benefits worth the same amount, and the answers give every benefit a win rate.
+- **Results**: every benefit lined up across the interviews, the first survey and the two rounds of the choice survey, counted live.
+- **Market review**: ten offerings, five national and five in California, side by side.
+- **Prototype**: turn the allowance on, pick what helps, pay with it.
+- **Presentations**: the team's slide decks, built into the site, with their scripts.
 
-1. Go to supabase.com and sign up (free, no card).
-2. Click **New project**. Give it a name, set a database password (save it somewhere), pick the closest region. Wait about two minutes while it provisions.
-3. In the left sidebar open **SQL Editor**, click **New query**, paste in the entire contents of `supabase_schema.sql` from this folder, and hit **Run**. You should see "Success." This creates the interviews and sets tables and the sharing rules.
-4. Click **New query** again, paste in the entire contents of `supabase_questions_migration.sql`, and **Run**. This adds the shared question pool (so anyone can add or edit questions) and seeds your starter questions.
-5. In the left sidebar open **Project Settings -> API**. Copy two values:
-   - **Project URL** (looks like `https://abcd1234.supabase.co`)
-   - **anon public** key (a long string under "Project API keys")
+It is a React app (Vite) with a Supabase database, hosted on Vercel.
 
-### 2. Put the app online (Vercel)
+## Run it yourself
 
-1. Push this folder to a GitHub repo (or drag it into vercel.com's importer).
-2. Go to vercel.com, sign up with GitHub (free), click **Add New -> Project**, and import the repo.
-3. Before you click Deploy, open **Environment Variables** and add the two keys from step 1:
-   - `VITE_SUPABASE_URL` = your Project URL
-   - `VITE_SUPABASE_ANON_KEY` = your anon public key
-4. Click **Deploy**. In about a minute you get a live URL like `benefits-interview-kit.vercel.app`.
-
-### 3. Point Supabase back at that URL
-
-So the magic link sends people to the right place:
-
-1. Back in Supabase, open **Authentication -> URL Configuration**.
-2. Set **Site URL** to your Vercel URL, and add the same URL under **Redirect URLs**.
-3. Save.
-
-That is it. Share the Vercel URL with the team. Everyone signs in with their email and sees the same shared interviews and sets.
-
----
-
-## Giving someone read-only access (e.g. a partner)
-
-By default, anyone who signs in can edit. To let someone view the dashboard and
-data without being able to change anything:
-
-1. **Set who can see and change what (database).** In the Supabase **SQL
-   Editor**, paste `supabase_access.sql` and **Run**. It already holds the team
-   and the KP partners, so there is nothing to fill in unless somebody joins or
-   leaves, which is what editing and re-running it is for. Reading is limited to
-   those named people, writing to the team, and the interest-list emails to the
-   team only. A stranger can submit a survey response and read nothing.
-
-   Do not run `supabase_viewer_access.sql`. It is superseded and left in place
-   only so an old link to it does not dead-end.
-
-   To check the lists took effect, read them back out of the function rather than
-   calling `is_team()`. The SQL Editor has nobody signed in, so `auth.jwt()` is
-   NULL there and `is_team()` returns false however correct the list is. The
-   verification queries at the bottom of `supabase_access.sql` do this properly.
-2. **Give the viewer a clean view (app).** Run
-   `node scripts/role-key.mjs their@email.com` with the viewer's exact sign-in email,
-   add the key it prints to `VIEWER_KEYS` in `src/lib/team.js`, and redeploy. The file
-   holds keys, never addresses, because the site's JavaScript is public. They will land on the Dashboard
-   and see the Survey and Interviews as read-only, with the interviewing tools and
-   edit buttons hidden.
-3. **Share the URL.** The viewer opens the Vercel link and signs in with that email.
-
-Step 1 is the real protection. Step 2 is the polish, so the viewer never sees a
-button that would just fail.
-
----
-
-## Run it locally (optional)
+You need Node 18 or newer and a free Supabase project.
 
 ```bash
+git clone <this repository>
+cd <the folder it created>
 npm install
-cp .env.example .env    # then paste your two keys into .env
+cp .env.example .env
+```
+
+Fill in `.env` (see the next section), then:
+
+```bash
 npm run dev
 ```
 
-Open the printed localhost URL. For the magic link to work locally, add `http://localhost:5173` to the Supabase Redirect URLs list too.
+Open the address it prints, usually http://localhost:5173.
 
----
+### Environment variables
 
-## The one-click AI extraction (add later)
+Names only. The values come from your own Supabase project, under Project Settings, then API.
 
-Today, auto-fill works with zero cost and zero shared key: you copy the extract prompt plus your transcript, paste it into any AI assistant you already use, and paste its answer back into the form, which fills the fields for you.
+| Name | What it is |
+|---|---|
+| `VITE_SUPABASE_URL` | The project URL |
+| `VITE_SUPABASE_ANON_KEY` | The anon public key. It is meant to be in a browser; the database rules are what protect the data |
+| `VITE_SITE_URL` | Optional. The public address, printed on the flyer |
 
-A true one-click button (no copy-paste) needs an API key, and a shared key would mean everyone drawing on one bill. When you want it, the clean way is a Supabase **Edge Function** that holds the key server-side and does the extraction on request, so the key never ships to the browser. The button for it is already in the form, disabled, waiting for that function. Ask and it can be wired up.
+Never put a service role key in this app.
 
----
+### Set up the database
 
-## Files
+In the Supabase dashboard, open the SQL Editor and run these files one at a time, in this order:
 
-- `supabase_schema.sql` - paste once into Supabase (step 1.3). Creates the shared tables.
-- `.env.example` - the two keys the app needs.
-- `src/data/pool.js` - the question pool, starter sets, field definitions, and the AI extract prompt. Edit here to change questions.
-- `src/lib/` - Supabase client, auth, and the live-sync data hooks.
-- `src/pages/` - the four screens.
+1. `supabase_schema.sql`
+2. `supabase_questions_migration.sql`
+3. `supabase_needs_questions.sql`
+4. `supabase_bet2_survey.sql`
+5. `supabase_deck_content.sql`
+6. `supabase_access.sql` (first put your own sign-in emails in the lists at the top)
+7. `supabase_landing_events.sql`
+8. `supabase_bet2_followup.sql`
+9. `supabase_meeting_notes.sql`
+10. `supabase_public_summary.sql`
+11. `supabase_access.sql` again, so its rules cover the tables made in steps 7 to 9
+
+Then, under Authentication, then URL Configuration, set the Site URL to wherever the app runs and add the same address under Redirect URLs.
+
+### Who can see what
+
+`supabase_access.sql` holds three lists of sign-in emails: owners, team and viewers. The team can read and write, viewers can only read, and everyone else can submit a survey answer and read nothing. To give the app a matching view for someone, run `node scripts/role-key.mjs their@email.com` and add the key it prints to the right list in `src/lib/team.js`. That file holds keys, never addresses.
+
+### Put it online
+
+Import the repository into Vercel, add the environment variables above, and deploy.
+
+## Taking it over
+
+Nothing here depends on the team's accounts. To own a copy: fork this repository, create your own Supabase project, run the SQL files above, and deploy your fork to Vercel with your project's two values. The team can export the research data (interviews, survey answers) from the current project on request; it is not in this repository.
+
+## Known limitations
+
+- **Small samples.** The numbers are directions, not rankings. Most respondents were students aged 21 to 23.
+- **Illustrative amounts.** The $300 and every price in the prototype are examples. Price was deliberately not tested.
+- **The prototype is a front end only.** It does not connect to a plan, a payment system or a member account.
+- **The database setup order above has not been re-run from an empty project.** The files are safe to re-run if a step fails.
+- **Sign-in emails.** Supabase's built-in mailer only delivers to a few addresses, so magic links are unreliable for corporate inboxes. Use Google sign-in, or create password accounts in the Supabase dashboard.
+- **One-click AI extraction of interview fields is not built.** The button exists and is disabled; the copy and paste route works.
+- **No automated tests.**
+
+## Contact
+
+- Saba Feilizadeh: https://www.linkedin.com/in/saba-feilizadeh
+- Derek Hernandez Alonso: https://www.linkedin.com/in/derek-hdz-alonso
+- Alexandra Arcaro: https://www.linkedin.com/in/alexandra-arcaro-5457a4352
