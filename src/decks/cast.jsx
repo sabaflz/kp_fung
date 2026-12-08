@@ -32,12 +32,15 @@ const MOUTH = {
   calm: 'M138 161Q150 169 162 161',
   worried: 'M137 164Q150 160 163 164',
   sad: 'M136 168Q150 157 164 168',
+  think: 'M140 165Q150 161 161 166',
 }
 const BROWS = {
   happy: 'M121 116Q130 111 139 115M161 115Q170 111 179 116',
   calm: 'M122 116Q130 113 139 115M161 115Q170 113 178 116',
   worried: 'M121 117Q131 113 140 111M160 111Q169 113 179 117',
   sad: 'M121 119Q131 114 140 109M160 109Q169 114 179 119',
+  // one brow up, one down
+  think: 'M121 113Q130 106 139 110M161 117Q170 115 179 118',
 }
 
 function HairBack({ c, fill }) {
@@ -237,8 +240,10 @@ function Arm({ side, deg, len = ARM, wave, swing, hold, gear, c }) {
 }
 
 const PIN = { saba: 'Saba', derek: 'Derek', allie: 'Allie' }
-function Figure({ who, raise, wave, high, hold, holdL, talk, mirror, mood = 'happy', tilt = 0, look = 0, delay = 0, l, r, shadow = true, tag, age, kit, gear = 0, walking }) {
+function Figure({ who, raise, wave, high, hold, holdL, talk, mirror, think, mood: moodIn = 'happy', tilt = 0, look = 0, delay = 0, l, r, shadow = true, tag, age, kit, gear = 0, walking }) {
   const c = CAST[who] || CAST.jordan
+  // Thinking it over: a hand comes up to the chin, one brow lifts.
+  const mood = think ? 'think' : moodIn
   const gid = `cast${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const hairFill = c.hairLo !== c.hair ? `url(#${gid})` : c.hair
   const bob = { animationDelay: `${delay}s` }
@@ -248,7 +253,7 @@ function Figure({ who, raise, wave, high, hold, holdL, talk, mirror, mood = 'hap
   const rest = (h) => (!h || kit ? 7 : REST[h] ?? -24)
   const held = kit ? gear : undefined
   const aL = l ?? (isUp('l') ? upDeg(holdL) : rest(holdL))
-  const aR = r ?? (isUp('r') ? upDeg(hold) : rest(hold))
+  const aR = think ? -123 : r ?? (isUp('r') ? upDeg(hold) : rest(hold))
   const lean = tilt ? `rotate(${tilt} 150 196)` : undefined
   return (
     <>
@@ -336,7 +341,7 @@ function Figure({ who, raise, wave, high, hold, holdL, talk, mirror, mood = 'hap
         </g>
       </g>
       <Arm side="l" deg={aL} len={isUp('l') ? upLen : ARM} wave={wave && isUp('l')} swing={walking} hold={holdL} gear={held} c={c} />
-      <Arm side="r" deg={aR} len={isUp('r') ? upLen : ARM} wave={wave && isUp('r')} swing={walking} hold={hold} gear={held} c={c} />
+      <Arm side="r" deg={aR} len={think ? 41 : isUp('r') ? upLen : ARM} wave={wave && isUp('r')} swing={walking} hold={hold} gear={held} c={c} />
       {/* the age is pinned on last, so no arm covers it */}
       {tag && age && (
         <g transform="rotate(-4 150 238)">
