@@ -1060,7 +1060,11 @@ const CHAPTERS = [
   ['We checked the market', 'What is already out there.', <path d="M4 5h16v14H4zM4 10h16M9.5 5v14M14.8 5v14" />],
 ]
 // Where each step rests: which page shows, and which tab is lit.
-const SITE_REST = [['sets', 0], ['log', 0], ['flyer', 1], ['findings', 2], ['market', 3], ['market', 3]]
+const SITE_REST = [['sets', 0], ['log', 0], ['flyer', 1], ['findings', 2], ['market', 3], ['market', -1]]
+// The last step lays the four parts of the site out as a wall of small live
+// screens, in this order, with the closing line under them.
+const WALL = [['log', 'Interviews'], ['flyer', 'Flyer and choice survey'], ['findings', 'Live results'], ['market', 'Market review']]
+const WALL_SCALE = 0.315
 // The market review is toured a section at a time, then comes back to rest on
 // the national table. The sections about price are left out of the tour.
 const TOUR = [['opportunity', 'Where the gaps are'], ['national', 'What national plans offer'], ['california', 'What California plans offer'], ['works', 'What is already working']]
@@ -1255,7 +1259,12 @@ function useSiteDemo(at, live, refs) {
           await wait(2500)
         }
       },
-      async () => { await wait(300) },
+      async () => {
+        // each screen back to the part worth seeing
+        try { frame('flyer').contentWindow.location.replace(VIEWS.flyer) } catch { /* not reachable */ }
+        for (const k of ['log', 'findings']) { const e = scroller(k); if (e) e.scrollTop = 0 }
+        await wait(300)
+      },
     ]
     script[at]?.()
     return () => {
@@ -1336,14 +1345,35 @@ function Site({ at = 3, live = false }) {
             <T p="tl.live">Live</T>
           </span>
         </div>
-        <div ref={(n) => { refs.body.current = n }} style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
-          {shown.map((k) => (
-            <iframe key={k} ref={(n) => { refs.frames.current[k] = n }} title={`The research site, live: ${k}`} src={VIEWS[k]} style={{ position: 'absolute', left: 0, top: 0, width: `${100 / SCALE}%`, height: `${100 / SCALE}%`, border: 0, transform: `scale(${SCALE})`, transformOrigin: '0 0', opacity: k === view ? 1 : 0, pointerEvents: k === view ? 'auto' : 'none', transition: 'opacity .3s ease' }} />
+        <div ref={(n) => { refs.body.current = n }} style={{ flex: 1, position: 'relative', overflow: 'hidden', background: at >= 5 ? '#EEF2F6' : '#FFFFFF', transition: 'background .5s ease' }}>
+          {shown.map((k) => {
+            // On the last step every page becomes a small screen in a wall of four.
+            const w = WALL.findIndex(([id]) => id === k)
+            const wall = at >= 5
+            const tile = wall && w >= 0
+            return (
+              <iframe key={k} ref={(n) => { refs.frames.current[k] = n }} title={`The research site, live: ${k}`} src={VIEWS[k]} style={{
+                position: 'absolute', border: 0, transformOrigin: '0 0', width: `${100 / SCALE}%`,
+                left: tile ? (w % 2 ? '50.75%' : '1.5%') : 0,
+                top: tile ? (w < 2 ? '2.5%' : '39.5%') : 0,
+                height: tile ? `${34.5 / WALL_SCALE}%` : `${100 / SCALE}%`,
+                transform: `scale(${tile ? WALL_SCALE : SCALE})`,
+                borderRadius: tile ? 40 : 0,
+                boxShadow: tile ? '0 0 0 4px #C9D6E2, 0 30px 60px rgba(0,30,70,.25)' : 'none',
+                opacity: wall ? (tile ? 1 : 0) : k === view ? 1 : 0,
+                pointerEvents: !wall && k === view ? 'auto' : 'none',
+                transition: `opacity .4s ease ${tile ? w * 0.22 : 0}s, transform .8s cubic-bezier(.4,0,.2,1) ${tile ? w * 0.22 : 0}s, left .8s cubic-bezier(.4,0,.2,1) ${tile ? w * 0.22 : 0}s, top .8s cubic-bezier(.4,0,.2,1) ${tile ? w * 0.22 : 0}s, height .8s ease`,
+              }} />
+            )
+          })}
+          {/* a name on each small screen */}
+          {WALL.map(([k, name], w) => (
+            <span key={k} aria-hidden="true" style={{ position: 'absolute', left: w % 2 ? 'calc(50.75% + 12px)' : 'calc(1.5% + 12px)', top: w < 2 ? 'calc(2.5% + 12px)' : 'calc(39.5% + 12px)', background: NAVY, color: '#FFFFFF', borderRadius: 999, padding: '5px 14px', fontSize: 15, fontWeight: 800, whiteSpace: 'nowrap', opacity: at >= 5 ? 1 : 0, transition: `opacity .4s ease ${at >= 5 ? 0.7 + w * 0.22 : 0}s` }}><T p={`tl.wl${w}`}>{name}</T></span>
           ))}
-          {/* the last word: what happens to all of this */}
-          <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,45,90,.9)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 14, textAlign: 'center', padding: 40, opacity: at >= 5 ? 1 : 0, pointerEvents: 'none', transition: 'opacity .6s ease' }}>
-            <span style={{ ...big(58, '#FFFFFF'), lineHeight: 1.06 }}><T p="tl.end1" b={SKY}>{'It all stays\nwith **our partner.**'}</T></span>
-            <span style={{ fontSize: 25, fontWeight: 600, color: FOG }}><T p="tl.end2">Ready for the next question, or the next age group.</T></span>
+          {/* the last word, under them: what happens to all of this */}
+          <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '23.5%', background: NAVY, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 6, textAlign: 'center', padding: '0 24px', transform: at >= 5 ? 'none' : 'translateY(100%)', pointerEvents: 'none', transition: `transform .6s cubic-bezier(.3,1.1,.4,1) ${at >= 5 ? 1.7 : 0}s` }}>
+            <span style={{ ...big(40, '#FFFFFF'), lineHeight: 1.06 }}><T p="tl.end3" b={SKY}>{'It all stays with **our partner.**'}</T></span>
+            <span style={{ fontSize: 19, fontWeight: 600, color: FOG }}><T p="tl.end2">Ready for the next question, or the next age group.</T></span>
           </div>
         </div>
         {/* a ring around the one number to remember */}
