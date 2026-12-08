@@ -1,4 +1,5 @@
 import { useFindings } from '../lib/findings.js'
+import { EMBED } from '../lib/team.js'
 import BenefitIcon from '../components/BenefitIcon.jsx'
 
 const pctLabel = (x) => (x == null ? '—' : `${Math.round(x * 100)}%`)
@@ -18,22 +19,25 @@ export default function Overview() {
   const { benefits, bestPackage, counts, hasAny } = useFindings()
 
   return (
-    <div className="grid" style={{ gap: 18 }}>
+    <div className="grid" style={{ gap: EMBED ? 10 : 18 }}>
       <div>
-        <div className="eyebrow">Findings</div>
+        {!EMBED && <div className="eyebrow">Findings</div>}
         <h1 style={{ fontFamily: 'var(--serif)', fontWeight: 600, fontSize: 'clamp(24px,4vw,32px)', margin: '4px 0 6px' }}>
           What we&rsquo;re learning
         </h1>
+        {/* Inside a slide the page has to fit on one screen, and the presenter says this part out loud. */}
+        {!EMBED && (
         <p className="lede">
           The whole goal is to land on the supplemental package 18 to 30 year olds would actually choose. This lines up every
           benefit across all three of our sources, so a benefit that wins everywhere is a signal we can trust.
         </p>
+        )}
       </div>
 
       <div className="tiles">
         <div className="tile"><div className="n">{counts.interviews}</div><div className="l">interviews</div></div>
         <div className="tile"><div className="n">{counts.survey}</div><div className="l">survey responses</div></div>
-        <div className="tile"><div className="n">{counts.bet}</div><div className="l">round 1 choice-test responses</div></div>
+        <div className="tile" title="Interviews, the first survey and every choice-test response in both rounds, added up. Someone who did two of these is counted twice."><div className="n">{counts.total}</div><div className="l">responses in all, from every source</div></div>
       </div>
 
       {!hasAny && (

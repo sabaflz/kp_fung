@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { supabase, isConfigured } from '../lib/supabase.js'
-import { readSource, track } from '../lib/track.js'
+import { isQuiet, readSource, track } from '../lib/track.js'
 import { SURVEY_BENEFITS as BENEFITS, SURVEY_BY_ID as BENEFIT_BY_ID, SURVEY_ROUND, buildSession, newRespondentId, tallyResponses } from '../data/packages.js'
 import BenefitIcon from '../components/BenefitIcon.jsx'
 
@@ -160,7 +160,7 @@ export default function Packages({ preview = false, onRestart, onExit }) {
 
   return (
     <div className={'pk-root' + (preview ? ' pk-preview' : '')}>
-      {preview && (
+      {preview && !isQuiet() && (
         <div className="pk-testbar" role="status">
           <span><b>Test run.</b> This is the real survey, but nothing you do here is saved.</span>
           <span className="pk-testbar-actions">

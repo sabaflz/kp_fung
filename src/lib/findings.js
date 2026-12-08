@@ -59,6 +59,10 @@ export function useFindings() {
     const hasAny = nI + nS + nB > 0
     const bestPackage = hasAny ? benefits.slice(0, 3) : []
 
-    return { benefits, bestPackage, counts: { interviews: nI, survey: nS, bet: nB }, hasAny }
+    // `total` is everything we have heard, added up: interviews, the first
+    // survey, and every choice-test response in both rounds. Someone who did
+    // two of these counts twice, so it is a count of responses, not of people.
+    const nAll = (bet2Rows || []).length
+    return { benefits, bestPackage, counts: { interviews: nI, survey: nS, bet: nB, choice: nAll, total: nI + nS + nAll }, hasAny }
   }, [interviews, survey.responses, survey.want, bet2Rows])
 }
