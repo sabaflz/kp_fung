@@ -1135,12 +1135,12 @@ function useSiteDemo(at, live, refs) {
       const fast = pace === 'fast'
       const quick = fast || pace === 'quick'
       el.scrollIntoView({ block: 'center' })
-      await wait(quick ? 40 : 250)
+      await wait(quick ? 40 : 150)
       const [x, y] = spot(el)
-      await move(x, y, fast ? 230 : quick ? 380 : 1000)
-      if (!quick) await wait(650)
-      await press(fast ? 110 : quick ? 170 : 420)
-      if (!quick) await wait(350)
+      await move(x, y, fast ? 230 : quick ? 380 : 750)
+      if (!quick) await wait(400)
+      await press(fast ? 110 : quick ? 170 : 340)
+      if (!quick) await wait(220)
       el.click()
       return true
     }
@@ -1185,23 +1185,23 @@ function useSiteDemo(at, live, refs) {
         await wait(600)
         const low = (refs.body.current?.offsetTop || 0) + (refs.body.current?.offsetHeight || 560) - 58
         tip(['Sent out with nobody there to explain it', 400, 150])
-        await wait(3200)
+        await wait(2000)
         setTips([])
         await clickIn('flyer', '.fl-cta-btn')
         await find('flyer', 'a[href*="/packages"]')
         listen('flyer')
-        await wait(500)
+        await wait(250)
         tip(['One click, into the choice survey', 400, low, 'none'])
         await clickIn('flyer', 'a[href*="/packages"]')
         await find('flyer', '.pk-start')
         listen('flyer')
         setTips([])
-        await wait(900)
+        await wait(450)
         await clickIn('flyer', '.pk-start')
-        await wait(500)
+        await wait(300)
         await clickIn('flyer', '.pk-age-btn', 2)
         tip(['Two packages. Pick one. Ten times.', 400, low, 'none'])
-        await wait(1200)
+        await wait(700)
         for (let n = 0; n < 10; n++) {
           if (doc('flyer')?.querySelector('.pk-done')) break
           await clickIn('flyer', '.pk-grid .pk-card', (n * 7 + 1) % 3 === 0 ? 1 : 0, n < 1 ? 'slow' : n < 2 ? 'quick' : 'fast')
