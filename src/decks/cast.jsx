@@ -188,9 +188,12 @@ const HELD = {
   // A gym bag, hanging from the hand.
   bag: (x, y) => (
     <g>
-      <path fill="none" stroke={DARK} strokeWidth="5.5" strokeLinecap="round" d={`M${x - 22} ${y + 30}Q${x} ${y - 20} ${x + 22} ${y + 30}`} />
-      <rect x={x - 44} y={y + 22} width="88" height="48" rx="22" fill="#FEC941" stroke="rgba(0,10,30,.2)" strokeWidth="1.4" />
-      <rect x={x - 44} y={y + 40} width="88" height="9" fill="#D9A21B" />
+      {/* two handles meeting at the hand, a barrel body, darker end caps, a zip and a pocket */}
+      <path fill="none" stroke={DARK} strokeWidth="5" strokeLinecap="round" d={`M${x - 26} ${y + 30}Q${x - 6} ${y - 22} ${x + 14} ${y + 30}M${x - 14} ${y + 30}Q${x + 6} ${y - 22} ${x + 26} ${y + 30}`} />
+      <rect x={x - 50} y={y + 24} width="100" height="48" rx="21" fill="#FEC941" stroke="rgba(0,10,30,.22)" strokeWidth="1.4" />
+      <path fill="#D9A21B" d={`M${x - 29} ${y + 24}h-1a20 20 0 0 0-20 20v8a20 20 0 0 0 20 20h1zM${x + 29} ${y + 24}h1a20 20 0 0 1 20 20v8a20 20 0 0 1-20 20h-1z`} />
+      <path fill="none" stroke={DARK} strokeWidth="2.6" strokeLinecap="round" strokeDasharray="1 5" d={`M${x - 24} ${y + 33}H${x + 24}`} />
+      <rect x={x - 17} y={y + 45} width="34" height="19" rx="5" fill="none" stroke="#B07C00" strokeWidth="2.4" />
     </g>
   ),
 }
@@ -233,7 +236,8 @@ function Arm({ side, deg, len = ARM, wave, swing, hold, gear, c }) {
   )
 }
 
-function Figure({ who, raise, wave, high, hold, holdL, talk, mood = 'happy', tilt = 0, look = 0, delay = 0, l, r, shadow = true, tag, age, kit, gear = 0, walking }) {
+const PIN = { saba: 'Saba', derek: 'Derek', allie: 'Allie' }
+function Figure({ who, raise, wave, high, hold, holdL, talk, mirror, mood = 'happy', tilt = 0, look = 0, delay = 0, l, r, shadow = true, tag, age, kit, gear = 0, walking }) {
   const c = CAST[who] || CAST.jordan
   const gid = `cast${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const hairFill = c.hairLo !== c.hair ? `url(#${gid})` : c.hair
@@ -285,6 +289,14 @@ function Figure({ who, raise, wave, high, hold, holdL, talk, mood = 'happy', til
             <rect x="131" y="286" width="38" height="27" rx="6" fill="#32457A" />
           </g>
         </>
+      )}
+      {/* the three of us wear a small gold pin with our first name */}
+      {PIN[who] && (
+        <g>
+          <rect x="120" y="236" width="29" height="12.5" rx="3.2" fill="#F2C445" stroke="#8A6508" strokeWidth="1" />
+          <path fill="none" stroke="#FFF3C4" strokeWidth="1" strokeLinecap="round" d="M123 238.2H146" opacity=".8" />
+          <text x="134.5" y="245.6" textAnchor="middle" fontFamily="'Inter', system-ui, sans-serif" fontSize="7.2" fontWeight="800" fill="#3D2C00" transform={mirror ? 'translate(269 0) scale(-1 1)' : undefined}>{PIN[who]}</text>
+        </g>
       )}
       {tag && (
         <g transform="rotate(-4 150 238)">
@@ -359,7 +371,8 @@ const BUST = [70, 46, 160, 244]
 export function Bust({ who, w = 62, style }) {
   return (
     <svg className="cast" viewBox={BUST.join(' ')} width={w} height={Math.round(w * BUST[3] / BUST[2])} aria-hidden="true" style={{ display: 'block', flex: 'none', overflow: 'hidden', ...style }}>
-      <Figure who={who} hold="mic" shadow={false} talk />
+      {/* mirrored, so the microphone sits on the right of the picture */}
+      <g transform="translate(300 0) scale(-1 1)"><Figure who={who} hold="mic" shadow={false} talk mirror /></g>
     </svg>
   )
 }

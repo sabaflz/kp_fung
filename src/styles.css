@@ -1484,3 +1484,15 @@ div.pt-tile-open{cursor:default}
 @keyframes bareHint{0%,70%{opacity:1} 100%{opacity:0}}
 .present-bareshow{position:absolute; left:0; right:0; bottom:0; height:16px; z-index:7; border:0; background:transparent; color:transparent; font:600 12px/1 Inter,system-ui,sans-serif; cursor:default}
 .present-bareshow:hover{height:30px; background:rgba(14,30,58,.9); color:#fff; cursor:pointer}
+
+/* Showcase slide 7: the yellow labels over the site, and the Live dot. */
+.s2-tip{animation:s2Tip .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes s2Tip{from{opacity:0; margin-top:10px}to{opacity:1; margin-top:0}}
+.s2-live{animation:s2Live 1.6s ease-in-out infinite}
+@keyframes s2Live{0%,100%{box-shadow:0 0 0 0 rgba(43,182,115,.55)}60%{box-shadow:0 0 0 7px rgba(43,182,115,0)}}
+
+/* Showcase: three dots that take turns, for someone thinking. */
+.s2-think{animation:s2Think 1.2s ease-in-out infinite}
+@keyframes s2Think{0%,100%{transform:translateY(0); opacity:.45}40%{transform:translateY(-7px); opacity:1}}
+/* Showcase slide 13: the two hands around the phone. */
+.s2-point{transition:transform .55s cubic-bezier(.3,.1,.2,1), opacity .4s ease}
