@@ -167,6 +167,15 @@ export default function Deck({ deckId = 'bet1' }) {
     navigate('/presentations')
   }, [navigate])
 
+  // A slide can ask to move on by itself after a while (`autoNext`, in
+  // milliseconds). A press of Next before then simply gets there first.
+  useEffect(() => {
+    const ms = deck.slides[i]?.autoNext
+    if (!ms || editing) return undefined
+    const t = setTimeout(() => go(i + 1), ms)
+    return () => clearTimeout(t)
+  }, [deck, i, editing, go])
+
   useEffect(() => {
     const onKey = (e) => {
       if (editing) { if (e.key === 'Escape') document.activeElement?.blur?.(); return }

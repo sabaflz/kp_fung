@@ -416,7 +416,8 @@ const Coins = () => (
 )
 /* `at` 0: the gym's page is open and the money is saved. 1: the message, and
    the bills. 2: the tab is closed and the money has gone to the bills. */
-function NightScene({ at = 2, kept = false, intro = 3 }) {
+function NightScene({ at = 2, kept = false, intro = 3, enter = 2 }) {
+  // `enter` 0: not here yet. 1: walking in from the right. 2: standing.
   // `kept`: the same night with money already set aside. The bills still get
   // paid, but the tab stays open and Jordan is fine.
   const spent = at >= 2
@@ -456,11 +457,11 @@ function NightScene({ at = 2, kept = false, intro = 3 }) {
         </Pop>
       </div>
 
-      <div style={{ position: 'absolute', left: 620, bottom: 0 }}>
-        <Person who="jordan" h={470} hold="phoneb" r={at === 1 ? 62 : undefined} look={kept ? -1 : at === 0 ? -1 : at === 1 ? 1 : 0} mood={kept ? 'happy' : at === 0 ? 'happy' : at === 1 ? 'worried' : 'sad'} tilt={closed ? 8 : 0} raise={kept && spent ? 'l' : undefined} />
+      <div style={{ position: 'absolute', left: 620, bottom: 0, transform: enter === 0 ? 'translateX(640px)' : 'none', transition: 'transform 1.5s cubic-bezier(.2,.5,.3,1)' }}>
+        <Person who="jordan" h={470} hold="phoneb" walking={enter === 1} r={at === 1 ? 62 : undefined} look={kept ? -1 : at === 0 ? -1 : at === 1 ? 1 : 0} mood={kept ? 'happy' : at === 0 ? 'happy' : at === 1 ? 'worried' : 'sad'} tilt={closed ? 8 : 0} raise={kept && spent ? 'l' : undefined} />
       </div>
 
-      <Pop on={at >= 1} style={{ position: 'absolute', left: 902, top: 168, width: 234, transformOrigin: '20% 100%' }}>
+      <Pop on={at >= 1 && !kept} style={{ position: 'absolute', left: 902, top: 168, width: 234, transformOrigin: '20% 100%' }}>
         <div className={at === 1 ? 's2-buzz' : undefined} style={{ position: 'relative', background: CARD, borderRadius: 20, padding: '14px 18px 16px', boxShadow: '0 12px 30px rgba(120,40,0,.18)' }}>
           <span aria-hidden="true" style={{ position: 'absolute', left: 40, bottom: -9, width: 22, height: 22, background: CARD, transform: 'rotate(45deg)', borderRadius: 4 }} />
           <span style={{ ...mono(FLAME_D, 12.5), display: 'block', position: 'relative' }}><T p="nt.from">Message · Mom</T></span>
@@ -488,10 +489,12 @@ function Night({ at = 2, live = false }) {
   // Before anything goes wrong: the page opens, the pointer finds the button,
   // and the money he saved is there.
   const intro = useStagger(true, 3, 1100, live)
+  const came = useBeat(150, live)
+  const stood = useAfter(came, 1500, live)
   return (
     <div className="s2" style={page(at >= 1 ? WARM : TINT, TEXT, { padding: '44px 72px', transition: 'background .8s ease' })}>
       <span className="s2-rise" style={mono(BLUE)}><T p="nt.ey">One night · this part is our story, not our data</T></span>
-      <div className="s2-rise s2-d1" style={{ position: 'absolute', left: 72, top: 96 }}><NightScene at={at} intro={intro} /></div>
+      <div className="s2-rise s2-d1" style={{ position: 'absolute', left: 72, top: 96 }}><NightScene at={at} intro={intro} enter={!came ? 0 : stood ? 2 : 1} /></div>
       <Rev on={at >= 2} style={{ position: 'absolute', left: 72, top: 532, width: 650 }}>
         <p style={{ ...serif(40, NAVY), lineHeight: 1.12 }}><T p="nt.line2">First to go: what keeps him well.</T></p>
       </Rev>
@@ -721,11 +724,11 @@ function First({ at = 3, live = false }) {
           <span style={mono(BLUE, 13)}><T p="f1.t1b">Five people · pick one</T></span>
           <div style={{ display: 'flex', alignItems: 'stretch', gap: 14 }}>
             <div style={{ flex: 1, borderRadius: 18, background: '#F3F5F8', padding: '14px 16px 14px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, textAlign: 'center', ...opt(shown >= 1), opacity: shown >= 1 ? (arrived ? 0.45 : 1) : 0 }}>
-              <div style={{ height: 84, display: 'grid', placeItems: 'center' }}><Pack c="#9AA3B2" w={108} /></div>
-              <span style={{ ...big(23, MUTE), lineHeight: 1.16 }}><T p="f1.a2">{'A fixed bundle,\npicked for them'}</T></span>
+              <div style={{ height: 84, display: 'grid', placeItems: 'center' }}><Pack c={arrived ? '#9AA3B2' : KPB} w={108} /></div>
+              <span style={{ ...big(23, arrived ? MUTE : NAVY), lineHeight: 1.16, transition: 'color .5s ease' }}><T p="f1.a2">{'A fixed bundle,\npicked for them'}</T></span>
             </div>
             <span style={{ ...mono(MUTE, 14), alignSelf: 'center', opacity: shown >= 2 ? 1 : 0, transition: 'opacity .4s ease' }}>or</span>
-            <div style={{ flex: 1, borderRadius: 18, background: TINT, boxShadow: `inset 0 0 0 3px ${arrived ? KPB : 'transparent'}`, padding: '14px 16px 14px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, textAlign: 'center', ...opt(shown >= 2), transition: 'opacity .45s ease, transform .55s cubic-bezier(.3,1.4,.5,1), box-shadow .5s ease' }}>
+            <div style={{ flex: 1, borderRadius: 18, background: arrived ? TINT : '#F3F5F8', boxShadow: `inset 0 0 0 3px ${arrived ? KPB : 'transparent'}`, padding: '14px 16px 14px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8, textAlign: 'center', ...opt(shown >= 2), transition: 'opacity .45s ease, transform .55s cubic-bezier(.3,1.4,.5,1), box-shadow .5s ease, background .5s ease' }}>
               <div style={{ height: 84, display: 'grid', placeItems: 'center' }}>
                 <Ring size={84} sw={9} color={KPB} track={RULE}><span style={{ fontSize: 32, fontWeight: 800, color: NAVY, lineHeight: 1 }}>$</span></Ring>
               </div>
@@ -975,10 +978,20 @@ const MOMENTS = [
 ]
 /* `at` 0: the question. 1, 2, 3: one moment per press, each finishing its own
    small action as it arrives. 4: Jordan's words. */
-function Moments({ at = 4 }) {
+const STOPS_X = [202, 589, 976]
+function Moments({ at = 4, live = false }) {
   const lit = Math.min(3, at)
+  // Jordan walks the line under the three moments and stops at each.
+  const [moving, setMoving] = useState(false)
+  useEffect(() => {
+    if (!live || lit < 1) { setMoving(false); return undefined }
+    setMoving(true)
+    const t = setTimeout(() => setMoving(false), 1200)
+    return () => clearTimeout(t)
+  }, [live, lit])
+  const jx = lit < 1 ? -160 : STOPS_X[lit - 1]
   return (
-    <div className="s2" style={page(MIST, TEXT, { gap: 34, padding: '44px 72px 0' })}>
+    <div className="s2" style={page(MIST, TEXT, { gap: 24, padding: '40px 72px 0' })}>
       <Trail k={4} />
       <Top eyp="mo.ey2" ey="What we would try next · 4 of 4 · not yet tested" hp="rc.h2" h="Three moments to offer it." size={48} />
       <div className="s2-rise s2-d2" style={{ display: 'flex', gap: 26, alignItems: 'stretch' }}>
@@ -998,14 +1011,25 @@ function Moments({ at = 4 }) {
           )
         })}
       </div>
-      <div style={{ display: 'flex', alignItems: 'flex-end', gap: 6, flex: 1, minHeight: 0, opacity: at >= 4 ? 1 : 0, transform: at >= 4 ? 'none' : 'translateY(14px)', transition: 'opacity .5s ease, transform .5s ease' }}>
-        <Person who="jordan" h={120} look={1} style={{ marginLeft: 190 }} />
-        <div style={{ alignSelf: 'center', position: 'relative', background: NAVY, borderRadius: 24, padding: '14px 30px 14px', boxShadow: '0 12px 34px rgba(0,59,113,.2)', marginBottom: 8 }}>
-          <span aria-hidden="true" style={{ position: 'absolute', left: -9, top: '50%', width: 24, height: 24, marginTop: -12, background: NAVY, transform: 'rotate(45deg)', borderRadius: 4 }} />
-          <p style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 25, fontWeight: 500, lineHeight: 1.2, color: '#FFFFFF', margin: 0, position: 'relative', whiteSpace: 'nowrap' }}>
+      {/* the line he walks, with a stop under each moment */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: 72, right: 72, top: 648, height: 6, borderRadius: 3, background: '#C9D6E2' }}>
+        <span style={{ position: 'absolute', left: 0, top: 0, bottom: 0, borderRadius: 3, background: KPB, width: lit < 1 ? 0 : STOPS_X[lit - 1] - 72 + 50, transition: 'width 1.2s cubic-bezier(.4,0,.2,1)' }} />
+        {STOPS_X.map((x, i) => (
+          <span key={x} style={{ position: 'absolute', left: x - 72 + 38, top: -9, width: 24, height: 24, borderRadius: '50%', background: lit > i ? MOMENTS[i][3] : '#C9D6E2', boxShadow: `0 0 0 5px ${MIST}`, transition: 'background .4s ease .9s' }} />
+        ))}
+      </div>
+      <div aria-hidden="true" style={{ position: 'absolute', left: 0, top: 524, transform: `translateX(${jx}px)`, transition: 'transform 1.2s cubic-bezier(.4,0,.2,1)' }}>
+        <Person who="jordan" h={132} look={1} mood="happy" walking={moving} raise={lit === 3 && !moving ? 'r' : undefined} wave shadow={false} />
+        {/* by the last stop he is 26 */}
+        <span style={{ position: 'absolute', left: 78, top: -6, width: 34, height: 34, borderRadius: '50%', background: '#FEC941', color: TEXT, display: 'grid', placeItems: 'center', fontSize: 15, fontWeight: 800, boxShadow: '0 4px 10px rgba(0,59,113,.2)', opacity: lit === 3 && !moving ? 1 : 0, transform: lit === 3 && !moving ? 'none' : 'scale(.4)', transition: 'opacity .3s ease, transform .4s cubic-bezier(.3,1.5,.5,1)' }}>26</span>
+      </div>
+      <div style={{ position: 'absolute', right: 320, top: 548, opacity: at >= 4 ? 1 : 0, transform: at >= 4 ? 'none' : 'translateX(14px)', transition: 'opacity .5s ease, transform .5s ease' }}>
+        <div style={{ position: 'relative', background: NAVY, borderRadius: 22, padding: '12px 26px 12px', boxShadow: '0 12px 34px rgba(0,59,113,.2)' }}>
+          <span aria-hidden="true" style={{ position: 'absolute', right: -8, top: '50%', width: 22, height: 22, marginTop: -11, background: NAVY, transform: 'rotate(45deg)', borderRadius: 4 }} />
+          <p style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: 24, fontWeight: 500, lineHeight: 1.2, color: '#FFFFFF', margin: 0, position: 'relative', whiteSpace: 'nowrap' }}>
             <T p="rc.q2">“…if money isn’t used here, it can roll over to the next.”</T>
           </p>
-          <span style={{ ...mono(FOG, 12), display: 'block', marginTop: 6, position: 'relative' }}><T p="rc.qw2">Jordan, in our interview</T></span>
+          <span style={{ ...mono(FOG, 11.5), display: 'block', marginTop: 5, position: 'relative' }}><T p="rc.qw3">From one of our interviews</T></span>
         </div>
       </div>
     </div>
@@ -1898,7 +1922,7 @@ const showcase2 = {
     { id: 'flyer', who: 'Allie', node: says('Allie', <Flyer />), steps: 2, build: (at) => says('Allie', <Flyer at={at} />), notes:
       "Then, could people find it on their own? We handed our first flyer to five people, and none of them clicked through in the first minute. The button sat below the bottom of the screen.\n\nSo within the week we rebuilt it, with the button on the first screen, and sent it out with nobody there to explain it. The number in the ring is how many people have finished it on their own since." },
 
-    { id: 'moments', who: 'Allie', node: says('Allie', <Moments />), steps: 5, build: (at) => says('Allie', <Moments at={at} />), notes:
+    { id: 'moments', who: 'Allie', node: says('Allie', <Moments />), steps: 5, build: (at) => says('Allie', <Moments at={at} live />), notes:
       "So how does it reach Jordan? Our partners pushed us on exactly this.\n\nHe's on a parent's plan, so we see three moments. At open enrollment, the subscriber adds it for the family. After enrollment, it's offered to households with someone eighteen to thirty. And at twenty six, the balance rolls over into his own plan.\n\nIn Jordan's own words, if money isn't used here, it can roll over to the next.\n\nWe haven't tested these yet. They're what we'd try next." },
 
     { id: 'back', who: 'Allie', node: says('Allie', <Back />), steps: 4, build: (at) => says('Allie', <Back at={at} live />), notes:
@@ -1913,7 +1937,7 @@ const showcase2 = {
     { id: 'end', who: 'Saba', node: says('Saba', <End />), build: () => says('Saba', <End live />), notes:
       "So picture Jordan, walking back into the gym, with two hundred thirty five dollars left.\n\nWhat would you use the rest for?\n\nThank you. The prototype's on the screen, and we'd love your questions." },
 
-    { id: 'team', hideNum: true, node: <Team />, build: () => <Team live />, notes: '' },
+    { id: 'team', hideNum: true, autoNext: 30000, node: <Team />, build: () => <Team live />, notes: '' },
 
     { id: 'both', dummy: true, node: <Both />, build: () => <Both live />, notes: '' },
 
