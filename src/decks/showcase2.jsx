@@ -540,7 +540,10 @@ function WhatIf({ at = 1 }) {
       </div>
       <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 }}>
         <span className="s2-rise" style={mono(BLUE)}><T p="wi.ey2">Our idea · a student concept</T></span>
-        <h2 className="s2-rise s2-d1" style={{ ...big(52, NAVY), lineHeight: 1.08 }}><T p="wi.h2" b={KPB}>{'What if **$300** was already set aside?'}</T></h2>
+        {/* the problem, said once: it goes when the ring fills and the answer arrives */}
+        <div className="s2-rise s2-d1" style={{ maxHeight: on ? 0 : 150, opacity: on ? 0 : 1, overflow: 'hidden', transition: 'max-height .6s ease, opacity .35s ease' }}>
+          <h2 style={{ ...big(60, FLAME_D), lineHeight: 1.06 }}><T p="wi.h3">{'Nothing\nset aside?!'}</T></h2>
+        </div>
         <div className="s2-rise s2-d2" style={{ display: 'flex', alignItems: 'center', gap: 22, marginTop: 6 }}>
           <Ring size={176} sw={15} pct={on ? 1 : 0} color={KPB} track={on ? RULE : '#9AA7BA'} dashed={!on}>
             <span style={num(44, on ? NAVY : MUTE)}>{on ? <T p="wi.n1">$300</T> : <T p="wi.n0">$0</T>}</span>
