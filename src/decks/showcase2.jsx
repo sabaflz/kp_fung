@@ -456,19 +456,23 @@ function Room({ at = 1, live = false }) {
 /* 5 · The word "equivalent", answered with two people and two rings. Figures
    are from the team's market review; the source says two thirds of plans, so
    the slide says plans. */
-const Equivalent = () => (
+function Equivalent({ at = 1 }) {
+  const ask = at >= 1
+  return (
   <div className="s2" style={page(MIST, TEXT, { gap: 18, padding: '46px 72px 44px' })}>
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       <span className="s2-rise" style={mono(BLUE)}><T p="eq.ey">The equivalent of what?</T></span>
-      <h2 className="s2-rise s2-d1" style={{ ...big(46, TEXT), lineHeight: 1.12 }}>
-        <T p="eq.h2" b={KPB}>{'An **allowance.** Not new to health plans.\nNew to our generation.'}</T>
-      </h2>
+      <h2 className="s2-rise s2-d1" style={big(62, KPB)}><T p="eq.h3">An allowance.</T></h2>
+    </div>
+    <div className="s2-rise s2-d2" style={{ display: 'flex', gap: 18, margin: '-4px 0 -6px' }}>
+      <span style={{ ...big(31, NAVY), flex: 1, paddingLeft: 6 }}><T p="eq.hl">Not new to health plans.</T></span>
+      <span style={{ ...big(31, NAVY), flex: 1, paddingLeft: 6 }}><T p="eq.hr">New to our generation.</T></span>
     </div>
     <div className="s2-rise s2-d2" style={{ display: 'flex', gap: 18, flex: 1, minHeight: 0 }}>
       <div style={{ flex: 1, background: NAVY, borderRadius: 22, padding: '22px 30px 0', display: 'flex', flexDirection: 'column', gap: 4 }}>
         <span style={mono(FOG, 13)}><T p="eq.ml">Medicare Advantage · for people on Medicare</T></span>
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, flex: 1, minHeight: 0 }}>
-          <Person who="elder" h={340} look={1} delay={0.4} style={{ marginLeft: -36 }} />
+          <Person who="elder" h={300} look={1} delay={0.4} style={{ marginLeft: -30 }} />
           <div style={{ flex: 1, alignSelf: 'center', display: 'flex', flexDirection: 'column', gap: 12, paddingBottom: 14 }}>
             <Ring size={176} sw={18} pct={0.66}>
               <span style={num(48, '#FFFFFF')}><T p="eq.n1">66%</T></span>
@@ -481,10 +485,19 @@ const Equivalent = () => (
           </div>
         </div>
       </div>
-      <div style={{ ...paperCard, borderRadius: 22, flex: 1, padding: '22px 30px 0', display: 'flex', flexDirection: 'column', gap: 4 }}>
+      <div style={{ ...paperCard, borderRadius: 22, flex: 1, padding: '22px 30px 0', display: 'flex', flexDirection: 'column', gap: 4, position: 'relative' }}>
+        {/* one click: Jordan asks the question the slide is about */}
+        <Pop on={ask} style={{ position: 'absolute', left: 18, top: 44, zIndex: 2, transformOrigin: '30% 100%' }}>
+          <div style={{ position: 'relative', background: FLAME_D, borderRadius: 22, padding: '10px 22px 12px', boxShadow: '0 12px 28px rgba(209,72,12,.3)', transform: 'rotate(-3deg)' }}>
+            <span aria-hidden="true" style={{ position: 'absolute', left: 62, bottom: -9, width: 22, height: 22, background: FLAME_D, transform: 'rotate(45deg)', borderRadius: 4 }} />
+            <span style={{ ...big(30, '#FFFFFF'), whiteSpace: 'nowrap', position: 'relative' }}><T p="eq.say">What about us?!</T></span>
+          </div>
+        </Pop>
         <span style={mono(BLUE, 13)}><T p="eq.yl">For members 18 to 30 · our market review</T></span>
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 8, flex: 1, minHeight: 0 }}>
-          <Person who="jordan" h={340} look={1} mood="calm" delay={1.1} style={{ marginLeft: -36 }} />
+          <div style={{ width: 219, flex: 'none', display: 'flex', justifyContent: 'center', alignItems: 'flex-end' }}>
+            <Person who="jordan" h={ask ? 262 : 300} look={ask ? 0 : 1} mood={ask ? 'sad' : 'calm'} tilt={ask ? 7 : 0} delay={1.1} style={{ marginLeft: -30, transition: 'height .4s ease, width .4s ease' }} />
+          </div>
           <div style={{ flex: 1, alignSelf: 'center', display: 'flex', flexDirection: 'column', gap: 12, paddingBottom: 14 }}>
             <Ring size={176} sw={18} pct={1} color="#C3D2E2" track="#C3D2E2">
               <span style={num(48, TEXT)}><T p="eq.n4">10</T></span>
@@ -503,7 +516,8 @@ const Equivalent = () => (
     </div>
     <span className="s2-rise s2-d3" style={{ fontSize: 13.5, lineHeight: 1.4, color: MUTE, paddingLeft: 6 }}><T p="eq.src4">Sources: KFF 2026 and Milliman 2026 for Medicare Advantage. Our own review of ten offerings, five national and five in California.</T></span>
   </div>
-)
+  )
+}
 
 /* 6 · The idea, asked as a question over a frozen frame of the night: what if
    the money had already been set aside? One click fills the ring. */
@@ -1290,7 +1304,7 @@ const showcase2 = {
     { id: 'brief', who: 'Allie', node: says('Allie', <Challenge />), steps: 2, build: (at) => says('Allie', <Challenge at={at} />), notes:
       "People like Jordan are why we're here. In September, Kaiser Permanente gave us a challenge. Many health plans give members over sixty five extra benefits. And one line in our brief stayed with us. Nobody has seriously asked what the equivalent might be for an eighteen to thirty year old.\n\nSo we asked. I'm Allie, you've just met Derek, and this is Saba." },
 
-    { id: 'market', who: 'Allie', node: says('Allie', <Equivalent />), notes:
+    { id: 'market', who: 'Allie', node: says('Allie', <Equivalent />), steps: 2, build: (at) => says('Allie', <Equivalent at={at} />), notes:
       "So, the equivalent of what? Of this. About two thirds of Medicare Advantage plans include an over the counter allowance, worth about two hundred seventy six dollars a year.\n\nFor people our age, we reviewed ten offerings. Not one is built for eighteen to thirty year olds.\n\nSo an allowance isn't new to health plans. It's new to our generation. Saba." },
 
     { id: 'whatif', who: 'Saba', node: says('Saba', <WhatIf />), steps: 2, build: (at) => says('Saba', <WhatIf at={at} />), notes:
