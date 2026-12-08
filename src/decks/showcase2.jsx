@@ -1638,22 +1638,22 @@ function Next({ at = 2, live = false }) {
       <h2 className="s2-rise s2-d1" style={{ ...big(70, '#FFFFFF'), lineHeight: 1.02, marginTop: 10 }}><T p="nx.h4" b={SKY}>{'Pilot the\n**wellbeing allowance.**'}</T></h2>
 
       {/* the three moments: large when they arrive, small once the reason is on */}
-      <div style={{ position: 'absolute', left: why ? 800 : 72, top: why ? 172 : 268, width: 1136, transform: why ? 'scale(.35)' : 'none', transformOrigin: '0 0', transition: 'left .9s cubic-bezier(.4,0,.2,1), top .9s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.4,0,.2,1)' }}>
-        <span style={{ ...mono(FOG, why ? 30 : 14), display: 'block', marginBottom: why ? 22 : 12, opacity: at >= 1 ? 1 : 0, transition: 'opacity .4s ease, font-size .9s ease' }}><T p="nx.ml2">Offered at three moments</T></span>
+      <div style={{ position: 'absolute', left: why ? 176 : 72, top: why ? 222 : 268, width: 1136, transform: why ? 'scale(.78)' : 'none', transformOrigin: '0 0', transition: 'left .9s cubic-bezier(.4,0,.2,1), top .9s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.4,0,.2,1)' }}>
+        <span style={{ ...mono(FOG, why ? 17 : 14), display: 'block', marginBottom: 12, opacity: at >= 1 ? 1 : 0, transition: 'opacity .4s ease, font-size .9s ease' }}><T p="nx.ml2">Offered at three moments</T></span>
         <div style={{ display: 'flex', gap: 26 }}>
           {MOMENTS.map((m, i) => <MomentCard key={m[0]} m={m} i={i} on={back > i} />)}
         </div>
       </div>
 
-      {/* why it fits: Jordan, well, inside a ring that closes */}
-      <div style={{ position: 'absolute', left: 72, right: 72, bottom: 40, height: 360, display: 'flex', alignItems: 'center', gap: 40, background: SKY, borderRadius: 28, padding: '0 44px 0 40px', opacity: why ? 1 : 0, transform: why ? 'none' : 'translateY(40px)', transition: 'opacity .6s ease .35s, transform .7s cubic-bezier(.3,1.2,.5,1) .35s' }}>
-        <div style={{ position: 'relative', flex: 'none', width: 280, height: 280 }}>
-          <Ring size={280} sw={20} pct={full ? 1 : 0.04} color={NAVY} track="rgba(0,59,113,.18)"><span /></Ring>
-          <div className={full ? 's2-hop' : undefined} style={{ position: 'absolute', left: 64, bottom: 44 }}><Person who="jordan" h={184} raise={full ? 'both' : undefined} hold="weight" holdL="weight" mood="happy" shadow={false} /></div>
+      {/* why it fits: one line under the three moments, with a ring that closes around Jordan */}
+      <div style={{ position: 'absolute', left: 72, right: 72, bottom: 34, height: 176, display: 'flex', alignItems: 'center', gap: 28, background: SKY, borderRadius: 26, padding: '0 36px 0 26px', opacity: why ? 1 : 0, transform: why ? 'none' : 'translateY(40px)', transition: 'opacity .6s ease .35s, transform .7s cubic-bezier(.3,1.2,.5,1) .35s' }}>
+        <div style={{ position: 'relative', flex: 'none', width: 144, height: 144 }}>
+          <Ring size={144} sw={12} pct={full ? 1 : 0.04} color={NAVY} track="rgba(0,59,113,.18)"><span /></Ring>
+          <div className={full ? 's2-hop' : undefined} style={{ position: 'absolute', left: 33, bottom: 22 }}><Person who="jordan" h={94} raise={full ? 'both' : undefined} hold="weight" holdL="weight" mood="happy" shadow={false} /></div>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <span style={mono(NAVY, 15)}><T p="nx.wl2">Why it fits · prevention</T></span>
-          <p style={{ ...serif(56, NAVY), lineHeight: 1.06 }}><T p="nx.w4">{'Helping people stay healthy,\nbefore they need medical care.'}</T></p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+          <span style={mono(NAVY, 13)}><T p="nx.wl2">Why it fits · prevention</T></span>
+          <p style={{ ...serif(37, NAVY), lineHeight: 1.1 }}><T p="nx.w4">{'Helping people stay healthy,\nbefore they need medical care.'}</T></p>
         </div>
       </div>
     </div>
