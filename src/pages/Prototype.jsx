@@ -444,7 +444,7 @@ export default function Prototype({ embed = false, full = false, hands = false, 
 
           <ul className="pt-points">
             <li><b>Three benefits are fixed:</b> everyday health, mental wellbeing and physical wellbeing.</li>
-            <li><b>Up to two more are earned.</b> The open slots on the home screen show whatever is leading round 2 of our survey{n ? `, from ${n} ${n === 1 ? 'person' : 'people'} so far` : ''}.</li>
+            <li><b>Up to two more are earned.</b> The open slots on the home screen show whatever is leading round 2 of our choice survey{n ? `, from ${n} ${n === 1 ? 'person' : 'people'} so far` : ''}.</li>
             <li><b>No price to the member is shown,</b> because we have not tested one.</li>
           </ul>
         </div>

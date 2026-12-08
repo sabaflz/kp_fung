@@ -254,10 +254,10 @@ export default function Bet2({ embedded = false }) {
               <h3 className="b2-h3">What the data says right now</h3>
               <div className="b2-seg" role="group" aria-label="Which round">
                 <button type="button" aria-pressed={round === 1} onClick={() => setRound(1)}>
-                  Round 1 · closed ({rows.filter((r) => rowRound(r) === 1).length})
+                  Choice survey round 1 · closed ({rows.filter((r) => rowRound(r) === 1).length})
                 </button>
                 <button type="button" aria-pressed={round === 2} onClick={() => setRound(2)}>
-                  Round 2 · current ({rows.filter((r) => rowRound(r) === 2).length})
+                  Choice survey round 2 · current ({rows.filter((r) => rowRound(r) === 2).length})
                 </button>
               </div>
               <div className="b2-seg" role="group" aria-label="Who to include">
