@@ -1496,3 +1496,9 @@ div.pt-tile-open{cursor:default}
 @keyframes s2Think{0%,100%{transform:translateY(0); opacity:.45}40%{transform:translateY(-7px); opacity:1}}
 /* Showcase slide 13: the two hands around the phone. */
 .s2-point{transition:transform .55s cubic-bezier(.3,.1,.2,1), opacity .4s ease}
+
+/* A slide number the room can read, for decks that ask for one. */
+.sld-num-big{font-size:15px; padding:6px 13px; right:22px; bottom:16px}
+/* Showcase: a low battery that blinks. */
+.s2-blink{animation:s2Blink 1.1s steps(2, jump-none) infinite}
+@keyframes s2Blink{0%{opacity:1}100%{opacity:.25}}
