@@ -210,7 +210,7 @@ function FlyQr({ from, to, live, label, bg = SOFT, dark = true }) {
   )
 }
 // Where the code rests on each of the last slides, so the next can pick it up.
-const QR_AT = { demo: { x: 941, y: 233, s: 236 }, ask: { x: 1104, y: 40, s: 96 }, end: { x: 1010, y: 446, s: 176 }, team: { x: 1122, y: 26, s: 86 }, ad: { x: 846, y: 196, s: 300 } }
+const QR_AT = { demo: { x: 941, y: 233, s: 236 }, ask: { x: 1104, y: 40, s: 96 }, end: { x: 1010, y: 446, s: 176 }, team: { x: 1122, y: 26, s: 86 }, both: { x: 962, y: 372, s: 230 }, ad: { x: 846, y: 196, s: 300 } }
 
 /* Three dots taking turns, in a thought cloud. */
 const Thinking = ({ on, style, c = '#FFFFFF', dot = NAVY }) => (
@@ -233,7 +233,7 @@ const Pop = ({ on, delay = 0, children, style }) => (
    That ring is the deck's one picture, and it is his from here to the end. */
 function Challenge({ at = 1, live = false }) {
   // A few seconds in, while the question hangs, everyone is thinking.
-  const think = useAfter(at === 0, 3500, live) && at === 0 && live
+  const think = useAfter(at === 0, 1800, live) && at === 0 && live
   return (
     <div className="s2" style={page(NAVY, '#EAF3FA', { padding: '56px 80px' })}>
       <div aria-hidden="true" style={{ position: 'absolute', left: 734, top: 420, width: 546, height: 300, overflow: 'hidden' }}>
@@ -1729,13 +1729,75 @@ function Team({ live = false }) {
   )
 }
 
+/* The team and the allowance side by side: what stays up while people talk
+   to us. It grows out of the team slide: the three cards shrink away to the
+   left and come back as a list, the allowance slides in from the right, the
+   code flies to it, and Jordan hops across. */
+function Both({ live = false }) {
+  const { overrides } = useDeckContent()
+  const there = useBeat(160, live)
+  const settled = useAfter(there, 900, live)
+  const hasLink = (i) => { const v = String(overrides?.[`tm.k${i}`] ?? PEOPLE[i].link).trim(); return v !== '' && v !== LINK_TO_FILL }
+  return (
+    <div className="s2" style={page(NAVY, '#EAF3FA', { padding: 0 })}>
+      {/* the team slide's cards, on their way out */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: 136, top: 186, width: 1072, transformOrigin: '0 0', transform: there ? 'translate(-80px, -30px) scale(.46)' : 'none', opacity: there ? 0 : 1, transition: 'transform .9s cubic-bezier(.4,0,.2,1), opacity .5s ease .45s', pointerEvents: 'none' }}>
+        {live && <TeamCards codes photo={212} />}
+      </div>
+
+      <div style={{ position: 'absolute', left: 56, top: 40, width: 548, bottom: 40, display: 'flex', flexDirection: 'column', gap: 14, justifyContent: 'center', opacity: settled ? 1 : 0, transform: settled ? 'none' : 'translateX(-20px)', transition: 'opacity .5s ease, transform .5s ease' }}>
+        <div>
+          <span style={mono(FOG)}><T p="bo.ey">Thank you</T></span>
+          <p style={{ ...serif(46, '#FFFFFF'), marginTop: 8, lineHeight: 1.04 }}><T p="bo.h">Come and talk to us.</T></p>
+        </div>
+        {PEOPLE.map((p, i) => (
+          <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 18, background: NAVY2, border: `1px solid ${LINE}`, borderRadius: 22, padding: '14px 18px 14px 16px' }}>
+            <Photo src={p.photo} name={p.name} size={104} ring={SKY} gap={NAVY2} />
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <p style={{ ...big(25, '#FFFFFF'), lineHeight: 1.12 }}><T p={`tm.n${i}`}>{p.name}</T></p>
+              <p style={{ fontSize: 16, lineHeight: 1.3, color: FOG, margin: '5px 0 0' }}><T p={`tm.s${i}`}>{p.study}</T></p>
+              {hasLink(i) && <p style={{ fontSize: 12.5, color: SKY, margin: '4px 0 0', fontWeight: 600, overflowWrap: 'anywhere' }}><T p={`tm.k${i}`}>{p.link}</T></p>}
+            </div>
+            <div style={{ flex: 'none', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+              <Qr code={LINKEDIN_QR[p.id]} size={96} bg={SOFT} fg={NAVY} />
+              <span style={mono(SKY, 10)}><T p={`tm.li${i}`}>LinkedIn</T></span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* the allowance, as the advert */}
+      <div style={{ position: 'absolute', left: 640, right: 40, top: 40, bottom: 40, borderRadius: 32, background: KPB, overflow: 'hidden', padding: '40px 44px', boxSizing: 'border-box', transform: there ? 'none' : 'translateX(700px)', transition: 'transform 1s cubic-bezier(.3,.9,.3,1)' }}>
+        <span style={mono('#FFFFFF', 14)}><T p="ad.ey2">The wellbeing allowance · our concept</T></span>
+        <p style={{ ...big(84, '#FFFFFF'), lineHeight: 0.98, marginTop: 12 }}><T p="ad.h">$300 a year.</T></p>
+        <p style={{ ...serif(46, '#D3EAF7'), marginTop: 6 }}><T p="ad.s">Spend it your way.</T></p>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 9, marginTop: 22 }}>
+          {['Everyday health', 'Mental wellbeing', 'Physical wellbeing'].map((t, i) => (
+            <span key={t} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, background: NAVY, color: '#FFFFFF', borderRadius: 999, padding: '7px 20px 7px 9px', fontSize: 20, fontWeight: 700 }}>
+              <span style={{ width: 28, height: 28, borderRadius: '50%', background: SKY, display: 'grid', placeItems: 'center' }}><svg width="17" height="17" viewBox="0 0 24 24"><path fill="none" stroke={NAVY} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" d="M5 12.6l4.4 4.4L19 7.4" /></svg></span>
+              <T p={`ad.b${i}`}>{t}</T>
+            </span>
+          ))}
+        </div>
+      </div>
+      <FlyQr from={QR_AT.team} to={QR_AT.both} live={live} bg="#FFFFFF" label={['ad.qr', 'Scan to try it']} />
+
+      {/* Jordan hops over from the corner of the team slide */}
+      <span aria-hidden="true" style={{ position: 'absolute', left: 664, bottom: -64, width: 230, height: 230, borderRadius: '50%', background: TINT, opacity: there ? 1 : 0, transition: 'opacity .5s ease .8s' }} />
+      <div aria-hidden="true" style={{ position: 'absolute', left: 0, top: 0, zIndex: 3, transform: there ? 'translate(704px, 512px)' : 'translate(-6px, 556px)', transition: 'transform 1.3s cubic-bezier(.4,0,.2,1)' }}>
+        <div className="s2-hop"><Person who="jordan" h={176} mood="happy" raise="both" wave shadow={false} /></div>
+      </div>
+    </div>
+  )
+}
+
 /* After the talk: the allowance as an advert, with the code. It is still a
    student concept, and says so. */
 function Ad({ live = false }) {
   return (
     <div className="s2" style={page(KPB, '#FFFFFF', { padding: '56px 80px' })}>
-      <FlyQr from={QR_AT.team} to={QR_AT.ad} live={live} bg="#FFFFFF" label={['ad.qr', 'Scan to try it']} />
-      <span className="s2-rise" style={mono('#FFFFFF', 15)}><T p="ad.ey">The wellbeing allowance</T></span>
+      <FlyQr from={QR_AT.both} to={QR_AT.ad} live={live} bg="#FFFFFF" label={['ad.qr', 'Scan to try it']} />
+      <span className="s2-rise" style={mono('#FFFFFF', 15)}><T p="ad.ey2">The wellbeing allowance · our concept</T></span>
       <p className="s2-rise s2-d1" style={{ ...big(108, '#FFFFFF'), lineHeight: 0.98, marginTop: 14 }}><T p="ad.h">$300 a year.</T></p>
       <p className="s2-rise s2-d2" style={{ ...serif(58, '#D3EAF7'), marginTop: 8 }}><T p="ad.s">Spend it your way.</T></p>
       <div className="s2-rise s2-d3" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 12, marginTop: 30 }}>
@@ -1748,7 +1810,6 @@ function Ad({ live = false }) {
       </div>
       <span aria-hidden="true" style={{ position: 'absolute', left: 470, bottom: -150, width: 380, height: 380, borderRadius: '50%', background: TINT }} />
       <div aria-hidden="true" style={{ position: 'absolute', left: 524, bottom: 0 }} className="s2-up s2-d2"><Person who="jordan" h={330} raise="both" hold="weight" holdL="weight" /></div>
-      <span style={{ position: 'absolute', left: 80, bottom: 30, fontSize: 15, fontWeight: 600, color: '#D3EAF7' }}><T p="ad.foot">A student concept from our research. Not an existing benefit.</T></span>
     </div>
   )
 }
@@ -1813,6 +1874,8 @@ const showcase2 = {
       "So picture Jordan, walking back into the gym, with two hundred thirty five dollars left.\n\nWhat would you use the rest for?\n\nThank you. The prototype's on the screen, and we'd love your questions." },
 
     { id: 'team', node: <Team />, build: () => <Team live />, notes: '' },
+
+    { id: 'both', dummy: true, node: <Both />, build: () => <Both live />, notes: '' },
 
     { id: 'ad', dummy: true, node: <Ad />, build: () => <Ad live />, notes: '' },
   ],
