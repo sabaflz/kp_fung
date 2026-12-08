@@ -698,7 +698,7 @@ function First({ at = 3, live = false }) {
                 <Person key={i} who={w} h={144} delay={i * 0.4} look={chose ? 1 : 0} walking={live && ((inRoom && !walkedIn) || (going && !arrived))} raise={chose ? 'r' : undefined} mood={arrived ? 'happy' : 'calm'} style={{ margin: '0 -22px' }} />
               ))}
             </div>
-            <Pop on={arrived} style={{ position: 'absolute', left: '21%', bottom: 44, marginLeft: -90 }}>
+            <Pop on={arrived} style={{ position: 'absolute', left: '36%', bottom: 44, marginLeft: -90 }}>
               <span style={count(52, BLUE)}><T p="f1.n">5 of 5</T></span>
             </Pop>
           </div>
@@ -1129,8 +1129,8 @@ function useSiteDemo(at, live, refs) {
         await wait(1200)
         for (let n = 0; n < 10; n++) {
           if (doc('flyer')?.querySelector('.pk-done')) break
-          await clickIn('flyer', '.pk-grid .pk-card', (n * 7 + 1) % 3 === 0 ? 1 : 0, n < 2 ? 'slow' : 'quick')
-          await wait(n < 2 ? 400 : 260)
+          await clickIn('flyer', '.pk-grid .pk-card', (n * 7 + 1) % 3 === 0 ? 1 : 0, n < 1 ? 'slow' : 'quick')
+          await wait(n < 1 ? 400 : 220)
         }
         await find('flyer', '.pk-done', 0, 5000)
         const e = scroller('flyer')
@@ -1358,9 +1358,9 @@ function Back({ at = 3, live = false }) {
       </div>
 
       {/* running on empty: a low battery over his head, full again once he has scanned it */}
-      <div aria-hidden="true" style={{ position: 'absolute', left: 556, top: 224, opacity: show ? 0 : 1, transition: 'opacity .5s ease' }}>
+      <div aria-hidden="true" style={{ position: 'absolute', left: 668, top: 250, opacity: show ? 0 : 1, transition: 'opacity .5s ease' }}>
         <div style={{ position: 'relative', background: CARD, borderRadius: 18, padding: '12px 16px', boxShadow: '0 10px 26px rgba(0,59,113,.18)' }}>
-          <span style={{ position: 'absolute', left: 34, bottom: -8, width: 18, height: 18, background: CARD, transform: 'rotate(45deg)', borderRadius: 3 }} />
+          <span style={{ position: 'absolute', left: 14, bottom: -8, width: 18, height: 18, background: CARD, transform: 'rotate(45deg)', borderRadius: 3 }} />
           <svg width="76" height="36" viewBox="0 0 76 36" style={{ display: 'block', position: 'relative' }}>
             <rect x="2" y="2" width="62" height="32" rx="8" fill="none" stroke="#1C2333" strokeWidth="4" />
             <rect x="67" y="11" width="7" height="14" rx="3" fill="#1C2333" />
@@ -1369,7 +1369,7 @@ function Back({ at = 3, live = false }) {
         </div>
       </div>
       {/* the weeks going by */}
-      <div aria-hidden="true" style={{ position: 'absolute', left: 470, top: 50, display: 'flex', gap: 8 }}>
+      <div aria-hidden="true" style={{ position: 'absolute', left: 500, top: 66, display: 'flex', gap: 8 }}>
         {[1, 2, 3].map((w) => (
           <div key={w} style={{ width: 62, borderRadius: 10, overflow: 'hidden', background: CARD, boxShadow: '0 6px 16px rgba(0,59,113,.14)', opacity: weeks >= w ? 1 : 0, transform: weeks >= w ? 'none' : 'translateY(-14px) rotate(-8deg)', transition: 'opacity .35s ease, transform .5s cubic-bezier(.3,1.4,.5,1)' }}>
             <span style={{ display: 'block', height: 13, background: FLAME_D }} />
@@ -1377,7 +1377,7 @@ function Back({ at = 3, live = false }) {
           </div>
         ))}
       </div>
-      <Pop on={really} style={{ position: 'absolute', left: 452, top: 196, transformOrigin: '60% 100%' }}>
+      <Pop on={really} style={{ position: 'absolute', left: 432, top: 196, transformOrigin: '60% 100%' }}>
         <div style={{ position: 'relative', background: KPB, borderRadius: 24, padding: '12px 26px 14px', boxShadow: '0 12px 30px rgba(0,59,113,.28)', transform: 'rotate(-3deg)' }}>
           <span aria-hidden="true" style={{ position: 'absolute', left: 118, bottom: -10, width: 24, height: 24, background: KPB, transform: 'rotate(45deg)', borderRadius: 4 }} />
           <span style={{ ...big(38, '#FFFFFF'), position: 'relative', whiteSpace: 'nowrap' }}><T p="bk.really">Really?!</T></span>
@@ -1593,7 +1593,7 @@ function Next({ at = 2, live = false }) {
       <div style={{ flex: 1, minHeight: 0, display: 'flex', alignItems: 'center', gap: 34, background: SKY, borderRadius: 26, padding: '0 40px 0 30px', opacity: why ? 1 : 0, transform: why ? 'none' : 'translateY(24px)', transition: 'opacity .6s ease, transform .6s ease' }}>
         <div style={{ position: 'relative', flex: 'none', width: 250, height: 250 }}>
           <Ring size={250} sw={18} pct={full ? 1 : 0.04} color={NAVY} track="rgba(0,59,113,.18)"><span /></Ring>
-          <div style={{ position: 'absolute', left: 38, bottom: 26, clipPath: 'circle(48% at 50% 46%)' }}><Person who="jordan" h={210} raise={full ? 'both' : undefined} hold="weight" holdL="weight" mood="happy" /></div>
+          <div style={{ position: 'absolute', left: 57, bottom: 40 }}><Person who="jordan" h={164} raise={full ? 'both' : undefined} hold="weight" holdL="weight" mood="happy" shadow={false} /></div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           <span style={mono(NAVY, 14)}><T p="nx.wl2">Why it fits · prevention</T></span>
@@ -1717,7 +1717,8 @@ function Ad({ live = false }) {
           </span>
         ))}
       </div>
-      <div aria-hidden="true" style={{ position: 'absolute', left: 520, bottom: 0 }} className="s2-up s2-d2"><Person who="jordan" h={330} raise="both" hold="weight" holdL="weight" /></div>
+      <span aria-hidden="true" style={{ position: 'absolute', left: 470, bottom: -150, width: 380, height: 380, borderRadius: '50%', background: TINT }} />
+      <div aria-hidden="true" style={{ position: 'absolute', left: 524, bottom: 0 }} className="s2-up s2-d2"><Person who="jordan" h={330} raise="both" hold="weight" holdL="weight" /></div>
       <span style={{ position: 'absolute', left: 80, bottom: 30, fontSize: 15, fontWeight: 600, color: '#D3EAF7' }}><T p="ad.foot">A student concept from our research. Not an existing benefit.</T></span>
     </div>
   )
