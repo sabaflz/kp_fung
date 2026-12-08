@@ -1048,7 +1048,8 @@ function Moments({ at = 4, live = false }) {
 const VIEWS = {
   sets: '/interviews/sets?frame=1',
   log: '/interviews/log?embed=1',
-  flyer: '/offer?test=1&quiet=1',
+  // the page the flyer opens: it carries the offer and the way into the survey
+  flyer: '/plan?test=1&quiet=1',
   findings: '/findings?embed=1',
   market: '/market?embed=1',
 }
@@ -1134,7 +1135,14 @@ function useSiteDemo(at, live, refs) {
       if (!el) return false
       const fast = pace === 'fast'
       const quick = fast || pace === 'quick'
-      el.scrollIntoView({ block: 'center' })
+      // Bring it to the middle of its own page. Not scrollIntoView: that also
+      // scrolls the slide around the page, and drags hidden parts into view.
+      const sc = scroller(k)
+      if (sc) {
+        const r0 = el.getBoundingClientRect()
+        sc.scrollTop = Math.max(0, Math.min(sc.scrollHeight - sc.clientHeight, r0.top + sc.scrollTop - sc.clientHeight / 2 + r0.height / 2))
+      }
+      if (refs.body.current) refs.body.current.scrollTop = 0
       await wait(quick ? 40 : 150)
       const [x, y] = spot(el)
       await move(x, y, fast ? 230 : quick ? 380 : 750)
@@ -1180,18 +1188,22 @@ function useSiteDemo(at, live, refs) {
         try { frame('flyer').contentWindow.location.replace(VIEWS.flyer) } catch { /* not reachable */ }
         await clickTab(1)
         setView('flyer')
-        await find('flyer', '.fl-cta-btn')
+        const link = await find('flyer', 'a[href*="/packages"]')
         listen('flyer')
+        const top0 = scroller('flyer')
+        if (top0) top0.scrollTop = 0
         await wait(600)
         const low = (refs.body.current?.offsetTop || 0) + (refs.body.current?.offsetHeight || 560) - 58
         tip(['Sent out with nobody there to explain it', 400, 150])
-        await wait(2000)
+        await wait(2600)
         setTips([])
-        await clickIn('flyer', '.fl-cta-btn')
-        await find('flyer', 'a[href*="/packages"]')
-        listen('flyer')
-        await wait(250)
+        // down to the way into the survey, then one unhurried click
+        if (link && top0) {
+          const y = Math.max(0, Math.min(top0.scrollHeight - top0.clientHeight, link.getBoundingClientRect().top + top0.scrollTop - top0.clientHeight / 2))
+          await glide('flyer', y, 1300, true)
+        }
         tip(['One click, into the choice survey', 400, low, 'none'])
+        await wait(500)
         await clickIn('flyer', 'a[href*="/packages"]')
         await find('flyer', '.pk-start')
         listen('flyer')
