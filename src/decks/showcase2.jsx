@@ -608,37 +608,71 @@ function Equivalent({ at = 2, live = false }) {
 
 /* 6 · The idea, asked as a question over a frozen frame of the night: what if
    the money had already been set aside? One click fills the ring. */
-function WhatIf({ at = 1 }) {
+/* A number that runs up to its value once it is switched on. */
+function useCount(on, to, ms, live) {
+  const [v, setV] = useState(on ? to : 0)
+  useEffect(() => {
+    if (!on) { setV(0); return undefined }
+    if (!live) { setV(to); return undefined }
+    let raf = 0
+    const t0 = performance.now()
+    const tick = (t) => {
+      const k = Math.min(1, (t - t0) / ms)
+      setV(Math.round(to * (1 - Math.pow(1 - k, 3)) / 5) * 5)
+      if (k < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [on, to, ms, live])
+  return v
+}
+/* `at` 0: the night, frozen: grey, paused, and nothing set aside. 1: what if
+   there was? Colour comes back, coins drop into the ring as it counts up to
+   $300, the tab is open again and Jordan is fine. */
+function WhatIf({ at = 1, live = false }) {
   const on = at >= 1
+  const frozen = useBeat(500, live) && !on
+  const n = useCount(on, 300, 1500, live)
+  const done = useAfter(on, 1500, live)
   return (
-    <div className="s2" style={page(TINT, TEXT, { padding: '46px 72px 50px 84px', flexDirection: 'row', gap: 46, alignItems: 'center' })}>
-      <div style={{ flex: 'none', width: 540, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <span className="s2-rise" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, ...mono(BLUE) }}>
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill={BLUE} /><path fill="#FFFFFF" d="M8.2 7h2.6v10H8.2zM13.2 7h2.6v10h-2.6z" /></svg>
-          <T p="wi.fr">Freeze · the night he closed the tab</T>
-        </span>
-        <div className="s2-rise s2-d1" aria-hidden="true" style={{ width: 540, height: 306, borderRadius: 22, background: on ? '#DCEFF8' : WARM, transition: 'background .8s ease', border: '7px solid #FFFFFF', boxSizing: 'border-box', boxShadow: '0 16px 44px rgba(0,59,113,.18)', position: 'relative', overflow: 'hidden', transform: 'rotate(-1.4deg)' }}>
-          <div style={{ position: 'absolute', left: 14, top: 14, transform: 'scale(.45)', transformOrigin: '0 0' }}><NightScene at={2} kept={on} /></div>
-        </div>
+    <div className="s2" style={page(on ? TINT : '#E4E7EC', TEXT, { padding: 0, transition: 'background .9s ease' })}>
+      <span className="s2-rise" style={{ position: 'absolute', left: 84, top: 44, ...mono(BLUE) }}><T p="wi.ey2">Our idea · a student concept</T></span>
+
+      {/* the night, as a frame: paused and grey, then alive again */}
+      <div className="s2-rise s2-d1" aria-hidden="true" style={{ position: 'absolute', left: 64, top: 132, width: 716, height: 420, borderRadius: 26, background: on ? '#DCEFF8' : WARM, border: '9px solid #FFFFFF', boxSizing: 'border-box', boxShadow: '0 22px 56px rgba(0,59,113,.22)', overflow: 'hidden', transform: on ? 'rotate(0deg) scale(1.02)' : 'rotate(-2deg)', filter: frozen ? 'grayscale(.92) brightness(.93)' : 'none', transition: 'transform .8s cubic-bezier(.3,1.4,.5,1), filter .9s ease, background .8s ease' }}>
+        <div style={{ position: 'absolute', left: 16, top: 18, transform: 'scale(.6)', transformOrigin: '0 0' }}><NightScene at={2} kept={on} /></div>
       </div>
-      <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <span className="s2-rise" style={mono(BLUE)}><T p="wi.ey2">Our idea · a student concept</T></span>
-        {/* the problem, said once: it goes when the ring fills and the answer arrives */}
-        <div className="s2-rise s2-d1" style={{ maxHeight: on ? 0 : 150, opacity: on ? 0 : 1, overflow: 'hidden', transition: 'max-height .6s ease, opacity .35s ease' }}>
-          <h2 style={{ ...big(60, FLAME_D), lineHeight: 1.06 }}><T p="wi.h3">{'Nothing\nset aside?!'}</T></h2>
-        </div>
-        <div className="s2-rise s2-d2" style={{ display: 'flex', alignItems: 'center', gap: 22, marginTop: 6 }}>
-          <Ring size={176} sw={15} pct={on ? 1 : 0} color={KPB} track={on ? RULE : '#9AA7BA'} dashed={!on}>
-            <span style={num(44, on ? NAVY : MUTE)}>{on ? <T p="wi.n1">$300</T> : <T p="wi.n0">$0</T>}</span>
-            <span style={mono(on ? BLUE : MUTE, 11.5)}>{on ? <T p="wi.l1">a year</T> : <T p="wi.l0">set aside</T>}</span>
+      {/* the pause button over it */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: 64 + 358 - 62, top: 132 + 210 - 62, width: 124, height: 124, borderRadius: '50%', background: 'rgba(13,28,61,.86)', display: 'grid', placeItems: 'center', boxShadow: '0 0 0 8px rgba(255,255,255,.55)', opacity: frozen ? 1 : 0, transform: frozen ? 'none' : 'scale(1.5)', transition: 'opacity .4s ease, transform .5s cubic-bezier(.3,1.4,.5,1)' }}>
+        <svg width="54" height="54" viewBox="0 0 24 24"><path fill="#FFFFFF" d="M5.5 3.5h4.6v17H5.5zM13.9 3.5h4.6v17h-4.6z" /></svg>
+      </div>
+      <span style={{ position: 'absolute', left: 84, top: 574, display: 'inline-flex', alignItems: 'center', gap: 10, ...mono(on ? BLUE : MUTE, 14) }}>
+        {on ? <T p="wi.fr2">The same night · with money set aside</T> : <T p="wi.fr">Freeze · the night he closed the tab</T>}
+      </span>
+
+      {/* the problem, said once */}
+      <div style={{ position: 'absolute', left: 836, top: 150, width: 400, opacity: on ? 0 : 1, transform: on ? 'translateY(-20px)' : 'none', transition: 'opacity .35s ease, transform .4s ease' }}>
+        <h2 className="s2-rise s2-d1" style={{ ...big(74, FLAME_D), lineHeight: 1.02 }}><T p="wi.h3">{'Nothing\nset aside?!'}</T></h2>
+      </div>
+
+      {/* the ring: empty and blinking, then counting up as coins drop in */}
+      <div style={{ position: 'absolute', left: on ? 906 : 836, top: on ? 110 : 340, transition: 'left .8s cubic-bezier(.4,0,.2,1), top .8s cubic-bezier(.4,0,.2,1)' }}>
+        <div className={frozen ? 's2-blink' : undefined} style={{ transform: on ? 'scale(1)' : 'scale(.74)', transformOrigin: '0 0', transition: 'transform .8s cubic-bezier(.3,1.3,.5,1)' }}>
+          <Ring size={260} sw={22} pct={on ? n / 300 : 0} color={KPB} track={on ? RULE : '#9AA7BA'} dashed={!on}>
+            <span style={num(68, on ? NAVY : MUTE)}>${on ? n : 0}</span>
+            <span style={mono(on ? BLUE : MUTE, 15)}>{on ? <T p="wi.l1">a year</T> : <T p="wi.l0">set aside</T>}</span>
           </Ring>
-          <Rev on={on} style={{ flex: 1 }}>
-            <div style={{ background: NAVY, borderRadius: 18, padding: '18px 22px 20px' }}>
-              <p style={{ fontSize: 23, lineHeight: 1.32, color: '#DCE9F4', margin: 0 }}><T p="wi.bar2" b="#FFFFFF">{'**A wellbeing allowance.**\nOn top of the plan. Only for wellbeing.'}</T></p>
-            </div>
-          </Rev>
         </div>
-        <Rev on={on}><span style={mono(MUTE, 11.5)}><T p="wi.foot">$300 is our example. No price has been set.</T></span></Rev>
+        {on && live && !done && [0, 1, 2, 3, 4, 5, 6].map((k) => (
+          <span key={k} aria-hidden="true" className="s2-coin" style={{ position: 'absolute', left: 40 + ((k * 53) % 180), top: -70, width: 30, height: 30, borderRadius: '50%', background: '#FEC941', boxShadow: 'inset 0 -4px 0 #D9A21B', display: 'grid', placeItems: 'center', fontSize: 16, fontWeight: 800, color: '#8A6508', animationDelay: `${k * 0.17}s` }}>$</span>
+        ))}
+      </div>
+
+      <div style={{ position: 'absolute', left: 836, top: 404, width: 400, opacity: done ? 1 : 0, transform: done ? 'none' : 'translateY(24px) scale(.95)', transition: 'opacity .45s ease, transform .55s cubic-bezier(.3,1.4,.5,1)' }}>
+        <div style={{ background: NAVY, borderRadius: 22, padding: '20px 26px 22px', boxShadow: '0 16px 40px rgba(0,59,113,.25)' }}>
+          <p style={{ fontSize: 25, lineHeight: 1.3, color: '#DCE9F4', margin: 0 }}><T p="wi.bar2" b="#FFFFFF">{'**A wellbeing allowance.**\nOn top of the plan. Only for wellbeing.'}</T></p>
+        </div>
+        <span style={{ ...mono(MUTE, 11.5), display: 'block', marginTop: 12 }}><T p="wi.foot">$300 is our example. No price has been set.</T></span>
       </div>
     </div>
   )
@@ -1843,7 +1877,7 @@ const showcase2 = {
     { id: 'market', who: 'Allie', node: says('Allie', <Equivalent />), steps: 3, build: (at) => says('Allie', <Equivalent at={at} live />), notes:
       "So, the equivalent of what? Of this. About two thirds of Medicare Advantage plans include an over the counter allowance, worth about two hundred seventy six dollars a year.\n\nFor people our age, we reviewed ten offerings. Not one is built for eighteen to thirty year olds.\n\nSo an allowance isn't new to health plans. It's new to our generation. Saba." },
 
-    { id: 'whatif', who: 'Saba', node: says('Saba', <WhatIf />), steps: 2, build: (at) => says('Saba', <WhatIf at={at} />), notes:
+    { id: 'whatif', who: 'Saba', node: says('Saba', <WhatIf />), steps: 2, build: (at) => says('Saba', <WhatIf at={at} live />), notes:
       "So go back to Jordan, the night he closed the tab. Nothing was set aside for him.\n\nWhat if something was? Three hundred dollars a year, on top of the health plan, that can only go to health and wellbeing. We call it a wellbeing allowance. It's our idea, not an existing benefit." },
 
     { id: 'tool', who: 'Saba', node: says('Saba', <Site />), steps: 6, build: (at) => says('Saba', <Site at={at} live />), notes:
