@@ -1645,8 +1645,7 @@ const Hello = () => (
   <div className="s2" style={page(NAVY, '#EAF3FA', { padding: '46px 72px 44px', gap: 26, justifyContent: 'center' })}>
     <div>
       <span className="s2-rise" style={mono(SKY)}><T p="hi.ey">Meet the team</T></span>
-      <p className="s2-rise s2-d1" style={{ ...serif(60, '#FFFFFF'), marginTop: 12, lineHeight: 1.04 }}><T p="hi.h">Keeping Jordan well</T></p>
-      <p className="s2-rise s2-d2" style={{ fontSize: 23, fontWeight: 500, color: FOG, margin: '10px 0 0' }}><T p="hi.s">A wellbeing allowance for health plan members aged 18 to 30</T></p>
+      <p className="s2-rise s2-d1" style={{ ...serif(64, '#FFFFFF'), marginTop: 12, lineHeight: 1.04 }}><T p="hi.h2">Fung × Supplemental Benefits</T></p>
     </div>
     <div className="s2-rise s2-d3"><TeamCards photo={236} /></div>
   </div>
