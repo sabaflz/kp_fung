@@ -1128,13 +1128,14 @@ function useSiteDemo(at, live, refs) {
     const clickIn = async (k, sel, n = 0, pace = 'slow') => {
       const el = await find(k, sel, n)
       if (!el) return false
-      const quick = pace === 'quick'
+      const fast = pace === 'fast'
+      const quick = fast || pace === 'quick'
       el.scrollIntoView({ block: 'center' })
       await wait(quick ? 40 : 250)
       const [x, y] = spot(el)
-      await move(x, y, quick ? 380 : 1000)
+      await move(x, y, fast ? 230 : quick ? 380 : 1000)
       if (!quick) await wait(650)
-      await press(quick ? 170 : 420)
+      await press(fast ? 110 : quick ? 170 : 420)
       if (!quick) await wait(350)
       el.click()
       return true
@@ -1199,19 +1200,20 @@ function useSiteDemo(at, live, refs) {
         await wait(1200)
         for (let n = 0; n < 10; n++) {
           if (doc('flyer')?.querySelector('.pk-done')) break
-          await clickIn('flyer', '.pk-grid .pk-card', (n * 7 + 1) % 3 === 0 ? 1 : 0, n < 1 ? 'slow' : 'quick')
-          await wait(n < 1 ? 400 : 220)
+          await clickIn('flyer', '.pk-grid .pk-card', (n * 7 + 1) % 3 === 0 ? 1 : 0, n < 1 ? 'slow' : n < 2 ? 'quick' : 'fast')
+          await wait(n < 1 ? 400 : n < 2 ? 220 : 110)
         }
         await find('flyer', '.pk-done', 0, 5000)
         const e = scroller('flyer')
         if (e) e.scrollTop = 0
         setCur((c) => ({ ...c, show: false }))
         tip(['At the end, they see their own top choice', 400, low, 'none'])
-        await wait(2600)
+        // a short pause on the top of the result, then down the page at an
+        // ordinary reading-scroll speed
+        await wait(1000)
         setTips([])
-        // then down the page, slowly, to show the whole result
         const end = e ? e.scrollHeight - e.clientHeight : 0
-        if (end > 20) await glide('flyer', end, Math.max(4500, Math.min(12000, (end / 110) * 1000)))
+        if (end > 20) await glide('flyer', end, Math.max(1400, Math.min(4000, (end / 420) * 1000)), true)
       },
       async () => {
         await clickTab(2)
