@@ -1194,7 +1194,7 @@ footer.foot{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);co
 .goal-bets{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:980px){
   .goal-split{grid-template-columns:1fr}
-  .goal-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .goal-tiles{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 @media (max-width:760px){
   .goal-bets{grid-template-columns:1fr}
