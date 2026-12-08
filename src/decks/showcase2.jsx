@@ -1748,18 +1748,22 @@ function Team({ live = false }) {
   return (
     <div className="s2" style={page(NAVY, '#EAF3FA', { padding: '34px 72px 40px', gap: 22, justifyContent: 'center' })}>
       <FlyQr from={QR_AT.end} to={QR_AT.team} live={live} label={['tm.qr2', 'Prototype']} />
-      {/* Jordan comes over from the gym on the slide before, and celebrates */}
+      {/* Jordan comes over from the gym on the slide before; his friend joins from the other side */}
       <div aria-hidden="true" style={{ position: 'absolute', left: -6, top: 556, zIndex: 3, transformOrigin: '0 0', transform: there ? 'none' : 'translate(498px, -188px) scale(1.81)', transition: 'transform 1.4s cubic-bezier(.4,0,.2,1)' }}>
-        <div className={party ? 's2-hop' : undefined}><Person who="jordan" h={160} mood="happy" walking={live && there && !party} raise={party ? 'both' : undefined} wave look={party ? 0 : -1} shadow={false} /></div>
-        {party && [['#FEC941', -6, 0], ['#92CCF0', 30, 0.3], ['#F36C0D', 64, 0.6], ['#FFFFFF', 96, 0.15], ['#FEC941', 118, 0.75], ['#D9486E', 46, 0.95]].map(([c, x, d], k) => (
-          <span key={k} className="s2-conf" style={{ position: 'absolute', left: x, top: 26, width: 10, height: 14, borderRadius: 3, background: c, animationDelay: `${d}s`, '--dx': `${(k % 2 ? 1 : -1) * (14 + k * 5)}px` }} />
-        ))}
+        <div className={party ? 's2-cheer' : undefined}><Person who="jordan" h={160} mood="happy" walking={live && there && !party} raise={party ? 'both' : undefined} look={party ? 0 : -1} shadow={false} /></div>
       </div>
+      <div aria-hidden="true" style={{ position: 'absolute', left: 1150, top: 556, zIndex: 3, transform: there ? 'none' : 'translateX(170px)', transition: 'transform 1.4s cubic-bezier(.2,.5,.3,1)' }}>
+        <div className={party ? 's2-cheer' : undefined} style={{ animationDelay: '.45s' }}><Person who="friend" h={160} mood="happy" walking={live && there && !party} raise={party ? 'l' : undefined} wave look={-1} shadow={false} /></div>
+      </div>
+      {/* a little confetti over each of them, falling */}
+      {party && [[2, '#FEC941', 0], [112, '#92CCF0', 0.7], [124, '#F36C0D', 1.5], [1146, '#FEC941', 0.3], [1158, '#FFFFFF', 1.2], [1264, '#92CCF0', 0.9]].map(([x, c, d], k) => (
+        <span key={k} aria-hidden="true" className="s2-fall" style={{ position: 'absolute', left: x, top: 500, width: 9, height: 13, borderRadius: 3, background: c, zIndex: 3, animationDelay: `${d}s` }} />
+      ))}
       <div>
         <span className="s2-rise" style={mono(FOG)}><T p="tm.ey2">Thank you</T></span>
         <p className="s2-rise s2-d1" style={{ ...serif(54, '#FFFFFF'), marginTop: 10, lineHeight: 1.04 }}><T p="tm.h">We would love your questions.</T></p>
       </div>
-      <div className="s2-rise s2-d2" style={{ paddingLeft: 64 }}><TeamCards codes photo={212} /></div>
+      <div className="s2-rise s2-d2" style={{ padding: '0 64px' }}><TeamCards codes photo={206} /></div>
     </div>
   )
 }
@@ -1776,8 +1780,8 @@ function Both({ live = false }) {
   return (
     <div className="s2" style={page(NAVY, '#EAF3FA', { padding: 0 })}>
       {/* the team slide's cards, on their way out */}
-      <div aria-hidden="true" style={{ position: 'absolute', left: 136, top: 186, width: 1072, transformOrigin: '0 0', transform: there ? 'translate(-80px, -30px) scale(.46)' : 'none', opacity: there ? 0 : 1, transition: 'transform .9s cubic-bezier(.4,0,.2,1), opacity .5s ease .45s', pointerEvents: 'none' }}>
-        {live && <TeamCards codes photo={212} />}
+      <div aria-hidden="true" style={{ position: 'absolute', left: 136, top: 186, width: 1008, transformOrigin: '0 0', transform: there ? 'translate(-80px, -30px) scale(.46)' : 'none', opacity: there ? 0 : 1, transition: 'transform .9s cubic-bezier(.4,0,.2,1), opacity .5s ease .45s', pointerEvents: 'none' }}>
+        {live && <TeamCards codes photo={206} />}
       </div>
 
       <div style={{ position: 'absolute', left: 56, top: 40, width: 548, bottom: 40, display: 'flex', flexDirection: 'column', gap: 14, justifyContent: 'center', opacity: settled ? 1 : 0, transform: settled ? 'none' : 'translateX(-20px)', transition: 'opacity .5s ease, transform .5s ease' }}>
@@ -1908,7 +1912,7 @@ const showcase2 = {
     { id: 'end', who: 'Saba', node: says('Saba', <End />), build: () => says('Saba', <End live />), notes:
       "So picture Jordan, walking back into the gym, with two hundred thirty five dollars left.\n\nWhat would you use the rest for?\n\nThank you. The prototype's on the screen, and we'd love your questions." },
 
-    { id: 'team', node: <Team />, build: () => <Team live />, notes: '' },
+    { id: 'team', hideNum: true, node: <Team />, build: () => <Team live />, notes: '' },
 
     { id: 'both', dummy: true, node: <Both />, build: () => <Both live />, notes: '' },
 
