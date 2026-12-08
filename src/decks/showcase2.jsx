@@ -427,14 +427,18 @@ function Night({ at = 2 }) {
    part is evidence. */
 function Room({ at = 1, live = false }) {
   const { counts } = useFindings()
-  const up = useBeat(650, live)
+  // our own hands go up a few seconds in, once the question has been heard
+  const up = useBeat(3000, live)
   return (
     <div className="s2" style={page(KPB, '#FFFFFF', { padding: '56px 80px' })}>
       <span className="s2-rise" style={mono('#FFFFFF', 15)}><T p="rm.ey2">Your turn</T></span>
       <p className="s2-rise s2-d1" style={{ ...big(136, '#FFFFFF'), lineHeight: 0.98, marginTop: 14 }}><T p="rm.q3">Hands up</T></p>
-      <p className="s2-rise s2-d2" style={{ fontSize: 42, fontWeight: 500, lineHeight: 1.16, letterSpacing: '-0.015em', color: '#D3EAF7', margin: '20px 0 0', maxWidth: 640 }}>
-        <T p="rm.q5" b="#FFFFFF">{'if you ever gave up\n**a gym membership**\n**or a subscription**\nto save money?'}</T>
-      </p>
+      {/* the question as a staircase: one step per line, so each option is heard */}
+      <div className="s2-rise s2-d2" style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 22 }}>
+        {[['if you ever gave up', 0], ['a gym membership', 1], ['or a subscription', 1], ['to save money?', 0]].map(([t, strong], k) => (
+          <span key={k} style={{ marginLeft: k * 46, fontSize: 41, lineHeight: 1.1, letterSpacing: '-0.015em', fontWeight: strong ? 800 : 500, color: strong ? '#FFFFFF' : '#D3EAF7', whiteSpace: 'nowrap' }}><T p={`rm.st${k}`}>{t}</T></span>
+        ))}
+      </div>
       <div style={{ position: 'absolute', left: 706, bottom: 0 }} className="s2-up s2-d2"><Person who="derek" h={360} raise={up ? 'l' : undefined} high delay={0.5} /></div>
       <div style={{ position: 'absolute', left: 1030, bottom: 0 }} className="s2-up s2-d3"><Person who="allie" h={360} raise={up ? 'r' : undefined} high delay={1.3} /></div>
       <div style={{ position: 'absolute', left: 866, bottom: 0 }} className="s2-up s2-d1"><Person who="saba" h={390} raise={up ? 'l' : undefined} high /></div>
