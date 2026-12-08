@@ -802,7 +802,7 @@ function Picks({ at = 3, live = false }) {
       <Top eyp="pk.ey" ey="What we tried · 2 of 4" hp="pk.h2" h="What goes in it? We let people choose." size={41} />
       <div className="s2-rise s2-d2" style={{ display: 'flex', flex: 1, minHeight: 0, alignItems: 'stretch' }}>
         <div style={{ ...paperCard, borderRadius: 20, flex: 1, padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 11, justifyContent: 'center' }}>
-          <span style={mono(BLUE, 13)}>Round 1 · {r1.n} aged 18 to 30 · live</span>
+          <span style={mono(BLUE, 13)}>Choice survey · round 1 · {r1.n} aged 18 to 30 · live</span>
           {r1.n === 0
             ? <p style={{ fontSize: 20, color: TEXT, margin: 0 }}>Round 1 is loading.</p>
             : <Bars rows={r1.benefits} nameOf={(id) => BENEFIT_BY_ID[id]?.name || id} out={struck ? TAKEN_OUT : []} show={grown} />}
@@ -812,7 +812,7 @@ function Picks({ at = 3, live = false }) {
         </div>
         <span style={{ display: 'flex', opacity: second ? 1 : 0, transition: 'opacity .4s ease' }}><Onward /></span>
         <div style={{ flex: 1.04, background: NAVY, borderRadius: 20, padding: '20px 26px', display: 'flex', flexDirection: 'column', gap: 10, justifyContent: 'center', opacity: second ? 1 : 0, transform: second ? 'none' : 'translateX(-22px)', transition: 'opacity .5s ease, transform .5s ease' }}>
-          <span style={mono(SKY, 13)}>Round 2, without them · {r2.n} aged 18 to 30 · live</span>
+          <span style={mono(SKY, 13)}>Choice survey · round 2, without them · {r2.n} aged 18 to 30 · live</span>
           {r2.n === 0
             ? <p style={{ fontSize: 20, color: '#FFFFFF', margin: 0 }}>Round 2 is collecting.</p>
             : <Bars rows={r2.benefits} nameOf={(id) => R2_BY_ID[id]?.name || id} dark mark={2} show={second} />}
@@ -1052,10 +1052,10 @@ const VIEWS = {
   findings: '/findings?embed=1',
   market: '/market?embed=1',
 }
-const SITE_TABS = ['Interviews', 'Flyer and survey', 'Live results', 'Market review']
+const SITE_TABS = ['Interviews', 'Flyer and choice survey', 'Live results', 'Market review']
 const CHAPTERS = [
   ['We listened', 'Interviews, with a question set for each kind of conversation.', <path d="M20 14.5a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z" />],
-  ['We tested', 'A flyer, then a survey: two packages, ten times.', <path d="M4 5h6.5v14H4zM13.5 5H20v14h-6.5zM15.3 12.3l1.3 1.4 2.2-2.7" />],
+  ['We tested', 'A flyer, then a choice survey: two packages, ten times.', <path d="M4 5h6.5v14H4zM13.5 5H20v14h-6.5zM15.3 12.3l1.3 1.4 2.2-2.7" />],
   ['We read the results', 'Every benefit, across every source.', <path d="M5 19v-7M12 19V5M19 19v-10" />],
   ['We checked the market', 'What is already out there.', <path d="M4 5h16v14H4zM4 10h16M9.5 5v14M14.8 5v14" />],
 ]
@@ -1186,7 +1186,7 @@ function useSiteDemo(at, live, refs) {
         await find('flyer', 'a[href*="/packages"]')
         listen('flyer')
         await wait(500)
-        tip(['One click, into the survey', 400, low, 'none'])
+        tip(['One click, into the choice survey', 400, low, 'none'])
         await clickIn('flyer', 'a[href*="/packages"]')
         await find('flyer', '.pk-start')
         listen('flyer')
@@ -1275,7 +1275,7 @@ function Site({ at = 3, live = false }) {
   // interviews, the first survey, and both rounds of the choice test.
   const cells = [
     counts.interviews ? [counts.interviews, 'tl.c1', 'interviews'] : null,
-    counts.survey ? [counts.survey, 'tl.c2', 'survey responses'] : null,
+    counts.survey ? [counts.survey, 'tl.c2b', 'first survey'] : null,
     counts.total ? [counts.total, 'tl.c5', 'responses in all'] : null,
   ].filter(Boolean)
   const ease = 'background .35s ease, box-shadow .35s ease, color .35s ease, opacity .35s ease'
@@ -1296,7 +1296,7 @@ function Site({ at = 3, live = false }) {
                 </span>
                 <div>
                   <p style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.16, color: '#FFFFFF', margin: 0 }}><T p={`tl.ch${i}`}>{h}</T></p>
-                  <p style={{ fontSize: 14.5, lineHeight: 1.28, color: '#CFE0EF', margin: '2px 0 0', maxHeight: on ? 60 : 0, opacity: on ? 1 : 0, overflow: 'hidden', transition: 'max-height .4s ease, opacity .4s ease' }}><T p={`tl.cd${i}`}>{d}</T></p>
+                  <p style={{ fontSize: 14.5, lineHeight: 1.28, color: '#CFE0EF', margin: '2px 0 0', maxHeight: on ? 60 : 0, opacity: on ? 1 : 0, overflow: 'hidden', transition: 'max-height .4s ease, opacity .4s ease' }}><T p={`tl.ce${i}`}>{d}</T></p>
                 </div>
               </div>
             )
@@ -1321,7 +1321,7 @@ function Site({ at = 3, live = false }) {
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 4, padding: '8px 12px 0', background: '#DDE1E7' }}>
           <div style={{ display: 'flex', gap: 7, alignSelf: 'center', marginRight: 6, paddingBottom: 8 }}>{[0, 1, 2].map((i) => <span key={i} style={{ width: 11, height: 11, borderRadius: '50%', background: '#B4BAC6' }} />)}</div>
           {SITE_TABS.map((name, i) => (
-            <span key={name} ref={(n) => { refs.tabs.current[i] = n }} style={{ fontSize: 15, fontWeight: 700, padding: '8px 16px 9px', borderRadius: '10px 10px 0 0', background: i === tab ? '#FFFFFF' : 'transparent', color: i === tab ? NAVY : MUTE, whiteSpace: 'nowrap', transition: 'background .2s ease, color .2s ease' }}><T p={`tl.tb${i}`}>{name}</T></span>
+            <span key={name} ref={(n) => { refs.tabs.current[i] = n }} style={{ fontSize: 15, fontWeight: 700, padding: '8px 16px 9px', borderRadius: '10px 10px 0 0', background: i === tab ? '#FFFFFF' : 'transparent', color: i === tab ? NAVY : MUTE, whiteSpace: 'nowrap', transition: 'background .2s ease, color .2s ease' }}><T p={`tl.tc${i}`}>{name}</T></span>
           ))}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '6px 14px', background: '#FFFFFF', borderBottom: '1px solid #E3E6EB' }}>

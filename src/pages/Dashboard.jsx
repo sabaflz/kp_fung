@@ -115,7 +115,7 @@ export default function Dashboard() {
           <div className="row" style={{ justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
             <div className="eyebrow">Across everyone</div>
             <div className="row" style={{ gap: 6 }}>
-              {[['both', 'Both'], ['interviews', 'Interviews'], ['survey', 'Survey']].map(([v, l]) => (
+              {[['both', 'Both'], ['interviews', 'Interviews'], ['survey', 'First survey']].map(([v, l]) => (
                 <button key={v} type="button" className={'chip' + (source === v ? ' on' : '')} onClick={() => setSource(v)}>{l}</button>
               ))}
             </div>

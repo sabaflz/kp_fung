@@ -36,25 +36,25 @@ export default function Overview() {
 
       <div className="tiles fo-tiles">
         <div className="tile"><div className="n">{counts.interviews}</div><div className="l">interviews</div></div>
-        <div className="tile"><div className="n">{counts.survey}</div><div className="l">survey responses</div></div>
-        <div className="tile" title="Responses to the choice test: round 1, then round 2."><div className="n">{counts.round1} + {counts.round2}</div><div className="l">choice test, round 1 + round 2</div></div>
-        <div className="tile" title="Interviews, the first survey and every choice-test response in both rounds, added up. Someone who did two of these is counted twice."><div className="n">{counts.total}</div><div className="l">responses in all, from every source</div></div>
+        <div className="tile"><div className="n">{counts.survey}</div><div className="l">first survey responses</div></div>
+        <div className="tile" title="Responses to the choice survey: round 1, then round 2."><div className="n">{counts.round1} + {counts.round2}</div><div className="l">choice survey, round 1 + round 2</div></div>
+        <div className="tile" title="Interviews, the first survey and every choice survey response in both rounds, added up. Someone who did two of these is counted twice."><div className="n">{counts.total}</div><div className="l">responses in all, from every source</div></div>
       </div>
 
       {!hasAny && (
-        <div className="card"><div className="empty">No data yet. This fills in as interviews, survey responses, and choice-test responses come in.</div></div>
+        <div className="card"><div className="empty">No data yet. This fills in as interviews, first survey responses and choice survey responses come in.</div></div>
       )}
 
       {hasAny && (
         <>
           <div className="fo-best">
-            <span className="fo-best-label">Best guess from round 1</span>
+            <span className="fo-best-label">Best guess from choice survey round 1</span>
             <div className="fo-best-chips">
               {bestPackage.map((b) => (
                 <span key={b.id} className="fo-chip"><BenefitIcon name={b.icon} size={16} />{b.name}</span>
               ))}
             </div>
-            <span className="fo-best-note">The three that score highest across interviews, the first survey and round 1 of the choice test. It covers the original six benefits, from before dental and vision were removed. Round 2 results are on Bet #2.</span>
+            <span className="fo-best-note">The three that score highest across interviews, the first survey and round 1 of the choice survey. It covers the original six benefits, from before dental and vision were removed. Round 2 results are on Bet #2.</span>
           </div>
 
           <div className="card">
@@ -64,12 +64,12 @@ export default function Overview() {
             <div className="bd">
               <div className="fo-legend">
                 <span><span className="fo-dot" style={{ background: COLORS.i }} />Interviews: share who named it</span>
-                <span><span className="fo-dot" style={{ background: COLORS.s }} />Survey: share who named it</span>
-                <span><span className="fo-dot" style={{ background: COLORS.b }} />Choice test: head-to-head win rate</span>
+                <span><span className="fo-dot" style={{ background: COLORS.s }} />First survey: share who named it</span>
+                <span><span className="fo-dot" style={{ background: COLORS.b }} />Choice survey: head-to-head win rate</span>
               </div>
               <div className="fo-table">
                 <div className="fo-head">
-                  <span>Benefit</span><span>Interviews</span><span>Survey</span><span>Choice test</span>
+                  <span>Benefit</span><span>Interviews</span><span>First survey</span><span>Choice survey</span>
                 </div>
                 {benefits.map((b) => (
                   <div className="fo-row" key={b.id}>

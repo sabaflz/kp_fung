@@ -191,7 +191,7 @@ export default function App() {
   const interviewTabs = viewer
     ? [['/interviews/log', 'Log']]
     : [['/interviews/run', 'Run'], ['/interviews/sets', 'Question sets'], ['/interviews/log', 'Log']]
-  const findingsTabs = [['/findings', 'Overview'], ['/findings/synthesis', 'Synthesis'], ['/findings/survey', 'Survey']]
+  const findingsTabs = [['/findings', 'Overview'], ['/findings/synthesis', 'Synthesis'], ['/findings/survey', 'First survey']]
 
   const activeTo = sectionFor(location.pathname)[0]
   const currentIcon = sectionFor(location.pathname)[2]

@@ -458,7 +458,7 @@ export default function Bet3() {
         <aside className="b3-side">
       <div className="b3-bar">
         <div className="b3-evidence">
-          <b>The flyer shows a fixed three, everyday health first.</b> Round 1 of the survey put dental
+          <b>The flyer shows a fixed three, everyday health first.</b> Round 1 of the choice survey put dental
           on top, and our partners pointed out that dental and vision come with most plans, so they
           would not set an offer apart. The flyer now leads with the idea they singled out, followed by
           mental and physical wellbeing. It stays fixed so every participant sees the same thing.
@@ -716,7 +716,7 @@ export default function Bet3() {
       </div>
 
       <div className="b3-notes">
-        <h3 className="b2-h3">What the survey asks now (round 2)</h3>
+        <h3 className="b2-h3">What the choice survey asks now (round 2)</h3>
         <ul className="b3-survey-list">
           {SURVEY_BENEFITS.map((b) => (
             <li key={b.id}>

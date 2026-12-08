@@ -62,7 +62,7 @@ export default function Survey() {
   return (
     <div className="grid" style={{ gap: 18 }}>
       <div>
-        <div className="eyebrow">Survey</div>
+        <div className="eyebrow">First survey</div>
         <h1 style={{ fontFamily: 'var(--serif)', fontWeight: 600, fontSize: 'clamp(24px,4vw,32px)', margin: '4px 0 6px' }}>
           Survey responses
         </h1>

@@ -94,8 +94,8 @@ export default function Goal() {
       </div>
       <div className="tiles goal-tiles">
         <div className="tile"><div className="n">{counts.interviews}</div><div className="l">interviews</div></div>
-        <div className="tile"><div className="n">{r1.n}</div><div className="l">round 1 survey, aged 18 to 30</div></div>
-        <div className="tile"><div className="n">{r2.n}</div><div className="l">round 2 survey, aged 18 to 30</div></div>
+        <div className="tile"><div className="n">{r1.n}</div><div className="l">choice survey round 1, aged 18 to 30</div></div>
+        <div className="tile"><div className="n">{r2.n}</div><div className="l">choice survey round 2, aged 18 to 30</div></div>
         <div className="tile"><div className="n">{BETS.length}</div><div className="l">bets run</div></div>
       </div>
       </div>
