@@ -292,7 +292,7 @@ export default function Deck({ deckId = 'bet1' }) {
             <span className="present-count">{i + 1} / {n}</span>
             <button className="btn ghost sm" type="button" onClick={fwd} disabled={(i === n - 1 && step >= (slide.steps || 1) - 1) || editing}>Next →</button>
           </div>
-          <div className="present-mid">
+          <div className="present-mid present-more">
             {/* Who saved last. Without this, a teammate's edit arriving (or
                 failing to arrive) is invisible, which is exactly how this
                 looked broken when it was working. */}
