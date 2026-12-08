@@ -1981,7 +1981,7 @@ const showcase2 = {
     { id: 'end', who: 'Saba', node: says('Saba', <End />), build: () => says('Saba', <End live />), notes:
       "So picture Jordan, walking back into the gym, with two hundred thirty five dollars left.\n\nWhat would you use the rest for?\n\nThank you. The prototype's on the screen, and we'd love your questions." },
 
-    { id: 'team', hideNum: true, autoNext: 20000, node: <Team />, build: () => <Team live />, notes: '' },
+    { id: 'team', hideNum: true, autoNext: 10000, node: <Team />, build: () => <Team live />, notes: '' },
 
     { id: 'both', dummy: true, node: <Both />, build: () => <Both live />, notes: '' },
 
