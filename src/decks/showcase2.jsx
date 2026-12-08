@@ -849,16 +849,18 @@ const Moments = () => (
    market review, and the matching line on the left lights up. Results and
    market open in the site's read-only view; the question sets are a team
    page, shown without its menus. */
+// In the order the work happened: we talked to people, tested with a flyer
+// and a survey, read the results, and compared the market.
 const PAGES = [
+  ['Interview log', '/interviews/log?embed=1', 'glide'],
   ['Flyer and survey', '/offer?test=1&quiet=1'],
   ['Live results', '/findings?embed=1'],
-  ['Interview log', '/interviews/log?embed=1', 'glide'],
   ['Market review', '/market?embed=1', 'tour'],
 ]
 const TOOLS = [
+  ['Interview log', 'Notes and quotes in one place.', <path d="M20 14.5a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z" />],
   ['Flyer and choice survey', 'What a participant sees, start to finish.', <path d="M4 5h6.5v14H4zM13.5 5H20v14h-6.5zM15.3 12.3l1.3 1.4 2.2-2.7" />],
   ['Live results', 'Every answer, as it happens.', <path d="M5 19v-7M12 19V5M19 19v-10" />],
-  ['Interview log', 'Notes and quotes in one place.', <path d="M20 14.5a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z" />],
   ['Market review', 'Ten offerings, side by side.', <path d="M4 5h16v14H4zM4 10h16M9.5 5v14M14.8 5v14" />],
 ]
 // The market review is toured a section at a time, then comes back to rest on
@@ -929,7 +931,7 @@ function useTour(frames, at, live) {
     }
   }, [frames, at, live])
 }
-function Site({ at = 1, live = false }) {
+function Site({ at = 2, live = false }) {
   const { counts } = useFindings()
   const frames = useRef([])
   useTour(frames, at, live)
@@ -955,8 +957,8 @@ function Site({ at = 1, live = false }) {
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">{ico}</svg>
                 </span>
                 <div>
-                  <p style={{ fontSize: 20, fontWeight: 700, lineHeight: 1.2, color: '#FFFFFF', margin: 0 }}><T p={`tl.n${i}`}>{h}</T></p>
-                  <p style={{ fontSize: 15.5, lineHeight: 1.28, color: '#CFE0EF', margin: '1px 0 0' }}><T p={`tl.d${i}`}>{d}</T></p>
+                  <p style={{ fontSize: 20, fontWeight: 700, lineHeight: 1.2, color: '#FFFFFF', margin: 0 }}><T p={`tl.on${i}`}>{h}</T></p>
+                  <p style={{ fontSize: 15.5, lineHeight: 1.28, color: '#CFE0EF', margin: '1px 0 0' }}><T p={`tl.od${i}`}>{d}</T></p>
                 </div>
               </div>
             )
@@ -981,7 +983,7 @@ function Site({ at = 1, live = false }) {
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 4, padding: '8px 12px 0', background: '#DDE1E7' }}>
           <div style={{ display: 'flex', gap: 7, alignSelf: 'center', marginRight: 6, paddingBottom: 8 }}>{[0, 1, 2].map((i) => <span key={i} style={{ width: 11, height: 11, borderRadius: '50%', background: '#B4BAC6' }} />)}</div>
           {PAGES.map(([name], i) => (
-            <span key={name} style={{ fontSize: 14.5, fontWeight: 700, padding: '8px 15px 9px', borderRadius: '10px 10px 0 0', background: i === at ? '#FFFFFF' : 'transparent', color: i === at ? NAVY : MUTE, whiteSpace: 'nowrap' }}><T p={`tl.g${i}`}>{name}</T></span>
+            <span key={name} style={{ fontSize: 14.5, fontWeight: 700, padding: '8px 15px 9px', borderRadius: '10px 10px 0 0', background: i === at ? '#FFFFFF' : 'transparent', color: i === at ? NAVY : MUTE, whiteSpace: 'nowrap' }}><T p={`tl.og${i}`}>{name}</T></span>
           ))}
         </div>
         <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
