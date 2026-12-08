@@ -1163,7 +1163,7 @@ function useSiteDemo(at, live, refs) {
         await ready('sets')
         await wait(500)
         tip(['A question set for each kind of conversation', 400, 250])
-        await wait(4600)
+        await wait(2400)
         setTips([])
         await ready('log')
         const e = scroller('log')
