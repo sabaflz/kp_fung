@@ -34,9 +34,10 @@ export default function Overview() {
         )}
       </div>
 
-      <div className="tiles">
+      <div className="tiles fo-tiles">
         <div className="tile"><div className="n">{counts.interviews}</div><div className="l">interviews</div></div>
         <div className="tile"><div className="n">{counts.survey}</div><div className="l">survey responses</div></div>
+        <div className="tile" title="Responses to the choice test: round 1, then round 2."><div className="n">{counts.round1} + {counts.round2}</div><div className="l">choice test, round 1 + round 2</div></div>
         <div className="tile" title="Interviews, the first survey and every choice-test response in both rounds, added up. Someone who did two of these is counted twice."><div className="n">{counts.total}</div><div className="l">responses in all, from every source</div></div>
       </div>
 
