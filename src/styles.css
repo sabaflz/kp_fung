@@ -1512,3 +1512,7 @@ div.pt-tile-open{cursor:default}
 @keyframes s2Hop{from{transform:translateY(0)}to{transform:translateY(-16px)}}
 .s2-conf{animation:s2Conf 1.6s ease-out infinite}
 @keyframes s2Conf{0%{transform:translate(0,0) rotate(0); opacity:1}100%{transform:translate(var(--dx,20px),-90px) rotate(220deg); opacity:0}}
+
+/* Showcase: coins dropping into the ring. */
+.s2-coin{opacity:0; animation:s2Coin .75s cubic-bezier(.5,0,.8,.5) forwards}
+@keyframes s2Coin{0%{opacity:0; transform:translateY(-40px) scale(1)}20%{opacity:1}85%{opacity:1; transform:translateY(190px) scale(.9)}100%{opacity:0; transform:translateY(200px) scale(.4)}}
