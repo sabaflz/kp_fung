@@ -1595,8 +1595,9 @@ function Demo({ at = 4, live = false }) {
       {/* his friend's arm and hand: it goes to whatever is pressed next */}
       <div aria-hidden="true" className="s2-point" style={{ position: 'absolute', left: 0, top: 0, transform: `translate(${finger.x}px, ${finger.y}px)`, opacity: zoom && near ? 1 : 0, zIndex: 5, pointerEvents: 'none' }}>
         <svg width="420" height="320" viewBox="0 0 420 320" style={{ position: 'absolute', left: 6, top: 4, overflow: 'visible' }}>
-          <path fill="none" stroke="#D9486E" strokeWidth="50" strokeLinecap="round" d="M86 70L430 300" />
-          <path fill="none" stroke="rgba(0,10,30,.14)" strokeWidth="2" d="M80 96L412 318" />
+          {/* long enough to leave the slide wherever the hand is, so it never ends in mid-air */}
+          <path fill="none" stroke="#D9486E" strokeWidth="50" strokeLinecap="round" d="M86 70L1286 872" />
+          <path fill="none" stroke="rgba(0,10,30,.14)" strokeWidth="2" d="M80 96L1270 892" />
           <circle cx="44" cy="40" r="32" fill={F} />
           <circle cx="44" cy="40" r="32" fill="none" stroke="rgba(0,10,30,.12)" strokeWidth="2" />
         </svg>
