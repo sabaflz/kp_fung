@@ -1792,7 +1792,13 @@ function End({ at = 1, live = false }) {
     <div className="s2" style={page(NAVY, '#EAF3FA', { padding: '56px 72px' })}>
       <FlyQr from={QR_AT.ask} to={QR_AT.end} live={live} label={['en.qr', 'Try the prototype']} />
       <span className="s2-rise" style={mono(FOG)}><T p="en.ey">Back at the gym</T></span>
-      <p style={{ ...serif(84, '#FFFFFF'), marginTop: 16, lineHeight: 1.02, opacity: asked ? 1 : 0, transform: asked ? 'none' : 'translateY(14px)', transition: 'opacity .7s ease, transform .7s ease' }}><T p="en.q">{'What would you use\nthe rest for?'}</T></p>
+      <div style={{ position: 'relative', marginTop: 16, height: 180 }}>
+        {/* What is said first holds the space, then gives way to the question. */}
+        {live && <p className="s2-rise s2-d1" style={{ ...serif(84, '#FFFFFF'), position: 'absolute', inset: 0, margin: 0, lineHeight: 1.02 }}>
+          <span style={{ display: 'block', opacity: asked ? 0 : 1, transform: asked ? 'translateY(-26px)' : 'none', transition: 'opacity .45s ease, transform .45s ease' }}><T p="en.pre" b={SOFT}>{'Built for 18 to 30.\n**Open to every member.**'}</T></span>
+        </p>}
+        <p style={{ ...serif(84, '#FFFFFF'), position: 'absolute', inset: 0, margin: 0, lineHeight: 1.02, opacity: asked ? 1 : 0, transform: asked ? 'none' : 'translateY(30px)', transition: live ? 'opacity .7s ease .3s, transform .7s cubic-bezier(.2,.8,.2,1) .3s' : 'none' }}><T p="en.q">{'What would you use\nthe rest for?'}</T></p>
+      </div>
       <div className="s2-rise s2-d2" aria-hidden="true" style={{ position: 'absolute', left: 72, bottom: 48, width: 880, height: 330, borderRadius: 28, background: TINT, overflow: 'hidden' }}>
         <span style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 44, background: '#D3E7F2' }} />
         {/* the gym, with its door open */}
