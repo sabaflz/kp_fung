@@ -1778,7 +1778,9 @@ const Hello = () => (
 
 /* 15 · The close: Jordan walks back into the gym with what is left, and the
    room is asked what it would do with the rest. */
-function End({ live = false }) {
+function End({ at = 1, live = false }) {
+  // The question is said last, so it waits for a click.
+  const asked = !live || at >= 1
   const there = useBeat(350, live)
   const [moving, setMoving] = useState(live)
   useEffect(() => {
@@ -1790,7 +1792,7 @@ function End({ live = false }) {
     <div className="s2" style={page(NAVY, '#EAF3FA', { padding: '56px 72px' })}>
       <FlyQr from={QR_AT.ask} to={QR_AT.end} live={live} label={['en.qr', 'Try the prototype']} />
       <span className="s2-rise" style={mono(FOG)}><T p="en.ey">Back at the gym</T></span>
-      <p className="s2-rise s2-d1" style={{ ...serif(84, '#FFFFFF'), marginTop: 16, lineHeight: 1.02 }}><T p="en.q">{'What would you use\nthe rest for?'}</T></p>
+      <p style={{ ...serif(84, '#FFFFFF'), marginTop: 16, lineHeight: 1.02, opacity: asked ? 1 : 0, transform: asked ? 'none' : 'translateY(14px)', transition: 'opacity .7s ease, transform .7s ease' }}><T p="en.q">{'What would you use\nthe rest for?'}</T></p>
       <div className="s2-rise s2-d2" aria-hidden="true" style={{ position: 'absolute', left: 72, bottom: 48, width: 880, height: 330, borderRadius: 28, background: TINT, overflow: 'hidden' }}>
         <span style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 44, background: '#D3E7F2' }} />
         {/* the gym, with its door open */}
@@ -1978,7 +1980,7 @@ const showcase2 = {
     { id: 'ask', who: 'Saba', node: says('Saba', <Next />), steps: 3, build: (at) => says('Saba', <Next at={at} live />), notes:
       "So what could Kaiser Permanente do next? We recommend piloting a wellbeing allowance with members eighteen to thirty.\n\nFirst, one conversation. Thirty minutes with whoever runs enrollment.\n\nThen pilot it at one of those three moments, and set the bar before it starts.\n\nAnd let the pilot set the price. We chose not to test it.\n\nIt fits something Kaiser Permanente already believes in, and that's prevention. Helping people stay healthy, before they need medical care." },
 
-    { id: 'end', who: 'Saba', node: says('Saba', <End />), build: () => says('Saba', <End live />), notes:
+    { id: 'end', who: 'Saba', node: says('Saba', <End />), steps: 2, build: (at) => says('Saba', <End at={at} live />), notes:
       "So picture Jordan, walking back into the gym, with two hundred thirty five dollars left.\n\nWhat would you use the rest for?\n\nThank you. The prototype's on the screen, and we'd love your questions." },
 
     { id: 'team', hideNum: true, autoNext: 10000, node: <Team />, build: () => <Team live />, notes: '' },
